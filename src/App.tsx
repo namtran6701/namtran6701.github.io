@@ -12,7 +12,10 @@ import {
   Trash2,
   ArrowUpRight,
   Check,
+  CircleCheck,
+  CircleX,
   Code2,
+  BookOpen,
   Grid2X2,
   Layers,
   Plus,
@@ -26,6 +29,7 @@ import { HookSidebarPreview } from "./components/HookSidebarPreview";
 import { CopyButton } from "./components/CopyButton";
 import catalog from "../registry.json";
 import designPrinciples from "./design-principles.txt?raw";
+import { guidelines } from "./guidelines";
 import { Button as MotionButton } from "../registry/motion-button";
 import { NamButton } from "../registry/nam-button";
 import { ProfileCard } from "../registry/profile-card";
@@ -409,10 +413,31 @@ export default function App() {
                 .split("\n\n")
                 .map((section) => {
                   const [title, ...body] = section.split("\n");
+                  const text = body.filter((line) => !/^Do(n't)?: /.test(line));
+                  const examples = body.filter((line) =>
+                    /^Do(n't)?: /.test(line),
+                  );
                   return (
                     <div className="principle" key={title}>
                       <h3>{title}</h3>
-                      <p>{body.join("\n")}</p>
+                      <p>{text.join("\n")}</p>
+                      {examples.length > 0 && (
+                        <ul className="principle-examples">
+                          {examples.map((line) => {
+                            const avoid = line.startsWith("Don't");
+                            const Icon = avoid ? CircleX : CircleCheck;
+                            return (
+                              <li key={line} className={avoid ? "avoid" : "do"}>
+                                <Icon size={17} aria-hidden="true" />
+                                <span>
+                                  <strong>{avoid ? "Don't" : "Do"}</strong>
+                                  {line.replace(/^Do(n't)?:/, "")}
+                                </span>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      )}
                     </div>
                   );
                 })}
@@ -452,22 +477,60 @@ export default function App() {
           </div>
           <p className="dialog-description">{selected.description}</p>
           <div className="view-tabs">
-            {["Preview", "Code"].map((label) => (
-              <button
-                aria-pressed={tab === label}
-                key={label}
-                onClick={() => setTab(label)}
-              >
-                {label === "Code" ? (
-                  <Code2 size={16} aria-hidden="true" />
-                ) : (
-                  <Grid2X2 size={16} aria-hidden="true" />
-                )}
-                {label}
-              </button>
-            ))}
+            {(
+              [
+                ["Preview", Grid2X2],
+                ["Guidelines", BookOpen],
+                ["Code", Code2],
+              ] as const
+            )
+              .filter(
+                ([label]) =>
+                  label !== "Guidelines" || guidelines[selected.name],
+              )
+              .map(([label, Icon]) => (
+                <button
+                  aria-pressed={tab === label}
+                  key={label}
+                  onClick={() => setTab(label)}
+                >
+                  <Icon size={16} aria-hidden="true" />
+                  {label}
+                </button>
+              ))}
           </div>
-          {tab === "Preview" ? (
+          {tab === "Guidelines" && guidelines[selected.name] ? (
+            <div className="guidelines">
+              {(
+                [
+                  ["When to use", "use", CircleCheck, "do"],
+                  ["When not to use", "avoid", CircleX, "avoid"],
+                  ["States", "states", Layers, ""],
+                  ["Accessibility", "a11y", Check, ""],
+                ] as const
+              ).map(([heading, key, Icon, tone]) => (
+                <section key={key} className={`guideline-block ${tone}`}>
+                  <h3>
+                    <Icon size={17} aria-hidden="true" />
+                    {heading}
+                  </h3>
+                  {key === "states" ? (
+                    <div className="state-chips">
+                      {guidelines[selected.name].states.map((state) => (
+                        <span key={state}>{state}</span>
+                      ))}
+                    </div>
+                  ) : (
+                    <ul>
+                      {guidelines[selected.name][key].map((line) => (
+                        <li key={line}>{line}</li>
+                      ))}
+                    </ul>
+                  )}
+                </section>
+              ))}
+            </div>
+          ) : tab === "Preview" ? (
             <div className={`detail-preview ${selected.name}`}>
               {previews[selected.name] ?? missingPreview}
             </div>

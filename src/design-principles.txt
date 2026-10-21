@@ -1,5 +1,7 @@
 Clarity without clutter
 Make the interface self-explanatory through hierarchy, layout, clear controls, and meaningful feedback. Do not add text to explain what the UI already communicates. Remove filler, slogans, redundant captions, and instructions beside obvious actions. Use a familiar copy icon inside a text panel, with an accessible name and a checkmark for confirmation; omit redundant visible labels and instructions. When text is necessary, make it clear, concise, and useful. Keep essential labels, error messages, and accessible names.
+Do: let a checkmark replace a copy icon to confirm the copy.
+Don't: add a caption that repeats what the heading already says.
 
 Visual direction
 Use black, white, and neutral grays: #1d1d1d for text and actions, #ffffff for surfaces, #f5f5f5 for the canvas, and #6e6e6e for secondary text. Reserve color for meaningful states, paired with a label or icon.
@@ -12,15 +14,81 @@ Make the main task obvious. Give each section one purpose and one primary action
 
 Motion
 Let motion communicate state, hierarchy, and relationships without explanatory captions. Prefer transform and opacity: 150–250ms control feedback, 300–450ms dialog transitions, and 600–900ms entrances with small staggers. Avoid excessive bounce or movement. Keep ambient animation away from reading areas. Under prefers-reduced-motion, remove nonessential movement and show the final state. Essential feedback must remain understandable without animation.
+Do: animate a panel from the control that opened it, so the relationship is clear.
+Don't: animate layout properties like width and top, or loop motion near text.
 
 Interaction and accessibility
-Make every control work and label actions directly. Provide relevant hover, pressed, focus, loading, disabled, success, and error states. Use touch targets of at least 44 by 44px, keyboard navigation, visible focus, accessible names, and Escape dismissal for dialogs. Maintain 4.5:1 contrast for normal text and 3:1 for large text. Do not rely on color, hover, icons, or motion alone when their meaning is ambiguous.
+Make every control work and label actions directly. Provide relevant hover, pressed, focus, loading, disabled, success, and error states. Use touch targets of at least 44 by 44px, keyboard navigation, visible focus, accessible names, and Escape dismissal for dialogs. Maintain 4.5:1 contrast for normal text and 3:1 for large text. Do not rely on color, hover, icons, or motion alone when their meaning is ambiguous. Keep focused elements fully visible, never hidden behind sticky headers or overlays. Offer a single-pointer alternative to any drag interaction. Do not ask people to re-enter information they already gave in the same flow.
+Do: test every flow with only a keyboard, then with a screen reader.
+Don't: remove focus outlines, or put essential actions behind hover only.
 
 Content
 Use sentence case, familiar words, and the shortest wording that preserves meaning. Include text only when it identifies content, clarifies a choice, enables an action, or explains a necessary next step. Keep empty states and errors actionable. Avoid repeated headings, decorative claims, and implementation details outside technical tasks.
+Do: front-load the key word: "Billing settings", not "Settings for billing".
+Don't: use jargon, internal names, or blame the person in errors.
 
 Responsive behavior
 Stack cramped columns, allow text to wrap, and prevent horizontal page scrolling. Keep controls reachable and readable. Preserve content and functionality across mobile and desktop.
 
 Delivery
 Follow the task's explicit requirements and preserve existing behavior. Reuse project components and tokens. Remove unnecessary copy before delivery. Check desktop, mobile, keyboard focus, reduced motion, empty states, and main interactions. Run relevant build checks and keep generated screenshots out of application source changes.
+
+Semantic color roles
+Name colors by role, not value, so dark mode and theming change one token. Label #1d1d1d / dark #f5f5f5. Secondary label #6e6e6e / dark #a1a1a1. Separator #dedede / dark #333333. Fill #f1f1f1 / dark #262626. Surface #ffffff / dark #171717. Canvas #f5f5f5 / dark #0a0a0a. Status roles: destructive #d92d20, success #16a34a, warning #b45309, info #2563eb. Use a status color only for that status, always paired with text or an icon.
+Do: reference roles like --label and --separator in components.
+Don't: hardcode hex values inside components or reuse destructive red for emphasis.
+
+Feedback and system status
+Every action gets a visible response within 100ms. Show progress for anything over 1 second, and say what is happening for anything over 4 seconds. Confirm success where it happened, inline or with a brief toast, and let it fade on its own. Errors stay until the person resolves or dismisses them.
+Do: change the button itself to a sending state, then a success state.
+Don't: show a spinner with no context, or a success modal that must be dismissed.
+
+Loading and latency
+Use skeletons that match the final layout for content, and inline spinners for actions. Reserve space so content does not shift when it loads. Prefer optimistic updates for low-risk actions and roll back with a clear message on failure. Delay loading indicators by about 300ms so fast responses do not flicker.
+Do: keep layout dimensions stable from skeleton to content.
+Don't: block the whole page for a partial update.
+
+Forms and input
+Every field has a visible label above it; placeholders show format examples only. Mark the minority case, required or optional, not both. Use the correct input type and autocomplete attribute. Validate on blur or submit, never on each keystroke for the first entry. Place errors next to the field, say what is wrong and how to fix it, and move focus to the first error on submit. Keep entered data after an error.
+Do: "Enter an email like name@example.com."
+Don't: "Invalid input", disabled submit buttons with no explanation, or clearing the form after a failed submit.
+
+Buttons and actions
+Label buttons with a verb that says what happens: "Save changes", "Delete project". Use one primary button per view or section; secondary and tertiary actions get quieter styles. Order actions consistently, with the primary action last in dialogs and forms. Keep the button width stable when its label changes to a loading state.
+Do: pair an icon-only button with an accessible name and a tooltip.
+Don't: use "OK", "Submit", or "Click here" when a specific verb fits.
+
+Destructive actions
+Prefer undo over confirmation. When an action cannot be undone, confirm with a dialog that names the object and the consequence, and label the confirm button with the destructive verb. Use destructive color only on the button that destroys. Never make a destructive action the default focus.
+Do: "Delete 'Q3 report'? This removes it for everyone." with "Delete" and "Cancel".
+Don't: "Are you sure?" with "Yes" and "No".
+
+Dialogs, sheets, and interruptions
+Interrupt only when the person must decide before continuing. Use a toast for passive status, an inline message for context-specific issues, a sheet or popover for a focused subtask, and a modal dialog for a required decision. Keep dialogs short, with a clear title, one purpose, and an obvious way out. Trap focus inside, restore focus on close, and support Escape.
+Do: let people dismiss toasts and keep important ones until acted on.
+Don't: stack dialogs or open one on page load.
+
+Navigation and wayfinding
+People should always know where they are, where they can go, and how to get back. Mark the current location in navigation with more than color. Keep navigation in the same place across views. Use links for navigation and buttons for actions. Keep the browser back button working, and reflect meaningful state like filters and tabs in the URL.
+Do: show the active section with weight, an indicator, and aria-current.
+Don't: hide primary navigation behind a menu on desktop.
+
+Icons
+Use one icon family with a consistent stroke and size. Pair icons with labels unless the meaning is universal: close, search, copy, add, delete, settings. Icon-only controls need an accessible name and a tooltip. Decorative icons are hidden from assistive technology.
+Do: size icons at 16px for controls and 20 to 24px for navigation.
+Don't: invent metaphors, or mix filled and outlined styles in one view.
+
+Empty, error, and edge states
+Design the empty, loading, partial, error, and overflowing versions of every view. An empty state explains what will appear and offers the action that fills it. An error state says what went wrong in plain words and offers a way forward. Test with very long names, zero items, one item, and thousands.
+Do: "No projects yet. Create a project to get started."
+Don't: a blank area, or a raw error code with no next step.
+
+Consistency and standards
+Follow platform conventions people already know: links look like links, checkboxes toggle, Escape closes, Enter submits. Reuse an existing component before creating a new one. The same action has the same name, icon, and position everywhere.
+Do: check the registry for an existing pattern before designing a new one.
+Don't: restyle native controls in ways that hide what they are.
+
+Dark mode
+Dark mode is a separate palette, not an inversion. Raise surfaces with lighter grays rather than shadows. Reduce pure white text to about #f5f5f5 and desaturate status colors slightly. Recheck contrast in both modes and respect prefers-color-scheme with a manual override.
+Do: define every color as a role token with light and dark values.
+Don't: use pure #000000 backgrounds behind long text.
