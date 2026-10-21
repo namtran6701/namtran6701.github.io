@@ -18,6 +18,8 @@ import {
   BookOpen,
   Grid2X2,
   Layers,
+  Moon,
+  Sun,
   Plus,
   Search,
   Terminal,
@@ -133,6 +135,20 @@ export default function App() {
   const [tab, setTab] = useState("Preview");
   const [guide, setGuide] = useState(false);
   const [notice, setNotice] = useState("");
+  const [dark, setDark] = useState(
+    () =>
+      document.documentElement.dataset.theme === "dark" ||
+      (!document.documentElement.dataset.theme &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches),
+  );
+  function toggleTheme() {
+    const theme = dark ? "light" : "dark";
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {}
+    setDark(!dark);
+  }
   const previews: Record<string, ReactNode> = useMemo(
     () => ({
       "hook-sidebar": <HookSidebarPreview />,
@@ -269,10 +285,24 @@ export default function App() {
             </button>
           ))}
         </nav>
-        <a className="repo-link" href={repo} target="_blank" rel="noreferrer">
-          <Code2 size={17} aria-hidden="true" /> GitHub repository{" "}
-          <ArrowUpRight size={15} aria-hidden="true" />
-        </a>
+        <div className="sidebar-actions">
+          <button
+            className="theme-toggle"
+            aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+            title={dark ? "Light mode" : "Dark mode"}
+            onClick={toggleTheme}
+          >
+            {dark ? (
+              <Sun size={18} aria-hidden="true" />
+            ) : (
+              <Moon size={18} aria-hidden="true" />
+            )}
+          </button>
+          <a className="repo-link" href={repo} target="_blank" rel="noreferrer">
+            <Code2 size={17} aria-hidden="true" /> GitHub repository{" "}
+            <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
+        </div>
       </aside>
       <main>
         <header className="topbar">
@@ -413,13 +443,21 @@ export default function App() {
                 .split("\n\n")
                 .map((section) => {
                   const [title, ...body] = section.split("\n");
+                  if (title.startsWith("# ")) {
+                    return (
+                      <div className="principle-group" key={title}>
+                        <h3>{title.slice(2)}</h3>
+                        <p>{body.join("\n")}</p>
+                      </div>
+                    );
+                  }
                   const text = body.filter((line) => !/^Do(n't)?: /.test(line));
                   const examples = body.filter((line) =>
                     /^Do(n't)?: /.test(line),
                   );
                   return (
                     <div className="principle" key={title}>
-                      <h3>{title}</h3>
+                      <h4>{title}</h4>
                       <p>{text.join("\n")}</p>
                       {examples.length > 0 && (
                         <ul className="principle-examples">

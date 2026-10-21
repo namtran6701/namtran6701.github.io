@@ -6,7 +6,9 @@ React + Tailwind v4 gallery and shadcn registry. Toolchain: npm, Vite, TypeScrip
 
 `src/design-principles.txt` is the source of truth for every design decision in this repo. Read it before designing or changing any UI, and follow it, including the Do/Don't lines. Don't duplicate its rules elsewhere; edit that file when a principle changes.
 
-The format is parsed by `src/App.tsx`: sections separated by a blank line, title on the first line, Do:/Don't: lines last. Keep that format.
+It mirrors the `nam-design-principle` skill (`~/.claude/skills/nam-design-principle/`), grouped the same way: Core principles, Foundations, Patterns, Components. When one changes, update the other.
+
+The format is parsed by `src/App.tsx`: sections separated by a blank line, title on the first line, Do:/Don't: lines last. A section whose title starts with `# ` is a group heading. Keep that format.
 
 ## Adding or changing a component
 
