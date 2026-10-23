@@ -57,9 +57,9 @@ Layout and spacing
 Use the 4, 8, 12, 16, 24, 32, 48, 64px spacing scale and nothing off it. Keep reading widths around 60–70 characters. Prefer whitespace to decorative containers, with subtle dividers and restrained shadows. Use 8px corners for small elements, 12px for controls, and 20–24px for cards and dialogs. On mobile, use 16px gutters, stack cramped columns, keep controls reachable, and never scroll horizontally.
 
 Whitespace
-Fill the page with purpose. Landing pages and views should not feel empty: use text, images, or animation to put space to work. Leave whitespace only when it earns its place, by separating groups, framing the primary action, or improving readability. Every empty area should make the page look cleaner, not unfinished.
+Fill the page with purpose. Landing pages and views should not feel empty: use text, images, or animation to put space to work. Leave whitespace only when it earns its place, by separating groups, framing the primary action, or improving readability. Every empty area should make the page look cleaner, not unfinished. Boxes placed side by side should balance: match their heights, rebalance the content between them, or stack them, so a shorter box never leaves a gap below it.
 Do: pair a short headline with an image or animation that fills the space beside it.
-Don't: leave large blank bands between sections, or center a few words in an otherwise empty viewport.
+Don't: leave large blank bands between sections, center a few words in an otherwise empty viewport, or put a short card next to a much taller one.
 
 Motion
 Let motion communicate state, hierarchy, and relationships, never decoration. Use 150–250ms for control feedback, 300–450ms for dialogs and sheets, and 600–900ms for entrances with small staggers. Animate transform and opacity only; ease out on enter and exit faster than you enter. Avoid heavy bounce and keep ambient animation away from reading areas. Under prefers-reduced-motion, remove nonessential movement and show the final state.
