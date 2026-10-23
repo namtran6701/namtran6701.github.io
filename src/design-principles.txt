@@ -13,7 +13,7 @@ Do: check the registry for an existing pattern before designing a new one.
 Don't: restyle native controls in ways that hide what they are.
 
 Clarity without clutter
-Make the interface self-explanatory through hierarchy, layout, clear controls, and meaningful feedback. Do not add text to explain what the UI already communicates. Remove filler, slogans, redundant captions, and instructions beside obvious actions. Keep essential labels, error messages, and accessible names.
+Make the interface self-explanatory through hierarchy, layout, clear controls, and meaningful feedback. Do not add text to explain what the UI already communicates. Remove filler, slogans, redundant captions, and instructions beside obvious actions. Keep essential labels, error messages, and accessible names. Put secondary explanations in tooltips instead of on the page.
 Do: let a checkmark replace a copy icon to confirm the copy.
 Don't: add a caption that repeats what the heading already says.
 
@@ -55,6 +55,11 @@ Keep weights between 400 and 650, use sentence case, and let text wrap.
 
 Layout and spacing
 Use the 4, 8, 12, 16, 24, 32, 48, 64px spacing scale and nothing off it. Keep reading widths around 60–70 characters. Prefer whitespace to decorative containers, with subtle dividers and restrained shadows. Use 8px corners for small elements, 12px for controls, and 20–24px for cards and dialogs. On mobile, use 16px gutters, stack cramped columns, keep controls reachable, and never scroll horizontally.
+
+Whitespace
+Fill the page with purpose. Landing pages and views should not feel empty: use text, images, or animation to put space to work. Leave whitespace only when it earns its place, by separating groups, framing the primary action, or improving readability. Every empty area should make the page look cleaner, not unfinished.
+Do: pair a short headline with an image or animation that fills the space beside it.
+Don't: leave large blank bands between sections, or center a few words in an otherwise empty viewport.
 
 Motion
 Let motion communicate state, hierarchy, and relationships, never decoration. Use 150–250ms for control feedback, 300–450ms for dialogs and sheets, and 600–900ms for entrances with small staggers. Animate transform and opacity only; ease out on enter and exit faster than you enter. Avoid heavy bounce and keep ambient animation away from reading areas. Under prefers-reduced-motion, remove nonessential movement and show the final state.
