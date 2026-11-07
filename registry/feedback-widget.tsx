@@ -37,7 +37,7 @@ const SPRINKLES = Array.from({ length: 8 }, (_, i) => {
   return {
     x: Math.cos(angle) * 26,
     y: Math.sin(angle) * 26,
-    color: i % 2 === 0 ? "#22c55e" : "#a3a3a3",
+    color: i % 2 === 0 ? "var(--success)" : "var(--secondary-label)",
   };
 });
 
@@ -257,7 +257,7 @@ export function FeedbackWidget({
         transition={surfaceTransition}
         style={{ transformOrigin: left ? "bottom left" : "bottom right" }}
         className={cn(
-          "pointer-events-auto absolute bottom-0 overflow-hidden border border-[#333333] bg-[#171717] text-[#f2f2f2] shadow-lg",
+          "pointer-events-auto absolute bottom-0 overflow-hidden border border-separator bg-surface text-label shadow-lg",
           open ? "w-full max-w-80 p-2" : "h-12 w-12 p-0",
           left ? "left-0" : "right-0",
         )}
@@ -302,7 +302,7 @@ export function FeedbackWidget({
                       animate={viewAnimate}
                       exit={viewExit}
                     >
-                      <div className="flex flex-col items-center justify-center gap-1.5 rounded-[20px] bg-[#262626]/60 px-4 py-6 text-center">
+                      <div className="flex flex-col items-center justify-center gap-1.5 rounded-[20px] bg-fill px-4 py-6 text-center">
                         <div className="relative mb-1 flex h-12 w-12 items-center justify-center">
                           {reduce
                             ? null
@@ -339,12 +339,12 @@ export function FeedbackWidget({
                               damping: 22,
                               delay: 0.04,
                             }}
-                            className="flex h-12 w-12 items-center justify-center rounded-full bg-green-500"
+                            className="flex h-12 w-12 items-center justify-center rounded-full bg-success"
                           >
                             <motion.svg
                               viewBox="0 0 24 24"
                               fill="none"
-                              className="h-5 w-5 text-white"
+                              className="h-5 w-5 text-surface"
                             >
                               <motion.path
                                 d="M5 12.5l4.5 4.5L19 7.5"
@@ -365,10 +365,10 @@ export function FeedbackWidget({
                             </motion.svg>
                           </motion.div>
                         </div>
-                        <h3 className="text-sm font-semibold text-[#f2f2f2]">
+                        <h3 className="text-sm font-semibold text-label">
                           Thanks!
                         </h3>
-                        <p className="text-xs leading-relaxed text-neutral-400">
+                        <p className="text-xs leading-relaxed text-secondary-label">
                           Your feedback helps us build something better.
                         </p>
                       </div>
@@ -382,15 +382,15 @@ export function FeedbackWidget({
                     >
                       <div
                         role="alert"
-                        className="rounded-[20px] bg-[#262626]/60 px-4 py-5 text-center"
+                        className="rounded-[20px] bg-fill px-4 py-5 text-center"
                       >
-                        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-red-500/10 text-red-400">
+                        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-destructive/10 text-destructive">
                           <AlertCircle className="h-5 w-5" />
                         </div>
-                        <h3 className="mt-3 text-sm font-semibold text-[#f2f2f2]">
+                        <h3 className="mt-3 text-sm font-semibold text-label">
                           Something went wrong
                         </h3>
-                        <p className="mt-1 text-xs leading-relaxed text-neutral-400">
+                        <p className="mt-1 text-xs leading-relaxed text-secondary-label">
                           We couldn&apos;t send your feedback. Please try again.
                         </p>
                         <Button size="sm" onClick={submit} className="mt-4">
@@ -405,11 +405,11 @@ export function FeedbackWidget({
                       animate={viewAnimate}
                       exit={viewExit}
                     >
-                      <div className="min-h-[150px] rounded-[20px] bg-[#262626]/60 px-4 py-3.5">
+                      <div className="min-h-[150px] rounded-[20px] bg-fill px-4 py-3.5">
                         <div className="flex items-start justify-between gap-3">
                           <h3
                             id={titleId}
-                            className="text-sm font-semibold text-[#f2f2f2]"
+                            className="text-sm font-semibold text-label"
                           >
                             {title}
                           </h3>
@@ -418,7 +418,7 @@ export function FeedbackWidget({
                             onClick={close}
                             aria-label="Close feedback"
                             disabled={busy}
-                            className="-mr-2 -mt-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/10 text-neutral-400 transition-colors hover:text-[#f2f2f2]"
+                            className="-mr-2 -mt-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-fill text-secondary-label transition-colors hover:text-label"
                           >
                             <X className="h-3 w-3" />
                           </button>
@@ -434,7 +434,7 @@ export function FeedbackWidget({
                           placeholder={placeholder}
                           disabled={busy}
                           rows={3}
-                          className="mt-2 w-full resize-none bg-transparent text-base text-[#f2f2f2] rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-400 placeholder:text-neutral-400 md:text-sm"
+                          className="mt-2 w-full resize-none bg-transparent text-base text-label rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-label placeholder:text-secondary-label md:text-sm"
                         />
                       </div>
 
@@ -444,7 +444,7 @@ export function FeedbackWidget({
                           size="md"
                           onClick={close}
                           disabled={busy}
-                          className="flex-1 bg-[#262626] text-neutral-400 hover:text-[#f2f2f2]"
+                          className="flex-1 bg-fill text-secondary-label hover:text-label"
                         >
                           Cancel
                         </Button>
@@ -453,7 +453,7 @@ export function FeedbackWidget({
                           size="md"
                           onClick={submit}
                           disabled={busy || message.trim().length === 0}
-                          className="flex-1 bg-[#f2f2f2] text-[#171717] hover:bg-white/90"
+                          className="flex-1 bg-label text-surface hover:bg-label/85"
                         >
                           {busy ? "Sending…" : "Submit"}
                         </Button>
@@ -497,7 +497,7 @@ export function FeedbackWidget({
               aria-expanded={false}
               whileTap={reduce ? undefined : { scale: 0.92 }}
               className={cn(
-                "focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-neutral-400 absolute bottom-0 flex h-12 w-12 items-center justify-center bg-transparent text-[#f2f2f2]",
+                "focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-label absolute bottom-0 flex h-12 w-12 items-center justify-center bg-transparent text-label",
                 left ? "left-0" : "right-0",
               )}
             >

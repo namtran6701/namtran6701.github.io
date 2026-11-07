@@ -1,0 +1,45 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nam-theme",
+  "title": "Nam theme",
+  "description": "Role color tokens for light and dark mode. Every component installs it.",
+  "cssVars": {
+    "theme": {
+      "color-label": "var(--label)",
+      "color-secondary-label": "var(--secondary-label)",
+      "color-separator": "var(--separator)",
+      "color-fill": "var(--fill)",
+      "color-surface": "var(--surface)",
+      "color-canvas": "var(--canvas)",
+      "color-destructive": "var(--destructive)",
+      "color-success": "var(--success)",
+      "color-warning": "var(--warning)",
+      "color-info": "var(--info)"
+    },
+    "light": {
+      "label": "#1d1d1d",
+      "secondary-label": "#6e6e6e",
+      "separator": "#dedede",
+      "fill": "#f1f1f1",
+      "surface": "#ffffff",
+      "canvas": "#f5f5f5",
+      "destructive": "#d92d20",
+      "success": "#16a34a",
+      "warning": "#b45309",
+      "info": "#2563eb"
+    },
+    "dark": {
+      "label": "#f5f5f5",
+      "secondary-label": "#a1a1a1",
+      "separator": "#333333",
+      "fill": "#262626",
+      "surface": "#171717",
+      "canvas": "#0a0a0a",
+      "destructive": "#f97066",
+      "success": "#4ade80",
+      "warning": "#fbbf24",
+      "info": "#60a5fa"
+    }
+  },
+  "type": "registry:theme"
+}

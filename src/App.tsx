@@ -51,7 +51,9 @@ interface Item {
   description: string;
   files: { path: string; type: string }[];
 }
-const designs: Item[] = catalog.items;
+const designs = catalog.items.filter(
+  (item) => item.type !== "registry:theme",
+) as Item[];
 const repo = "https://github.com/namtran6701/Nam-Design-System";
 
 const categories: {

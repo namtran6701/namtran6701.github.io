@@ -56,13 +56,16 @@ export interface ButtonLinkProps extends Omit<
 type Ripple = { id: number; x: number; y: number; size: number };
 
 const VARIANT_CLASS: Record<ButtonVariant, string> = {
-  primary: "bg-[#f2f2f2] text-[#171717] hover:bg-white",
+  primary: "bg-label text-surface hover:bg-label/85",
   secondary:
-    "border border-[#2b2b2b] bg-[#1e1e1e] text-[#f2f2f2] hover:border-neutral-600",
-  ghost: "text-neutral-400 hover:text-[#f2f2f2] hover:bg-white/5",
-  outline:
-    "border border-[#262626] bg-transparent text-[#f2f2f2] hover:bg-white/5",
+    "border border-separator bg-fill text-label hover:border-secondary-label",
+  ghost: "text-secondary-label hover:text-label hover:bg-fill",
+  outline: "border border-separator bg-transparent text-label hover:bg-fill",
 };
+
+// Smaller sizes keep their look; the invisible ::before stretches the target to 44px.
+const HIT_AREA =
+  "before:absolute before:top-1/2 before:left-1/2 before:h-full before:min-h-11 before:w-full before:min-w-11 before:-translate-x-1/2 before:-translate-y-1/2";
 
 const SIZE_CLASS: Record<ButtonSize, string> = {
   sm: "h-8 px-3 text-xs gap-1.5 rounded-full",
@@ -124,10 +127,10 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         transition={SPRING_PRESS}
         onPointerDown={handlePointerDown}
         className={twMerge(
-          "inline-flex items-center justify-center font-medium select-none",
-          "transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-400",
+          "relative inline-flex items-center justify-center font-medium select-none",
+          HIT_AREA,
+          "transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-label",
           "disabled:pointer-events-none disabled:opacity-50",
-          ripple ? "relative overflow-hidden" : "",
           VARIANT_CLASS[variant],
           SIZE_CLASS[size],
           className,
@@ -192,8 +195,9 @@ export const ButtonLink = forwardRef<HTMLAnchorElement, ButtonLinkProps>(
         whileHover={reduce || !canHover ? undefined : { scale: 1.02 }}
         transition={SPRING_PRESS}
         className={twMerge(
-          "inline-flex items-center justify-center font-medium select-none",
-          "transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-400",
+          "relative inline-flex items-center justify-center font-medium select-none",
+          HIT_AREA,
+          "transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-label",
           VARIANT_CLASS[variant],
           SIZE_CLASS[size],
           className,

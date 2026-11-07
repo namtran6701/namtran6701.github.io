@@ -24,7 +24,7 @@ Open the URL printed in the terminal. `npm run build` generates the installable 
 
 ### Add your own component
 
-1. Save `registry/my-card.tsx` with a named React export. Keep files directly in `registry/`; the gallery's source viewer only reads that folder. Use Tailwind classes or declare and ship all CSS dependencies. Interactive Next.js-compatible components should start with `'use client'`.
+1. Save `registry/my-card.tsx` with a named React export. Keep files directly in `registry/`; the gallery's source viewer only reads that folder. Use the theme token classes (`text-label`, `bg-surface`, `border-separator`, and so on) instead of raw colors. Interactive Next.js-compatible components should start with `'use client'`.
 2. Add this entry to the `items` array in `registry.json`:
 
 ```json
@@ -33,6 +33,9 @@ Open the URL printed in the terminal. `npm run build` generates the installable 
   "type": "registry:block",
   "title": "My card",
   "description": "Describe when you would use it.",
+  "registryDependencies": [
+    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+  ],
   "files": [{ "path": "registry/my-card.tsx", "type": "registry:component" }]
 }
 ```
@@ -47,7 +50,7 @@ git commit -m "Add my card"
 git push
 ```
 
-Use props for app-specific text, data, and callbacks. The included examples use ordinary Tailwind v4 colors and need no gallery CSS, fonts, or theme variables. Preview callback messages are demonstrations; connect callbacks to real app behavior after installation.
+Use props for app-specific text, data, and callbacks. Components read their colors from the `nam-theme` item, which the CLI installs with each one. Dark mode follows the `.dark` class on `<html>`, the shadcn convention. Preview callback messages are demonstrations; connect callbacks to real app behavior after installation.
 
 ## Install in another app
 

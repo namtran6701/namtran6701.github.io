@@ -189,7 +189,7 @@ const ScrollProgress = ({
       ref={rootRef}
       data-slot="scroll-progress"
       className={cn(
-        "fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] left-1/2 z-50 -translate-x-1/2 text-neutral-900 lg:hidden",
+        "fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] left-1/2 z-50 -translate-x-1/2 text-label lg:hidden",
         className,
       )}
       {...props}
@@ -224,7 +224,7 @@ const ScrollProgress = ({
         <motion.div
           data-slot="scroll-progress-surface"
           className={cn(
-            "absolute bottom-0 left-1/2 -translate-x-1/2 overflow-hidden border border-neutral-200/60 bg-white/90 shadow-lg backdrop-blur-md",
+            "absolute bottom-0 left-1/2 -translate-x-1/2 overflow-hidden border border-separator/60 bg-surface/90 shadow-lg backdrop-blur-md [@media(prefers-reduced-transparency:reduce)]:bg-surface [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none",
             squircle,
           )}
           initial={false}
@@ -266,15 +266,15 @@ const ScrollProgress = ({
                           "relative flex min-h-11 w-full items-center gap-3 rounded-[14px] px-3 py-2 text-left text-sm font-medium leading-none transition-colors",
                           squircle,
                           isActive
-                            ? "text-neutral-900"
-                            : "text-neutral-600 hover:text-neutral-800",
+                            ? "text-label"
+                            : "text-secondary-label hover:text-label",
                         )}
                       >
                         {isActive && (
                           <motion.span
                             layoutId={`${layoutId}-active`}
                             className={cn(
-                              "absolute inset-0 rounded-[14px] bg-neutral-900/10",
+                              "absolute inset-0 rounded-[14px] bg-label/10",
                               squircle,
                             )}
                             transition={
@@ -285,7 +285,7 @@ const ScrollProgress = ({
                         <motion.span
                           className={cn(
                             "relative h-1.5 w-1.5 shrink-0 rounded-full",
-                            isActive ? "bg-neutral-900" : "bg-neutral-900/30",
+                            isActive ? "bg-label" : "bg-label/30",
                           )}
                           initial={
                             reduceMotion
@@ -353,7 +353,7 @@ const ScrollProgress = ({
                       r="10"
                       fill="none"
                       strokeWidth="2.5"
-                      className="stroke-neutral-900/15"
+                      className="stroke-label/15"
                     />
                     <motion.circle
                       cx="12"
@@ -362,7 +362,7 @@ const ScrollProgress = ({
                       fill="none"
                       strokeWidth="2.5"
                       strokeLinecap="round"
-                      className="stroke-neutral-900"
+                      className="stroke-label"
                       style={{
                         pathLength: reduceMotion ? scrollYProgress : progress,
                       }}
@@ -383,7 +383,7 @@ const ScrollProgress = ({
                       <motion.span
                         key={labelVersion.current}
                         data-slot="scroll-progress-label"
-                        className="absolute inset-y-0 left-0 flex items-center whitespace-nowrap text-sm font-medium leading-none text-neutral-900"
+                        className="absolute inset-y-0 left-0 flex items-center whitespace-nowrap text-sm font-medium leading-none text-label"
                         initial={
                           reduceMotion
                             ? { opacity: 0 }

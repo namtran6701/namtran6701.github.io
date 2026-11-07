@@ -33,6 +33,7 @@ success: #16a34a, dark #4ade80. Confirmation.
 warning: #b45309, dark #fbbf24. Caution.
 info: #2563eb, dark #60a5fa. Neutral notices.
 Use a status color only for that status, always paired with text or an icon.
+Apps get these tokens, and Tailwind classes like text-label and bg-surface, by installing the nam-theme registry item.
 Do: write color: var(--secondary-label).
 Don't: hardcode hex values in components, or use destructive red for emphasis.
 
@@ -45,8 +46,13 @@ Flat canvas and surface colors stay the default because they never compete with 
 Do: a pricing-report hero over tinted scans of charts and newsprint with a faint grain.
 Don't: use unrelated stock imagery, full-contrast photos behind text, or layered backgrounds on every section.
 
+Materials
+Use translucent blur only for chrome that floats over content, like sticky headers, floating controls, and sheets, so people keep a sense of what is underneath. Keep at least 85% surface behind text so it still passes contrast. Never use translucency behind long text or on content itself. Under prefers-reduced-transparency, replace the material with the solid surface color.
+Do: a sticky header with color-mix(in srgb, var(--surface) 85%, transparent) and a backdrop blur.
+Don't: stack translucent layers, or blur behind body text.
+
 Typography
-Use -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif. Use named styles, never ad hoc sizes.
+Use -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif. Use named styles, never ad hoc sizes. Set sizes in rem so text follows the browser font-size setting; values below are px at the 16px default.
 Display: clamp(40px, 6vw, 64px) / 1.05, weight 650. Hero headline, once per page.
 Title 1: 32px / 1.2, weight 600. Page or section title.
 Title 2: 24px / 1.25, weight 600. Subsection or dialog title.

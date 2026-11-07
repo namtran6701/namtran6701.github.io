@@ -4,6 +4,50 @@
   "homepage": "https://github.com/namtran6701/Nam-Design-System",
   "items": [
     {
+      "name": "nam-theme",
+      "type": "registry:theme",
+      "title": "Nam theme",
+      "description": "Role color tokens for light and dark mode. Every component installs it.",
+      "cssVars": {
+        "theme": {
+          "color-label": "var(--label)",
+          "color-secondary-label": "var(--secondary-label)",
+          "color-separator": "var(--separator)",
+          "color-fill": "var(--fill)",
+          "color-surface": "var(--surface)",
+          "color-canvas": "var(--canvas)",
+          "color-destructive": "var(--destructive)",
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)",
+          "color-info": "var(--info)"
+        },
+        "light": {
+          "label": "#1d1d1d",
+          "secondary-label": "#6e6e6e",
+          "separator": "#dedede",
+          "fill": "#f1f1f1",
+          "surface": "#ffffff",
+          "canvas": "#f5f5f5",
+          "destructive": "#d92d20",
+          "success": "#16a34a",
+          "warning": "#b45309",
+          "info": "#2563eb"
+        },
+        "dark": {
+          "label": "#f5f5f5",
+          "secondary-label": "#a1a1a1",
+          "separator": "#333333",
+          "fill": "#262626",
+          "surface": "#171717",
+          "canvas": "#0a0a0a",
+          "destructive": "#f97066",
+          "success": "#4ade80",
+          "warning": "#fbbf24",
+          "info": "#60a5fa"
+        }
+      }
+    },
+    {
       "name": "nam-button",
       "type": "registry:ui",
       "title": "Everyday button",
@@ -14,6 +58,9 @@
           "path": "registry/nam-button.tsx",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
       ]
     },
     {
@@ -27,6 +74,9 @@
           "path": "registry/motion-button.tsx",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
       ]
     },
     {
@@ -39,6 +89,9 @@
           "path": "registry/profile-card.tsx",
           "type": "registry:component"
         }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
       ]
     },
     {
@@ -51,6 +104,9 @@
           "path": "registry/empty-state.tsx",
           "type": "registry:component"
         }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
       ]
     },
     {
@@ -70,12 +126,15 @@
           "type": "registry:component",
           "target": "components/feedback-widget/motion-button.tsx"
         }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
       ]
     },
     {
       "name": "hook-sidebar",
       "type": "registry:ui",
-      "title": "Hook sidebar \u2014 desktop",
+      "title": "Hook sidebar — desktop",
       "description": "Favorite desktop scrolling navigation with an animated hook rail. For screens 1024px and wider.",
       "dependencies": ["motion", "tailwind-merge"],
       "files": [
@@ -83,12 +142,15 @@
           "path": "registry/hook-sidebar.tsx",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
       ]
     },
     {
       "name": "scroll-progress",
       "type": "registry:ui",
-      "title": "Scroll progress \u2014 mobile",
+      "title": "Scroll progress — mobile",
       "description": "A floating progress pill that expands into section navigation. For screens below 1024px.",
       "dependencies": ["motion", "tailwind-merge"],
       "files": [
@@ -96,6 +158,9 @@
           "path": "registry/scroll-progress.tsx",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
       ]
     }
   ]

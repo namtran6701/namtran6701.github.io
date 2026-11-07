@@ -96,7 +96,7 @@ export function HookSidebar({
   value,
   defaultValue = 0,
   onChange,
-  color = "#FC4C01",
+  color,
   dashed = true,
   className,
   ...props
@@ -149,13 +149,13 @@ export function HookSidebar({
     <nav
       data-slot="hook-sidebar"
       aria-label={label}
-      className={cn("hidden flex-col text-neutral-900 lg:flex", className)}
+      className={cn("hidden flex-col text-label lg:flex", className)}
       {...props}
     >
       {label && (
         <span
           data-slot="hook-sidebar-label"
-          className="pb-3 pl-0.5 pr-2 font-sans text-sm font-medium uppercase tracking-wide text-neutral-900"
+          className="pb-3 pl-0.5 pr-2 font-sans text-sm font-medium uppercase tracking-wide text-label"
         >
           {label}
         </span>
@@ -171,7 +171,7 @@ export function HookSidebar({
           y={hoverY}
           visible={(pointerInside || focusInside) && hoverIndex !== activeIndex}
           dashed={dashed}
-          className="text-neutral-400"
+          className="text-secondary-label"
         />
         <Rail
           y={activeY}
@@ -202,9 +202,7 @@ export function HookSidebar({
             onClick: () => select(index),
             className: cn(
               "rounded-lg py-1.5 pl-5 pr-2 text-left text-sm transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current motion-reduce:transition-none",
-              isActive
-                ? "text-neutral-900"
-                : "text-neutral-500 hover:text-neutral-700",
+              isActive ? "text-label" : "text-secondary-label hover:text-label",
             ),
           };
 
