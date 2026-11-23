@@ -40,6 +40,11 @@ Dark mode
 Dark mode is its own palette, not an inversion. Show elevation with lighter surfaces instead of shadows. Use #f5f5f5 for text instead of pure white, and slightly desaturated status colors. Respect prefers-color-scheme and offer a manual override. Recheck contrast in both modes.
 Don't: put long text on a pure #000000 background.
 
+Backgrounds
+Flat canvas and surface colors stay the default because they never compete with content. Give hero and feature sections identity with a layered background instead: a few images tied to the subject, tinted toward the neutral palette, with a light texture on top. Map darks to a dark gray instead of pure black and lift lights only slightly, so contrast stays low and the layer reads as atmosphere, not content. Keep text on it at 4.5:1, add a solid scrim where it falls short, and keep long reading areas on a flat surface.
+Do: a pricing-report hero over tinted scans of charts and newsprint with a faint grain.
+Don't: use unrelated stock imagery, full-contrast photos behind text, or layered backgrounds on every section.
+
 Typography
 Use -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif. Use named styles, never ad hoc sizes.
 Display: clamp(40px, 6vw, 64px) / 1.05, weight 650. Hero headline, once per page.
