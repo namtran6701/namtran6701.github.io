@@ -434,7 +434,7 @@ export function FeedbackWidget({
                           placeholder={placeholder}
                           disabled={busy}
                           rows={3}
-                          className="mt-2 w-full resize-none bg-transparent text-base text-label rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-label placeholder:text-secondary-label md:text-sm"
+                          className="mt-2 w-full resize-none bg-transparent text-base text-label rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent placeholder:text-secondary-label md:text-sm"
                         />
                       </div>
 
@@ -453,7 +453,7 @@ export function FeedbackWidget({
                           size="md"
                           onClick={submit}
                           disabled={busy || message.trim().length === 0}
-                          className="flex-1 bg-label text-surface hover:bg-label/85"
+                          className="flex-1 bg-accent text-on-accent hover:bg-accent/85"
                         >
                           {busy ? "Sending…" : "Submit"}
                         </Button>
@@ -497,7 +497,7 @@ export function FeedbackWidget({
               aria-expanded={false}
               whileTap={reduce ? undefined : { scale: 0.92 }}
               className={cn(
-                "focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-label absolute bottom-0 flex h-12 w-12 items-center justify-center bg-transparent text-label",
+                "focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-accent absolute bottom-0 flex h-12 w-12 items-center justify-center bg-transparent text-label",
                 left ? "left-0" : "right-0",
               )}
             >

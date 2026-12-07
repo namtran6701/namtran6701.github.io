@@ -11,15 +11,15 @@ export function NamButton({
   variant?: "primary" | "secondary" | "outline";
 }) {
   const variants = {
-    primary: "bg-label text-surface hover:bg-label/85",
-    secondary: "bg-fill text-label hover:bg-separator",
+    primary: "bg-accent text-on-accent hover:bg-accent/85",
+    secondary: "bg-fill text-accent hover:bg-separator",
     outline: "border border-separator bg-surface text-label hover:bg-fill",
   };
   return (
     <button
       type={type}
       className={twMerge(
-        "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-label disabled:cursor-not-allowed disabled:opacity-50",
+        "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50",
         variants[variant],
         className,
       )}

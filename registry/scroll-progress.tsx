@@ -285,7 +285,7 @@ const ScrollProgress = ({
                         <motion.span
                           className={cn(
                             "relative h-1.5 w-1.5 shrink-0 rounded-full",
-                            isActive ? "bg-label" : "bg-label/30",
+                            isActive ? "bg-accent" : "bg-label/30",
                           )}
                           initial={
                             reduceMotion

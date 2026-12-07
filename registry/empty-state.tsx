@@ -26,7 +26,7 @@ export function EmptyState({
       <button
         type="button"
         onClick={onAction}
-        className="mt-5 min-h-11 rounded-xl bg-label px-5 py-2.5 text-sm font-semibold text-surface transition-colors hover:bg-label/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-label"
+        className="mt-5 min-h-11 rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-on-accent transition-colors hover:bg-accent/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
         {actionLabel}
       </button>

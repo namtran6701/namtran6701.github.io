@@ -56,7 +56,7 @@ export interface ButtonLinkProps extends Omit<
 type Ripple = { id: number; x: number; y: number; size: number };
 
 const VARIANT_CLASS: Record<ButtonVariant, string> = {
-  primary: "bg-label text-surface hover:bg-label/85",
+  primary: "bg-accent text-on-accent hover:bg-accent/85",
   secondary:
     "border border-separator bg-fill text-label hover:border-secondary-label",
   ghost: "text-secondary-label hover:text-label hover:bg-fill",
@@ -129,7 +129,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         className={twMerge(
           "relative inline-flex items-center justify-center font-medium select-none",
           HIT_AREA,
-          "transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-label",
+          "transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent",
           "disabled:pointer-events-none disabled:opacity-50",
           VARIANT_CLASS[variant],
           SIZE_CLASS[size],
@@ -197,7 +197,7 @@ export const ButtonLink = forwardRef<HTMLAnchorElement, ButtonLinkProps>(
         className={twMerge(
           "relative inline-flex items-center justify-center font-medium select-none",
           HIT_AREA,
-          "transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-label",
+          "transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent",
           VARIANT_CLASS[variant],
           SIZE_CLASS[size],
           className,
