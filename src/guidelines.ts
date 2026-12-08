@@ -117,6 +117,23 @@ export const guidelines: Record<string, Guideline> = {
       "Rail animation is decorative and hidden from assistive technology.",
     ],
   },
+  "expandable-tabs": {
+    use: [
+      "Give a workspace quick access to a few related panels, such as files, activity, and team.",
+      "Use familiar icons and short labels that fit on a narrow screen.",
+    ],
+    avoid: [
+      "Primary navigation between pages.",
+      "Long forms or content that needs the available page width.",
+    ],
+    states: ["Collapsed", "Expanded", "Hover", "Focus", "Reduced motion"],
+    a11y: [
+      "Every trigger is a named button linked to its panel, with a 44 × 44px minimum target.",
+      "Tab, the left and right arrows, Home, and End move focus. Enter and Space toggle the focused panel.",
+      "Escape closes an open panel and returns focus to its trigger.",
+      "Reduced motion shows each state immediately.",
+    ],
+  },
   "scroll-progress": {
     use: [
       "Long reads and single pages on mobile.",

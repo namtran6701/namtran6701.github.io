@@ -175,6 +175,22 @@
       ]
     },
     {
+      "name": "expandable-tabs",
+      "type": "registry:block",
+      "title": "Expandable tabs",
+      "description": "A compact icon bar that opens a panel and widens the active tab to show its label.",
+      "dependencies": ["motion", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/expandable-tabs.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
       "name": "scroll-progress",
       "type": "registry:ui",
       "title": "Scroll progress — mobile",

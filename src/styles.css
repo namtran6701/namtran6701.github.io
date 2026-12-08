@@ -579,6 +579,13 @@ h2 {
 .empty-state {
   background: linear-gradient(150deg, var(--canvas), var(--fill));
 }
+.expandable-tabs {
+  background: radial-gradient(
+    ellipse at 50% 100%,
+    color-mix(in srgb, var(--surface), var(--accent) 9%),
+    var(--canvas) 75%
+  );
+}
 .card-preview > article {
   padding: 24px;
   box-shadow: 0 12px 24px #3333330a;
@@ -886,6 +893,7 @@ dialog::backdrop {
 .view-tabs {
   background: color-mix(in srgb, var(--label) 8%, var(--canvas));
   border-radius: 12px;
+  flex-wrap: wrap;
   padding: 4px;
   width: fit-content;
 }
