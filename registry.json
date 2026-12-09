@@ -95,6 +95,10 @@
       "type": "registry:ui",
       "title": "Motion buttons",
       "description": "Pill buttons with spring feedback, four variants, and an optional ripple.",
+      "categories": ["motion", "forms"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/components/motion/button"
+      },
       "dependencies": ["motion", "tailwind-merge"],
       "files": [
         {
@@ -141,6 +145,10 @@
       "type": "registry:block",
       "title": "Feedback widget",
       "description": "A corner trigger that expands into a feedback form, with sending, success, and retry states.",
+      "categories": ["motion", "feedback"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/components/blocks/feedback-widget"
+      },
       "dependencies": ["lucide-react", "motion", "tailwind-merge"],
       "files": [
         {
@@ -163,6 +171,7 @@
       "type": "registry:ui",
       "title": "Hook sidebar — desktop",
       "description": "Favorite desktop scrolling navigation with an animated hook rail. For screens 1024px and wider.",
+      "categories": ["motion", "navigation"],
       "dependencies": ["motion", "tailwind-merge"],
       "files": [
         {
@@ -179,6 +188,10 @@
       "type": "registry:block",
       "title": "Expandable tabs",
       "description": "A compact icon bar that opens a panel and widens the active tab to show its label.",
+      "categories": ["motion", "navigation"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/components/blocks/expandable-tabs"
+      },
       "dependencies": ["motion", "tailwind-merge"],
       "files": [
         {
@@ -191,14 +204,355 @@
       ]
     },
     {
+      "name": "preview-rail",
+      "type": "registry:ui",
+      "title": "Preview rail",
+      "description": "Navigation links with springing markers and a preview of each destination.",
+      "categories": ["motion", "navigation"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/components/motion/preview-rail"
+      },
+      "dependencies": ["motion", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/preview-rail.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "spring-accordion",
+      "type": "registry:ui",
+      "title": "Spring accordion",
+      "description": "Expandable rows for settings and help content, with a soft spring as adjacent rows move.",
+      "categories": ["motion", "navigation"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/components/motion/bouncy-accordion"
+      },
+      "dependencies": ["lucide-react", "motion", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/spring-accordion.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "number-ticker",
+      "type": "registry:ui",
+      "title": "Number ticker",
+      "description": "A rolling value change for dashboard metrics, balances, and totals.",
+      "categories": ["motion", "visuals"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/components/motion/number"
+      },
+      "dependencies": ["motion", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/number-ticker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
       "name": "scroll-progress",
       "type": "registry:ui",
       "title": "Scroll progress — mobile",
       "description": "A floating progress pill that expands into section navigation. For screens below 1024px.",
+      "categories": ["motion", "navigation"],
       "dependencies": ["motion", "tailwind-merge"],
       "files": [
         {
           "path": "registry/scroll-progress.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "animated-switch",
+      "type": "registry:ui",
+      "title": "Animated switch",
+      "description": "A sliding toggle for settings that take effect immediately.",
+      "categories": ["motion", "forms"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/components/motion/switch"
+      },
+      "dependencies": ["tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/animated-switch.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "animated-checkbox",
+      "type": "registry:ui",
+      "title": "Animated checkbox",
+      "description": "A form checkbox with animated check feedback and a mixed state for bulk selection.",
+      "categories": ["motion", "forms"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/components/motion/checkbox"
+      },
+      "dependencies": ["lucide-react", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/animated-checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "range-slider",
+      "type": "registry:ui",
+      "title": "Range slider",
+      "description": "A keyboard-friendly range input with a thumb that lifts as you adjust it.",
+      "categories": ["motion", "forms"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/components/motion/range-slider"
+      },
+      "dependencies": ["tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/range-slider.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "adaptive-stepper",
+      "type": "registry:ui",
+      "title": "Adaptive stepper",
+      "description": "A bounded quantity selector with a rolling value and clear minimum and maximum states.",
+      "categories": ["motion", "forms"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/components/motion/adaptive-stepper"
+      },
+      "dependencies": ["lucide-react", "motion", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/adaptive-stepper.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "color-selector",
+      "type": "registry:ui",
+      "title": "Color selector",
+      "description": "Named swatches with a selection ring that moves between colors.",
+      "categories": ["motion", "forms"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/components/motion/color-selector"
+      },
+      "dependencies": ["motion", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/color-selector.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "animated-tabs",
+      "type": "registry:ui",
+      "title": "Animated tabs",
+      "description": "A sliding selection pill for switching between views in the same workspace.",
+      "categories": ["motion", "navigation"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/components/motion/tabs"
+      },
+      "dependencies": ["motion", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/animated-tabs.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "animated-pagination",
+      "type": "registry:ui",
+      "title": "Animated pagination",
+      "description": "A compact page navigator with a sliding current-page marker.",
+      "categories": ["motion", "navigation"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/components/motion/pagination"
+      },
+      "dependencies": ["lucide-react", "motion", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/animated-pagination.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "animated-breadcrumb",
+      "type": "registry:ui",
+      "title": "Animated breadcrumb",
+      "description": "A page trail that tucks longer paths into an expandable list.",
+      "categories": ["motion", "navigation"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/components/motion/breadcrumb"
+      },
+      "dependencies": ["lucide-react", "motion", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/animated-breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "animated-badge",
+      "type": "registry:ui",
+      "title": "Animated badge",
+      "description": "A compact status label with an icon that animates when the state changes.",
+      "categories": ["motion", "feedback"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/components/motion/animated-badge"
+      },
+      "dependencies": ["lucide-react", "motion", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/animated-badge.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "animated-alert",
+      "type": "registry:ui",
+      "title": "Animated alert",
+      "description": "An inline notice that enters smoothly and can be dismissed when appropriate.",
+      "categories": ["motion", "feedback"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/components/motion/alert"
+      },
+      "dependencies": ["lucide-react", "motion", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/animated-alert.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "animated-avatar-group",
+      "type": "registry:ui",
+      "title": "Animated avatar group",
+      "description": "Overlapping avatars that lift on hover and expand to reveal the full team.",
+      "categories": ["motion", "visuals"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/components/motion/avatar-group"
+      },
+      "dependencies": ["motion", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/animated-avatar-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "loading-indicator",
+      "type": "registry:ui",
+      "title": "Loading indicator",
+      "description": "Dots, bars, or a spinner paired with text that explains what is loading.",
+      "categories": ["motion", "feedback"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/components/motion/loader"
+      },
+      "dependencies": ["lucide-react", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/loading-indicator.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "before-after-slider",
+      "type": "registry:ui",
+      "title": "Before and after slider",
+      "description": "An adjustable divider for comparing two versions of the same image or layout.",
+      "categories": ["motion", "visuals"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/components/motion/before-after-slider"
+      },
+      "dependencies": ["lucide-react", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/before-after-slider.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "tilt-card",
+      "type": "registry:ui",
+      "title": "Tilt card",
+      "description": "A card that tilts gently toward the pointer and follows it with a soft highlight.",
+      "categories": ["motion", "visuals"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/components/motion/tilt-card"
+      },
+      "dependencies": ["motion", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/tilt-card.tsx",
           "type": "registry:ui"
         }
       ],

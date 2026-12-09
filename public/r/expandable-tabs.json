@@ -17,5 +17,12 @@
       "type": "registry:component"
     }
   ],
+  "meta": {
+    "referenceUrl": "https://beui.dev/components/blocks/expandable-tabs"
+  },
+  "categories": [
+    "motion",
+    "navigation"
+  ],
   "type": "registry:block"
 }

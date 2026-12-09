@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "loading-indicator",
+  "title": "Loading indicator",
+  "description": "Dots, bars, or a spinner paired with text that explains what is loading.",
+  "dependencies": [
+    "lucide-react",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/loading-indicator.tsx",
+      "content": "// Inspired by https://beui.dev/components/motion/loader\nimport { LoaderCircle } from \"lucide-react\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport interface LoadingIndicatorProps {\n  label: string;\n  variant?: \"dots\" | \"bars\" | \"spinner\";\n  className?: string;\n}\n\nconst delays = [0, 150, 300];\n\nexport function LoadingIndicator({\n  label,\n  variant = \"dots\",\n  className,\n}: LoadingIndicatorProps) {\n  return (\n    <span\n      role=\"status\"\n      className={twMerge(\n        \"inline-flex max-w-full items-center gap-3 text-sm/5 wrap-anywhere text-label\",\n        className,\n      )}\n    >\n      <span\n        aria-hidden=\"true\"\n        className=\"inline-flex h-5 w-8 shrink-0 items-center justify-center gap-1 text-info\"\n      >\n        {variant === \"spinner\" ? (\n          <LoaderCircle size={16} className=\"motion-safe:animate-spin\" />\n        ) : (\n          delays.map((delay) => (\n            <span\n              key={delay}\n              style={{ animationDelay: `${delay}ms` }}\n              className={twMerge(\n                \"w-1.5 rounded-full bg-current motion-safe:animate-pulse\",\n                variant === \"bars\" ? \"h-4\" : \"h-1.5\",\n              )}\n            />\n          ))\n        )}\n      </span>\n      {label}\n    </span>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "referenceUrl": "https://beui.dev/components/motion/loader"
+  },
+  "categories": [
+    "motion",
+    "feedback"
+  ],
+  "type": "registry:ui"
+}

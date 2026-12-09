@@ -17,5 +17,9 @@
       "type": "registry:ui"
     }
   ],
+  "categories": [
+    "motion",
+    "navigation"
+  ],
   "type": "registry:ui"
 }

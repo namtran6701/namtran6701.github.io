@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "adaptive-stepper",
+  "title": "Adaptive stepper",
+  "description": "A bounded quantity selector with a rolling value and clear minimum and maximum states.",
+  "dependencies": [
+    "lucide-react",
+    "motion",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/adaptive-stepper.tsx",
+      "content": "\"use client\";\n\n// Inspired by https://beui.dev/components/motion/adaptive-stepper\nimport { Minus, Plus } from \"lucide-react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"motion/react\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport interface AdaptiveStepperProps {\n  label: string;\n  value: number;\n  min?: number;\n  max?: number;\n  onValueChange: (value: number) => void;\n  className?: string;\n}\n\nconst buttonStyle =\n  \"grid size-11 shrink-0 cursor-pointer place-items-center rounded-lg hover:bg-fill focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-35\";\n\nexport function AdaptiveStepper({\n  label,\n  value,\n  min = 0,\n  max = Number.MAX_SAFE_INTEGER,\n  onValueChange,\n  className,\n}: AdaptiveStepperProps) {\n  const reduceMotion = useReducedMotion();\n\n  return (\n    <div\n      role=\"group\"\n      aria-label={label}\n      className={twMerge(\n        \"inline-flex max-w-full items-center gap-1 rounded-xl border border-separator bg-surface p-1 text-label\",\n        className,\n      )}\n    >\n      <button\n        type=\"button\"\n        className={buttonStyle}\n        title=\"Decrease\"\n        aria-label={`Decrease ${label}`}\n        disabled={value <= min}\n        onClick={() => onValueChange(Math.max(min, value - 1))}\n      >\n        <Minus size={16} aria-hidden=\"true\" />\n      </button>\n      <output aria-label={label} className=\"sr-only\">\n        {value}\n      </output>\n      <span\n        aria-hidden=\"true\"\n        className=\"relative block min-w-8 overflow-hidden text-center text-sm/5 font-semibold tabular-nums\"\n      >\n        {reduceMotion ? (\n          value\n        ) : (\n          <AnimatePresence initial={false} mode=\"popLayout\">\n            <motion.span\n              key={value}\n              className=\"block wrap-anywhere\"\n              initial={{ y: 7, opacity: 0 }}\n              animate={{ y: 0, opacity: 1 }}\n              exit={{ y: -7, opacity: 0 }}\n              transition={{ duration: 0.18, ease: \"easeOut\" }}\n            >\n              {value}\n            </motion.span>\n          </AnimatePresence>\n        )}\n      </span>\n      <button\n        type=\"button\"\n        className={buttonStyle}\n        title=\"Increase\"\n        aria-label={`Increase ${label}`}\n        disabled={value >= max}\n        onClick={() => onValueChange(Math.min(max, value + 1))}\n      >\n        <Plus size={16} aria-hidden=\"true\" />\n      </button>\n    </div>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "referenceUrl": "https://beui.dev/components/motion/adaptive-stepper"
+  },
+  "categories": [
+    "motion",
+    "forms"
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "animated-checkbox",
+  "title": "Animated checkbox",
+  "description": "A form checkbox with animated check feedback and a mixed state for bulk selection.",
+  "dependencies": [
+    "lucide-react",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/animated-checkbox.tsx",
+      "content": "\"use client\";\n\n// Inspired by https://beui.dev/components/motion/checkbox\nimport { Check, Minus } from \"lucide-react\";\nimport { useLayoutEffect, useRef, type InputHTMLAttributes } from \"react\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport interface AnimatedCheckboxProps extends Omit<\n  InputHTMLAttributes<HTMLInputElement>,\n  \"type\" | \"size\"\n> {\n  label: string;\n  indeterminate?: boolean;\n}\n\nexport function AnimatedCheckbox({\n  label,\n  className,\n  indeterminate = false,\n  onChange,\n  ...props\n}: AnimatedCheckboxProps) {\n  const input = useRef<HTMLInputElement>(null);\n  useLayoutEffect(() => {\n    if (input.current) input.current.indeterminate = indeterminate;\n  }, [indeterminate]);\n\n  return (\n    <label\n      className={twMerge(\n        \"relative flex min-h-11 w-full items-center gap-3 rounded-xl text-sm/5 font-medium text-label has-[:enabled]:cursor-pointer has-[:disabled]:opacity-60\",\n        className,\n      )}\n    >\n      <input\n        {...props}\n        ref={input}\n        type=\"checkbox\"\n        className=\"peer sr-only\"\n        onChange={(event) => {\n          event.currentTarget.indeterminate = indeterminate;\n          onChange?.(event);\n        }}\n      />\n      <span\n        aria-hidden=\"true\"\n        className=\"grid size-5 shrink-0 place-items-center rounded-md border border-secondary-label bg-surface peer-checked:border-accent peer-checked:bg-accent peer-indeterminate:border-accent peer-indeterminate:bg-accent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent peer-checked:[&>.check]:scale-100 peer-checked:[&>.check]:opacity-100 peer-indeterminate:[&>.check]:hidden peer-indeterminate:[&>.mixed]:block\"\n      >\n        <Check\n          size={14}\n          className=\"check scale-50 text-on-accent opacity-0 transition-[scale,opacity] duration-200 motion-reduce:transition-none\"\n        />\n        <Minus size={14} className=\"mixed hidden text-on-accent\" />\n      </span>\n      <span className=\"min-w-0 wrap-anywhere\">{label}</span>\n    </label>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "referenceUrl": "https://beui.dev/components/motion/checkbox"
+  },
+  "categories": [
+    "motion",
+    "forms"
+  ],
+  "type": "registry:ui"
+}

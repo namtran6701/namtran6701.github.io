@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "animated-pagination",
+  "title": "Animated pagination",
+  "description": "A compact page navigator with a sliding current-page marker.",
+  "dependencies": [
+    "lucide-react",
+    "motion",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/animated-pagination.tsx",
+      "content": "\"use client\";\n\n// Inspired by https://beui.dev/components/motion/pagination\nimport { ChevronLeft, ChevronRight } from \"lucide-react\";\nimport { LayoutGroup, motion, useReducedMotion } from \"motion/react\";\nimport { useId } from \"react\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport interface AnimatedPaginationProps {\n  page: number;\n  pageCount: number;\n  onPageChange: (page: number) => void;\n  label?: string;\n  className?: string;\n}\n\nconst buttonStyle =\n  \"relative isolate grid size-11 shrink-0 cursor-pointer place-items-center rounded-xl text-sm tabular-nums text-label hover:bg-fill focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40\";\n\nexport function AnimatedPagination({\n  page,\n  pageCount,\n  onPageChange,\n  label = \"Pagination\",\n  className,\n}: AnimatedPaginationProps) {\n  const id = useId();\n  const reduceMotion = useReducedMotion();\n  if (!Number.isFinite(pageCount) || pageCount < 1) return null;\n\n  const total = Math.floor(pageCount);\n  const current = Number.isFinite(page)\n    ? Math.max(1, Math.min(total, Math.trunc(page)))\n    : 1;\n  const firstVisible = Math.max(1, Math.min(current - 1, total - 2));\n  const pages = Array.from(\n    { length: Math.min(total, 3) },\n    (_, index) => firstVisible + index,\n  );\n\n  return (\n    <nav\n      aria-label={label}\n      className={twMerge(\"@container w-full min-w-0\", className)}\n    >\n      <LayoutGroup id={id}>\n        <div className=\"flex items-center justify-between gap-1 rounded-xl border border-separator bg-surface p-1\">\n          <button\n            type=\"button\"\n            title=\"Previous page\"\n            aria-label=\"Previous page\"\n            disabled={current === 1}\n            onClick={() => onPageChange(current - 1)}\n            className={buttonStyle}\n          >\n            <ChevronLeft\n              size={16}\n              aria-hidden=\"true\"\n              className=\"rtl:rotate-180\"\n            />\n          </button>\n          <div className=\"hidden min-w-0 gap-1 @min-[16rem]:flex\">\n            {pages.map((number) => (\n              <button\n                key={number}\n                type=\"button\"\n                aria-label={`Page ${number}`}\n                aria-current={number === current ? \"page\" : undefined}\n                onClick={() => {\n                  if (number !== current) onPageChange(number);\n                }}\n                className={twMerge(\n                  buttonStyle,\n                  number === current && \"font-semibold\",\n                )}\n              >\n                {number === current && (\n                  <motion.span\n                    aria-hidden=\"true\"\n                    layoutId={reduceMotion ? undefined : \"current-page\"}\n                    className=\"pointer-events-none absolute inset-0 -z-10 rounded-xl bg-fill\"\n                    transition={{ type: \"spring\", duration: 0.24, bounce: 0.1 }}\n                  />\n                )}\n                {number}\n              </button>\n            ))}\n          </div>\n          <span className=\"min-w-0 px-1 text-center text-sm/5 wrap-anywhere text-label @min-[16rem]:hidden\">\n            Page {current} of {total}\n          </span>\n          <button\n            type=\"button\"\n            title=\"Next page\"\n            aria-label=\"Next page\"\n            disabled={current === total}\n            onClick={() => onPageChange(current + 1)}\n            className={buttonStyle}\n          >\n            <ChevronRight\n              size={16}\n              aria-hidden=\"true\"\n              className=\"rtl:rotate-180\"\n            />\n          </button>\n        </div>\n      </LayoutGroup>\n    </nav>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "referenceUrl": "https://beui.dev/components/motion/pagination"
+  },
+  "categories": [
+    "motion",
+    "navigation"
+  ],
+  "type": "registry:ui"
+}

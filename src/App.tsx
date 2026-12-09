@@ -1,4 +1,5 @@
 import {
+  useEffect,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -6,6 +7,7 @@ import {
   type ReactNode,
 } from "react";
 import {
+  Activity,
   ArrowDownToLine,
   ArrowRight,
   Download,
@@ -29,6 +31,12 @@ import {
 import { ScrollProgressPreview } from "./components/ScrollProgressPreview";
 import { HookSidebarPreview } from "./components/HookSidebarPreview";
 import { ExpandableTabsPreview } from "./components/ExpandableTabsPreview";
+import { collectionPreviews } from "./components/CollectionPreviews";
+import {
+  NumberTickerPreview,
+  PreviewRailPreview,
+  SpringAccordionPreview,
+} from "./components/MotionPreviews";
 import { CopyButton } from "./components/CopyButton";
 import catalog from "../registry.json";
 import designPrinciples from "./design-principles.txt?raw";
@@ -39,17 +47,18 @@ import { ProfileCard } from "../registry/profile-card";
 import { FeedbackWidget } from "../registry/feedback-widget";
 import { EmptyState } from "../registry/empty-state";
 
-const sources = import.meta.glob("../registry/*.tsx", {
+const sources = import.meta.glob<string>("../registry/*.tsx", {
   query: "?raw",
   import: "default",
-  eager: true,
-}) as Record<string, string>;
+});
 
 interface Item {
   name: string;
   type: string;
   title: string;
   description: string;
+  categories?: string[];
+  meta?: { referenceUrl?: string };
   files: { path: string; type: string }[];
 }
 const designs = catalog.items.filter(
@@ -73,7 +82,20 @@ const categories: {
     icon: Code2,
     match: (item) => item.type === "registry:block",
   },
+  {
+    label: "Motion",
+    icon: Activity,
+    match: (item) => item.categories?.includes("motion") ?? false,
+  },
 ];
+
+const motionKinds = [
+  { id: "all", label: "All" },
+  { id: "forms", label: "Forms" },
+  { id: "navigation", label: "Navigation" },
+  { id: "feedback", label: "Feedback" },
+  { id: "visuals", label: "Visuals" },
+] as const;
 
 function typeLabel(type: string) {
   return type.replace(/^registry:/, "").toUpperCase();
@@ -85,8 +107,52 @@ function command(item: Item) {
 
 function sourcesFor(item: Item) {
   return item.files
-    .map((file) => ({ path: file.path, code: sources[`../${file.path}`] }))
-    .filter((file) => typeof file.code === "string");
+    .map((file) => ({ path: file.path, load: sources[`../${file.path}`] }))
+    .filter((file) => typeof file.load === "function");
+}
+
+function SourcePanel({
+  path,
+  load,
+}: {
+  path: string;
+  load: () => Promise<string>;
+}) {
+  const [code, setCode] = useState<string | null>();
+
+  useEffect(() => {
+    let current = true;
+    load().then(
+      (source) => {
+        if (current) setCode(source);
+      },
+      () => {
+        if (current) setCode(null);
+      },
+    );
+    return () => {
+      current = false;
+    };
+  }, [load]);
+
+  if (code == null) {
+    return (
+      <p role="status" className="dialog-description">
+        {code === null
+          ? `Could not load ${path}. Reopen Code to try again.`
+          : "Loading source…"}
+      </p>
+    );
+  }
+
+  return (
+    <div className="source-panel">
+      <CopyButton label="Copy source code" text={code} />
+      <pre tabIndex={0} aria-label={path}>
+        <code>{code}</code>
+      </pre>
+    </div>
+  );
 }
 
 function Modal({
@@ -134,6 +200,8 @@ function Modal({
 export default function App() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState(categories[0].label);
+  const [motionKind, setMotionKind] =
+    useState<(typeof motionKinds)[number]["id"]>("all");
   const [selected, setSelected] = useState<Item | null>(null);
   const [tab, setTab] = useState("Preview");
   const [guide, setGuide] = useState(false);
@@ -154,9 +222,13 @@ export default function App() {
   }
   const previews: Record<string, ReactNode> = useMemo(
     () => ({
+      ...collectionPreviews,
       "hook-sidebar": <HookSidebarPreview />,
       "scroll-progress": <ScrollProgressPreview />,
       "expandable-tabs": <ExpandableTabsPreview />,
+      "preview-rail": <PreviewRailPreview />,
+      "spring-accordion": <SpringAccordionPreview />,
+      "number-ticker": <NumberTickerPreview />,
       "nam-button": (
         <div className="button-examples">
           <NamButton onClick={() => setNotice("Primary button clicked")}>
@@ -246,6 +318,9 @@ export default function App() {
   const items = designs.filter(
     (item) =>
       match(item) &&
+      (category !== "Motion" ||
+        motionKind === "all" ||
+        item.categories?.includes(motionKind)) &&
       `${item.name} ${item.title} ${item.description}`
         .toLowerCase()
         .includes(query.toLowerCase()),
@@ -381,10 +456,38 @@ export default function App() {
                 )}
               </label>
             </div>
-            <div className="design-grid" key={category + query}>
+            {category === "Motion" && (
+              <div
+                role="group"
+                aria-label="Filter motion designs"
+                className="mb-4 flex flex-wrap gap-2"
+              >
+                {motionKinds.map((kind) => (
+                  <button
+                    key={kind.id}
+                    type="button"
+                    aria-label={kind.id === "all" ? "All motion" : undefined}
+                    aria-pressed={motionKind === kind.id}
+                    onClick={() => setMotionKind(kind.id)}
+                    className="min-h-11 min-w-11 cursor-pointer rounded-full border border-separator bg-surface px-3 text-sm/5 text-label hover:bg-fill aria-pressed:bg-fill aria-pressed:font-semibold"
+                  >
+                    {kind.label}
+                  </button>
+                ))}
+              </div>
+            )}
+            <div
+              className="design-grid"
+              key={`${category}:${motionKind}:${query}`}
+            >
               {items.map((item) => (
                 <article key={item.name} className="design-card">
-                  <div className={`card-preview ${item.name}`}>
+                  <div
+                    className={`card-preview ${item.name}`}
+                    data-motion={
+                      item.categories?.includes("motion") || undefined
+                    }
+                  >
                     {previews[item.name] ?? missingPreview}
                   </div>
                   <div className="card-info">
@@ -417,6 +520,7 @@ export default function App() {
                   onClick={() => {
                     setQuery("");
                     setCategory(categories[0].label);
+                    setMotionKind("all");
                   }}
                 >
                   Reset filters
@@ -573,17 +677,15 @@ export default function App() {
               ))}
             </div>
           ) : tab === "Preview" ? (
-            <div className={`detail-preview ${selected.name}`}>
+            <div
+              className={`detail-preview ${selected.name}`}
+              data-motion={selected.categories?.includes("motion") || undefined}
+            >
               {previews[selected.name] ?? missingPreview}
             </div>
           ) : (
-            sourcesFor(selected).map(({ path, code }) => (
-              <div className="source-panel" key={path}>
-                <CopyButton label="Copy source code" text={code} />
-                <pre tabIndex={0} aria-label={path}>
-                  <code>{code}</code>
-                </pre>
-              </div>
+            sourcesFor(selected).map((file) => (
+              <SourcePanel key={file.path} {...file} />
             ))
           )}
           {tab === "Code" && !sourcesFor(selected).length && (
@@ -591,6 +693,16 @@ export default function App() {
               No source found for this design. Registry files must live directly
               in <code>registry/</code> to appear here.
             </p>
+          )}
+          {selected.meta?.referenceUrl && (
+            <a
+              href={selected.meta.referenceUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-lg text-sm/5 text-secondary-label underline underline-offset-4 hover:text-label"
+            >
+              View on beUI <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
           )}
           <div className="install">
             <h3>

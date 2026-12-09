@@ -579,7 +579,7 @@ h2 {
 .empty-state {
   background: linear-gradient(150deg, var(--canvas), var(--fill));
 }
-.expandable-tabs {
+[data-motion] {
   background: radial-gradient(
     ellipse at 50% 100%,
     color-mix(in srgb, var(--surface), var(--accent) 9%),
@@ -1033,12 +1033,9 @@ dialog::backdrop {
     display: none;
   }
 }
-@media (max-width: 800px) {
+@media (max-width: 940px) {
   html {
     scroll-padding-top: 160px;
-  }
-  .search input {
-    font-size: 1rem;
   }
   .sidebar {
     gap: 16px;
@@ -1055,6 +1052,11 @@ dialog::backdrop {
   }
   .sidebar-actions {
     margin-left: auto;
+  }
+}
+@media (max-width: 800px) {
+  .search input {
+    font-size: 1rem;
   }
   .main-content {
     padding-inline: 24px;
@@ -1091,7 +1093,11 @@ dialog::backdrop {
   }
   .sidebar nav button {
     font-size: 0.75rem;
-    gap: 8px;
+    padding-inline: 8px;
+    gap: 4px;
+  }
+  .sidebar nav button svg {
+    display: none;
   }
   .topbar {
     margin-inline: 24px;
@@ -1343,11 +1349,7 @@ dialog::-webkit-scrollbar-track,
     max-width: none;
     transform: scale(0.7);
   }
-  .sidebar nav button {
-    padding-inline: 8px;
-    gap: 4px;
-  }
-  .sidebar nav button svg {
+  .sidebar nav button span {
     display: none;
   }
   .card-preview {

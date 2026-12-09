@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "animated-switch",
+  "title": "Animated switch",
+  "description": "A sliding toggle for settings that take effect immediately.",
+  "dependencies": [
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/animated-switch.tsx",
+      "content": "\"use client\";\n\n// Inspired by https://beui.dev/components/motion/switch\nimport type { InputHTMLAttributes } from \"react\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport interface AnimatedSwitchProps extends Omit<\n  InputHTMLAttributes<HTMLInputElement>,\n  \"type\" | \"role\" | \"size\"\n> {\n  label: string;\n}\n\nexport function AnimatedSwitch({\n  label,\n  className,\n  ...props\n}: AnimatedSwitchProps) {\n  return (\n    <label\n      className={twMerge(\n        \"relative flex min-h-11 w-full items-center justify-between gap-3 rounded-xl text-sm/5 font-medium text-label has-[:enabled]:cursor-pointer has-[:disabled]:opacity-60\",\n        className,\n      )}\n    >\n      <input\n        {...props}\n        type=\"checkbox\"\n        role=\"switch\"\n        className=\"peer sr-only\"\n      />\n      <span className=\"min-w-0 wrap-anywhere\">{label}</span>\n      <span\n        aria-hidden=\"true\"\n        className=\"relative h-7 w-12 shrink-0 rounded-full border border-secondary-label bg-fill peer-checked:border-accent peer-checked:bg-accent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent peer-checked:[&>span]:translate-x-5 rtl:peer-checked:[&>span]:-translate-x-5\"\n      >\n        <span className=\"absolute start-0.5 top-0.5 size-5 rounded-full border border-separator bg-surface shadow-sm transition-transform duration-200 ease-out motion-reduce:transition-none\" />\n      </span>\n    </label>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "referenceUrl": "https://beui.dev/components/motion/switch"
+  },
+  "categories": [
+    "motion",
+    "forms"
+  ],
+  "type": "registry:ui"
+}

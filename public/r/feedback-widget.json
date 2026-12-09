@@ -25,5 +25,12 @@
       "target": "components/feedback-widget/motion-button.tsx"
     }
   ],
+  "meta": {
+    "referenceUrl": "https://beui.dev/components/blocks/feedback-widget"
+  },
+  "categories": [
+    "motion",
+    "feedback"
+  ],
   "type": "registry:block"
 }

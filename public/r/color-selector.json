@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "color-selector",
+  "title": "Color selector",
+  "description": "Named swatches with a selection ring that moves between colors.",
+  "dependencies": [
+    "motion",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/color-selector.tsx",
+      "content": "\"use client\";\n\n// Inspired by https://beui.dev/components/motion/color-selector\nimport { LayoutGroup, motion, useReducedMotion } from \"motion/react\";\nimport { useId } from \"react\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport interface ColorSelectorOption {\n  id: string;\n  label: string;\n  color: string;\n  disabled?: boolean;\n}\n\nexport interface ColorSelectorProps {\n  label: string;\n  options: readonly ColorSelectorOption[];\n  value: string;\n  onValueChange: (id: string) => void;\n  name?: string;\n  className?: string;\n}\n\nexport function ColorSelector({\n  label,\n  options,\n  value,\n  onValueChange,\n  name,\n  className,\n}: ColorSelectorProps) {\n  const id = useId();\n  const reduceMotion = useReducedMotion();\n  if (!options.length) return null;\n\n  return (\n    <fieldset className={twMerge(\"w-full min-w-0\", className)}>\n      <legend className=\"text-sm/5 font-medium text-label\">{label}</legend>\n      <LayoutGroup id={id}>\n        <div className=\"mt-2 flex flex-wrap gap-2\">\n          {options.map((option) => (\n            <label\n              key={option.id}\n              title={option.label}\n              className=\"relative grid size-11 shrink-0 place-items-center rounded-full has-[:enabled]:cursor-pointer has-[:disabled]:opacity-50\"\n            >\n              <input\n                className=\"peer sr-only\"\n                type=\"radio\"\n                name={name ?? id}\n                value={option.id}\n                checked={option.id === value}\n                disabled={option.disabled}\n                onChange={() => onValueChange(option.id)}\n              />\n              {option.id === value && (\n                <motion.span\n                  aria-hidden=\"true\"\n                  layoutId={reduceMotion ? undefined : \"selected-swatch\"}\n                  className=\"pointer-events-none absolute inset-0 rounded-full border-2 border-label\"\n                  transition={{ type: \"spring\", duration: 0.24, bounce: 0.12 }}\n                />\n              )}\n              <span\n                aria-hidden=\"true\"\n                style={{ backgroundColor: option.color }}\n                className=\"size-8 rounded-full border border-secondary-label/65 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-accent\"\n              />\n              <span className=\"sr-only\">{option.label}</span>\n            </label>\n          ))}\n        </div>\n      </LayoutGroup>\n    </fieldset>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "referenceUrl": "https://beui.dev/components/motion/color-selector"
+  },
+  "categories": [
+    "motion",
+    "forms"
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tilt-card",
+  "title": "Tilt card",
+  "description": "A card that tilts gently toward the pointer and follows it with a soft highlight.",
+  "dependencies": [
+    "motion",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/tilt-card.tsx",
+      "content": "\"use client\";\n\n// Inspired by https://beui.dev/components/motion/tilt-card\nimport { useReducedMotion } from \"motion/react\";\nimport { type PointerEvent, type ReactNode } from \"react\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport interface TiltCardProps {\n  children: ReactNode;\n  className?: string;\n}\n\nexport function TiltCard({ children, className }: TiltCardProps) {\n  const reduceMotion = useReducedMotion();\n\n  function tilt(event: PointerEvent<HTMLDivElement>) {\n    if (reduceMotion || event.pointerType !== \"mouse\") return;\n    const surface = event.currentTarget;\n    const bounds = surface.getBoundingClientRect();\n    const x =\n      Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width)) -\n      0.5;\n    const y =\n      Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height)) -\n      0.5;\n    surface.style.setProperty(\"--tilt-x\", `${-y * 12}deg`);\n    surface.style.setProperty(\"--tilt-y\", `${x * 12}deg`);\n    surface.style.setProperty(\"--glare-x\", `${(x + 0.5) * 100}%`);\n    surface.style.setProperty(\"--glare-y\", `${(y + 0.5) * 100}%`);\n  }\n\n  return (\n    <div\n      onPointerMove={tilt}\n      onPointerLeave={(event) => {\n        event.currentTarget.style.removeProperty(\"--tilt-x\");\n        event.currentTarget.style.removeProperty(\"--tilt-y\");\n      }}\n      className={twMerge(\n        \"group relative isolate w-full min-w-0 rounded-[1.25rem] border border-separator bg-surface text-label shadow-sm [transform:perspective(820px)_rotateX(var(--tilt-x,0deg))_rotateY(var(--tilt-y,0deg))] transition-transform duration-200 ease-out motion-reduce:transform-none motion-reduce:transition-none\",\n        className,\n      )}\n    >\n      {children}\n      <span\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0 -z-10 rounded-[inherit] bg-[radial-gradient(circle_at_var(--glare-x,50%)_var(--glare-y,50%),var(--fill),transparent_64%)] opacity-0 transition-opacity duration-200 group-hover:opacity-75 motion-reduce:hidden\"\n      />\n    </div>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "referenceUrl": "https://beui.dev/components/motion/tilt-card"
+  },
+  "categories": [
+    "motion",
+    "visuals"
+  ],
+  "type": "registry:ui"
+}

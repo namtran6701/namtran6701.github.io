@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "animated-tabs",
+  "title": "Animated tabs",
+  "description": "A sliding selection pill for switching between views in the same workspace.",
+  "dependencies": [
+    "motion",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/animated-tabs.tsx",
+      "content": "\"use client\";\n\n// Inspired by https://beui.dev/components/motion/tabs\nimport { LayoutGroup, motion, useReducedMotion } from \"motion/react\";\nimport { useId, useState, type KeyboardEvent, type ReactNode } from \"react\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport interface AnimatedTab {\n  id: string;\n  label: string;\n  content: ReactNode;\n  disabled?: boolean;\n}\n\nexport interface AnimatedTabsProps {\n  label: string;\n  items: readonly AnimatedTab[];\n  value?: string;\n  defaultValue?: string;\n  onValueChange?: (id: string) => void;\n  className?: string;\n}\n\nexport function AnimatedTabs({\n  label,\n  items,\n  value,\n  defaultValue,\n  onValueChange,\n  className,\n}: AnimatedTabsProps) {\n  const id = useId();\n  const reduceMotion = useReducedMotion();\n  const [internalValue, setInternalValue] = useState(defaultValue);\n  const enabled = items.filter((item) => !item.disabled);\n  const active =\n    enabled.find((item) => item.id === (value ?? internalValue)) ?? enabled[0];\n  if (!items.length) return null;\n\n  function select(item: AnimatedTab) {\n    if (item === active) return;\n    if (value === undefined) setInternalValue(item.id);\n    onValueChange?.(item.id);\n  }\n\n  function navigate(\n    event: KeyboardEvent<HTMLButtonElement>,\n    item: AnimatedTab,\n  ) {\n    const position = enabled.indexOf(item);\n    const rtl = getComputedStyle(event.currentTarget).direction === \"rtl\";\n    let next: AnimatedTab;\n    if (event.key === \"Home\") next = enabled[0];\n    else if (event.key === \"End\") next = enabled[enabled.length - 1];\n    else if (event.key === (rtl ? \"ArrowLeft\" : \"ArrowRight\"))\n      next = enabled[(position + 1) % enabled.length];\n    else if (event.key === (rtl ? \"ArrowRight\" : \"ArrowLeft\"))\n      next = enabled[(position - 1 + enabled.length) % enabled.length];\n    else return;\n    event.preventDefault();\n    document.getElementById(`${id}-tab-${items.indexOf(next)}`)?.focus();\n    select(next);\n  }\n\n  return (\n    <div className={twMerge(\"w-full min-w-0\", className)}>\n      <LayoutGroup id={id}>\n        <div\n          role=\"tablist\"\n          aria-label={label}\n          className=\"flex flex-wrap gap-1 rounded-xl bg-fill p-1\"\n        >\n          {items.map((item, index) => (\n            <button\n              key={item.id}\n              id={`${id}-tab-${index}`}\n              type=\"button\"\n              role=\"tab\"\n              aria-selected={item === active}\n              aria-controls={`${id}-panel-${index}`}\n              tabIndex={item === active ? 0 : -1}\n              disabled={item.disabled}\n              onClick={() => select(item)}\n              onKeyDown={(event) => navigate(event, item)}\n              className=\"relative isolate min-h-11 min-w-11 flex-1 cursor-pointer rounded-lg px-3 py-2 text-sm/5 wrap-anywhere text-secondary-label hover:text-label aria-selected:font-semibold aria-selected:text-label focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50\"\n            >\n              {item === active && (\n                <motion.span\n                  aria-hidden=\"true\"\n                  layoutId={reduceMotion ? undefined : \"active-tab\"}\n                  className=\"pointer-events-none absolute inset-0 -z-10 rounded-lg border border-separator bg-surface shadow-sm\"\n                  transition={{ type: \"spring\", duration: 0.24, bounce: 0.1 }}\n                />\n              )}\n              {item.label}\n            </button>\n          ))}\n        </div>\n      </LayoutGroup>\n      {items.map((item, index) => (\n        <div\n          key={item.id}\n          id={`${id}-panel-${index}`}\n          role=\"tabpanel\"\n          aria-labelledby={`${id}-tab-${index}`}\n          tabIndex={0}\n          hidden={active !== item}\n          className=\"mt-3 rounded-xl outline-accent focus-visible:outline-2\"\n        >\n          {item.content}\n        </div>\n      ))}\n    </div>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "referenceUrl": "https://beui.dev/components/motion/tabs"
+  },
+  "categories": [
+    "motion",
+    "navigation"
+  ],
+  "type": "registry:ui"
+}
