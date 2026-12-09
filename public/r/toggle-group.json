@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle-group",
+  "title": "Toggle group",
+  "description": "Keep a short set of independently selectable filters visible.",
+  "dependencies": [
+    "radix-ui",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/toggle-group.tsx",
+      "content": "\"use client\";\n\nimport { Check } from \"lucide-react\";\nimport { ToggleGroup as ToggleGroupPrimitive } from \"radix-ui\";\nimport { useId } from \"react\";\n\nexport interface ToggleOption {\n  id: string;\n  label: string;\n  disabled?: boolean;\n}\n\nexport interface ToggleGroupProps {\n  label: string;\n  options: readonly ToggleOption[];\n  value: readonly string[];\n  onValueChange: (ids: string[]) => void;\n}\n\nexport function ToggleGroup({\n  label,\n  options,\n  value,\n  onValueChange,\n}: ToggleGroupProps) {\n  const id = useId();\n  if (!options.length) return null;\n\n  return (\n    <div className=\"grid w-full min-w-0 gap-2\">\n      <p id={id} className=\"text-sm/5 font-medium text-label\">\n        {label}\n      </p>\n      <ToggleGroupPrimitive.Root\n        type=\"multiple\"\n        value={[...value]}\n        onValueChange={onValueChange}\n        aria-labelledby={id}\n        className=\"flex flex-wrap gap-2\"\n      >\n        {options.map((option) => (\n          <ToggleGroupPrimitive.Item\n            key={option.id}\n            value={option.id}\n            disabled={option.disabled}\n            className=\"group inline-flex min-h-11 min-w-11 max-w-full items-center gap-1.5 rounded-xl border border-secondary-label/65 bg-surface px-2 py-1 text-sm/5 wrap-anywhere text-label enabled:cursor-pointer enabled:hover:bg-fill focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent disabled:opacity-50 data-[state=on]:border-label data-[state=on]:bg-fill data-[state=on]:font-semibold\"\n          >\n            <Check\n              size={14}\n              aria-hidden=\"true\"\n              className=\"hidden shrink-0 group-data-[state=on]:block\"\n            />\n            {option.label}\n          </ToggleGroupPrimitive.Item>\n        ))}\n      </ToggleGroupPrimitive.Root>\n    </div>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "referenceName": "shadcn/ui",
+    "referenceUrl": "https://ui.shadcn.com/docs/components/radix/toggle-group",
+    "previewGroup": "shadcn",
+    "keywords": [
+      "filter chips",
+      "multi pick",
+      "pressed",
+      "toolbar"
+    ]
+  },
+  "categories": [
+    "forms"
+  ],
+  "type": "registry:ui"
+}

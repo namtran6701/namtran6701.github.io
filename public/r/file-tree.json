@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "file-tree",
+  "title": "File tree",
+  "description": "Browse nested folders and choose a report, document, or project file.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/file-tree.tsx",
+      "content": "\"use client\";\n\nimport { ChevronRight, FileText, Folder } from \"lucide-react\";\n\nexport interface FileTreeNode {\n  id: string;\n  label: string;\n  children?: readonly FileTreeNode[];\n}\n\nexport function FileTree({\n  label,\n  nodes,\n  currentId,\n  onSelect,\n}: {\n  label: string;\n  nodes: readonly FileTreeNode[];\n  currentId?: string;\n  onSelect: (node: FileTreeNode) => void;\n}) {\n  const row =\n    \"flex min-h-11 w-full min-w-0 cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-start text-sm/5 text-label hover:bg-fill focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent\";\n  function render(items: readonly FileTreeNode[]) {\n    return items.map((item) => (\n      <li key={item.id}>\n        {item.children ? (\n          <details className=\"group/folder\">\n            <summary\n              className={row + \" list-none [&::-webkit-details-marker]:hidden\"}\n            >\n              <ChevronRight\n                size={14}\n                aria-hidden=\"true\"\n                className=\"shrink-0 transition-transform group-open/folder:rotate-90 motion-reduce:transition-none\"\n              />\n              <Folder\n                size={16}\n                aria-hidden=\"true\"\n                className=\"shrink-0 text-secondary-label\"\n              />\n              <span className=\"min-w-0 wrap-anywhere\">{item.label}</span>\n            </summary>\n            {item.children.length ? (\n              <ul className=\"ms-3 border-s border-separator ps-2\">\n                {render(item.children)}\n              </ul>\n            ) : (\n              <p className=\"px-3 py-2 text-sm/5 text-secondary-label\">\n                Empty folder\n              </p>\n            )}\n          </details>\n        ) : (\n          <button\n            type=\"button\"\n            aria-pressed={item.id === currentId}\n            onClick={() => onSelect(item)}\n            className={row + \" aria-pressed:bg-fill aria-pressed:font-semibold\"}\n          >\n            <FileText\n              size={16}\n              aria-hidden=\"true\"\n              className=\"ms-4 shrink-0 text-secondary-label\"\n            />\n            <span className=\"min-w-0 wrap-anywhere\">{item.label}</span>\n          </button>\n        )}\n      </li>\n    ));\n  }\n  return nodes.length ? (\n    <ul aria-label={label} className=\"w-full min-w-0\">\n      {render(nodes)}\n    </ul>\n  ) : (\n    <p className=\"text-sm/5 text-secondary-label\">No files.</p>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "referenceUrl": "https://beui.dev/components/motion/file-tree",
+    "referenceName": "beUI",
+    "previewGroup": "dashboard"
+  },
+  "categories": [
+    "data"
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "record-drawer",
+  "title": "Record drawer",
+  "description": "Open record details or a short edit without losing the underlying list.",
+  "dependencies": [
+    "lucide-react",
+    "radix-ui",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/record-drawer.tsx",
+      "content": "\"use client\";\n\nimport { X } from \"lucide-react\";\nimport { Dialog } from \"radix-ui\";\nimport { motion, useReducedMotion } from \"motion/react\";\nimport type { ReactNode } from \"react\";\nimport { actionClass, useAppPortal } from \"./app-controls\";\n\nexport function RecordDrawer({\n  trigger,\n  title,\n  description,\n  children,\n}: {\n  trigger: string;\n  title: string;\n  description: string;\n  children: ReactNode;\n}) {\n  const { container, triggerRef } = useAppPortal();\n  const reduce = useReducedMotion();\n  return (\n    <Dialog.Root>\n      <Dialog.Trigger ref={triggerRef} className={actionClass}>\n        {trigger}\n      </Dialog.Trigger>\n      <Dialog.Portal container={container}>\n        <Dialog.Overlay className=\"fixed inset-0 z-40 bg-label/30\" />\n        <Dialog.Content asChild>\n          <motion.div\n            initial={reduce ? false : { x: 24, opacity: 0 }}\n            animate={{ x: 0, opacity: 1 }}\n            transition={{ duration: 0.3, ease: \"easeOut\" }}\n            className=\"fixed inset-y-0 end-0 z-50 h-dvh w-[min(28rem,100vw)] overflow-y-auto overscroll-contain border-s border-separator bg-surface p-4 text-label shadow-xl sm:p-6\"\n          >\n            <div className=\"flex items-start justify-between gap-2\">\n              <Dialog.Title className=\"min-w-0 text-xl/6 font-semibold wrap-anywhere\">\n                {title}\n              </Dialog.Title>\n              <Dialog.Close\n                title=\"Close record\"\n                aria-label=\"Close record\"\n                className={actionClass + \" shrink-0\"}\n              >\n                <X size={16} aria-hidden=\"true\" />\n              </Dialog.Close>\n            </div>\n            <Dialog.Description className=\"mt-2 text-sm/5 wrap-anywhere text-secondary-label\">\n              {description}\n            </Dialog.Description>\n            <div className=\"mt-4 min-w-0\">{children}</div>\n          </motion.div>\n        </Dialog.Content>\n      </Dialog.Portal>\n    </Dialog.Root>\n  );\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/app-controls.tsx",
+      "content": "\"use client\";\n\nimport { useCallback, useState } from \"react\";\n\nexport const fieldClass =\n  \"block min-h-11 w-full min-w-0 rounded-xl border border-secondary-label/65 bg-surface px-3 py-2 text-sm/5 text-label placeholder:text-secondary-label focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50\";\nexport const actionClass =\n  \"inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl border border-separator bg-surface px-3 py-2 text-sm/5 font-medium text-label enabled:cursor-pointer enabled:hover:bg-fill focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent disabled:opacity-50\";\nexport const panelClass =\n  \"z-50 max-h-[min(70dvh,var(--radix-popper-available-height,70dvh))] max-w-[calc(100vw-2rem)] overflow-auto rounded-xl border border-separator bg-surface p-2 text-label shadow-md\";\n\nexport function useAppPortal() {\n  const [container, setContainer] = useState<HTMLElement>();\n  const triggerRef = useCallback((node: HTMLElement | null) => {\n    // Native modal dialogs only expose content inside their own top layer.\n    if (node) setContainer(node.closest(\"dialog\") ?? undefined);\n  }, []);\n  return { container, triggerRef };\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "referenceUrl": "https://beui.dev/components/motion/drawer",
+    "referenceName": "beUI",
+    "previewGroup": "actions"
+  },
+  "categories": [
+    "navigation",
+    "motion"
+  ],
+  "type": "registry:block"
+}

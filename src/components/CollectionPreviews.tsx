@@ -1,11 +1,4 @@
-import {
-  Bell,
-  FileText,
-  FolderOpen,
-  Layers,
-  Palette,
-  SlidersHorizontal,
-} from "lucide-react";
+import { Bell, FileText, Palette, SlidersHorizontal } from "lucide-react";
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { AdaptiveStepper } from "../../registry/adaptive-stepper";
 import { AnimatedAlert } from "../../registry/animated-alert";
@@ -16,12 +9,10 @@ import { AnimatedCheckbox } from "../../registry/animated-checkbox";
 import { AnimatedPagination } from "../../registry/animated-pagination";
 import { AnimatedSwitch } from "../../registry/animated-switch";
 import { AnimatedTabs } from "../../registry/animated-tabs";
-import { BeforeAfterSlider } from "../../registry/before-after-slider";
 import { ColorSelector } from "../../registry/color-selector";
 import { LoadingIndicator } from "../../registry/loading-indicator";
 import { NamButton } from "../../registry/nam-button";
 import { RangeSlider } from "../../registry/range-slider";
-import { TiltCard } from "../../registry/tilt-card";
 
 function PreviewSurface({ children }: { children: ReactNode }) {
   return (
@@ -374,58 +365,6 @@ export function LoaderPreview() {
   );
 }
 
-function Cover({ revised }: { revised?: boolean }) {
-  return (
-    <div
-      className={`grid h-full content-center justify-items-center gap-2 p-3 text-center text-label ${revised ? "bg-[linear-gradient(135deg,var(--surface),var(--fill))]" : "bg-canvas"}`}
-    >
-      <span
-        className={`grid size-10 place-items-center rounded-xl ${revised ? "bg-accent text-on-accent" : "bg-fill text-secondary-label"}`}
-      >
-        <Layers size={20} />
-      </span>
-      <p
-        className={
-          revised
-            ? "text-[1.5rem]/[1.2] font-semibold"
-            : "text-sm/5 font-medium"
-        }
-      >
-        Studio weekly
-      </p>
-      <span className="text-xs/4 text-secondary-label">Project notes</span>
-    </div>
-  );
-}
-
-export function BeforeAfterPreview() {
-  return (
-    <BeforeAfterSlider
-      label="Compare project cover designs"
-      description="The refined cover uses a larger title and an accent icon. The draft uses a small title and a neutral icon."
-      before={<Cover />}
-      after={<Cover revised />}
-      beforeLabel="Draft"
-      afterLabel="Refined"
-      className="max-w-sm"
-    />
-  );
-}
-
-export function TiltCardPreview() {
-  return (
-    <TiltCard className="max-w-xs p-5">
-      <span className="grid size-11 place-items-center rounded-xl bg-fill">
-        <FolderOpen size={20} aria-hidden="true" />
-      </span>
-      <p className="mt-8 text-[1.5rem]/[1.25] font-semibold">Studio kit</p>
-      <p className="mt-1 text-sm/5 text-secondary-label">
-        Templates and reusable project assets
-      </p>
-    </TiltCard>
-  );
-}
-
 export const collectionPreviews = {
   "animated-switch": <SwitchPreview />,
   "animated-checkbox": <CheckboxPreview />,
@@ -439,6 +378,4 @@ export const collectionPreviews = {
   "animated-alert": <AlertPreview />,
   "animated-avatar-group": <AvatarGroupPreview />,
   "loading-indicator": <LoaderPreview />,
-  "before-after-slider": <BeforeAfterPreview />,
-  "tilt-card": <TiltCardPreview />,
 };

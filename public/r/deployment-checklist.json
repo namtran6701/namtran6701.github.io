@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "deployment-checklist",
+  "title": "Deployment checklist",
+  "description": "Track job steps, progress, failures, and retries from validation through publish.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/deployment-checklist.tsx",
+      "content": "\"use client\";\n\nimport { CheckCircle2, Circle, CircleX, Clock3, Minus } from \"lucide-react\";\nimport { useId } from \"react\";\n\nconst states = {\n  pending: { label: \"Pending\", Icon: Circle, style: \"text-secondary-label\" },\n  running: { label: \"Running\", Icon: Clock3, style: \"text-info\" },\n  passed: { label: \"Passed\", Icon: CheckCircle2, style: \"text-success\" },\n  failed: { label: \"Failed\", Icon: CircleX, style: \"text-destructive\" },\n  skipped: { label: \"Skipped\", Icon: Minus, style: \"text-secondary-label\" },\n};\n\nexport interface DeploymentStep {\n  id: string;\n  label: string;\n  detail?: string;\n  status: keyof typeof states;\n}\n\nexport interface DeploymentChecklistProps {\n  title: string;\n  steps: readonly DeploymentStep[];\n  action?: { label: string; onClick: () => void; disabled?: boolean };\n}\n\nexport function DeploymentChecklist({\n  title,\n  steps,\n  action,\n}: DeploymentChecklistProps) {\n  const id = useId();\n  const resolved = steps.filter(\n    (step) => step.status !== \"pending\" && step.status !== \"running\",\n  ).length;\n  const failed = steps.filter((step) => step.status === \"failed\").length;\n\n  return (\n    <section\n      aria-labelledby={id}\n      className=\"grid w-full min-w-0 gap-3 text-label\"\n    >\n      <div className=\"flex flex-wrap items-baseline justify-between gap-x-3\">\n        <h3 id={id} className=\"text-sm/5 font-semibold wrap-anywhere\">\n          {title}\n        </h3>\n        {steps.length > 0 && (\n          <p role=\"status\" className=\"text-xs/4 text-secondary-label\">\n            {resolved} of {steps.length} finished\n            {failed > 0 && \" · \" + failed + \" failed\"}\n          </p>\n        )}\n      </div>\n      {steps.length ? (\n        <ol className=\"divide-y divide-separator rounded-xl border border-separator bg-canvas px-3\">\n          {steps.map((step) => {\n            const { label, Icon, style } = states[step.status];\n            return (\n              <li\n                key={step.id}\n                className=\"grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-2 py-2\"\n              >\n                <Icon\n                  size={16}\n                  aria-hidden=\"true\"\n                  className={\"mt-0.5 \" + style}\n                />\n                <div className=\"min-w-0 wrap-anywhere\">\n                  <div className=\"flex flex-wrap items-baseline justify-between gap-x-2\">\n                    <p className=\"text-sm/5 font-medium\">{step.label}</p>\n                    <span className=\"text-xs/4 text-secondary-label\">\n                      {label}\n                    </span>\n                  </div>\n                  {step.detail && (\n                    <p className=\"text-xs/4 text-secondary-label\">\n                      {step.detail}\n                    </p>\n                  )}\n                </div>\n              </li>\n            );\n          })}\n        </ol>\n      ) : (\n        <p className=\"text-sm/5 text-secondary-label\">\n          No steps have been configured.\n        </p>\n      )}\n      {action && (\n        <button\n          type=\"button\"\n          onClick={action.onClick}\n          disabled={action.disabled}\n          className=\"min-h-11 justify-self-start rounded-xl border border-separator bg-surface px-3 py-2 text-sm/5 font-medium text-label enabled:cursor-pointer enabled:hover:bg-fill focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent disabled:opacity-50\"\n        >\n          {action.label}\n        </button>\n      )}\n    </section>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "referenceUrl": "https://great-ui.com/components/deployment-checklist",
+    "referenceName": "Great UI",
+    "previewGroup": "great-ui",
+    "keywords": [
+      "pipeline",
+      "job progress",
+      "release",
+      "run checks",
+      "report export"
+    ]
+  },
+  "categories": [
+    "feedback"
+  ],
+  "type": "registry:block"
+}

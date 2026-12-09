@@ -88,7 +88,8 @@
       ],
       "registryDependencies": [
         "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      ],
+      "categories": ["forms"]
     },
     {
       "name": "motion-button",
@@ -111,21 +112,6 @@
       ]
     },
     {
-      "name": "profile-card",
-      "type": "registry:block",
-      "title": "Profile card",
-      "description": "A personal introduction with room for a next step.",
-      "files": [
-        {
-          "path": "registry/profile-card.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
-    },
-    {
       "name": "empty-state",
       "type": "registry:block",
       "title": "Empty state",
@@ -138,7 +124,8 @@
       ],
       "registryDependencies": [
         "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      ],
+      "categories": ["feedback"]
     },
     {
       "name": "feedback-widget",
@@ -248,7 +235,7 @@
       "type": "registry:ui",
       "title": "Number ticker",
       "description": "A rolling value change for dashboard metrics, balances, and totals.",
-      "categories": ["motion", "visuals"],
+      "categories": ["motion", "data"],
       "meta": {
         "referenceUrl": "https://beui.dev/components/motion/number"
       },
@@ -485,7 +472,7 @@
       "type": "registry:ui",
       "title": "Animated avatar group",
       "description": "Overlapping avatars that lift on hover and expand to reveal the full team.",
-      "categories": ["motion", "visuals"],
+      "categories": ["motion", "data"],
       "meta": {
         "referenceUrl": "https://beui.dev/components/motion/avatar-group"
       },
@@ -521,18 +508,24 @@
       ]
     },
     {
-      "name": "before-after-slider",
+      "name": "validated-input",
+      "title": "Validated input",
+      "description": "Collect a labeled value with a useful hint, inline errors, and optional success feedback.",
       "type": "registry:ui",
-      "title": "Before and after slider",
-      "description": "An adjustable divider for comparing two versions of the same image or layout.",
-      "categories": ["motion", "visuals"],
+      "categories": ["forms", "motion"],
       "meta": {
-        "referenceUrl": "https://beui.dev/components/motion/before-after-slider"
+        "referenceUrl": "https://beui.dev/components/motion/input",
+        "referenceName": "beUI",
+        "previewGroup": "forms"
       },
       "dependencies": ["lucide-react", "tailwind-merge"],
       "files": [
         {
-          "path": "registry/before-after-slider.tsx",
+          "path": "registry/validated-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/app-controls.tsx",
           "type": "registry:ui"
         }
       ],
@@ -541,18 +534,925 @@
       ]
     },
     {
-      "name": "tilt-card",
+      "name": "select-field",
+      "title": "Select field",
+      "description": "Choose one value from a short list using the browser’s native picker.",
       "type": "registry:ui",
-      "title": "Tilt card",
-      "description": "A card that tilts gently toward the pointer and follows it with a soft highlight.",
-      "categories": ["motion", "visuals"],
+      "categories": ["forms", "motion"],
       "meta": {
-        "referenceUrl": "https://beui.dev/components/motion/tilt-card"
+        "referenceUrl": "https://beui.dev/components/motion/select",
+        "referenceName": "beUI",
+        "previewGroup": "forms"
       },
-      "dependencies": ["motion", "tailwind-merge"],
+      "dependencies": ["lucide-react", "tailwind-merge"],
       "files": [
         {
-          "path": "registry/tilt-card.tsx",
+          "path": "registry/select-field.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/app-controls.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "searchable-combobox",
+      "title": "Searchable combobox",
+      "description": "Search a list of existing records and choose one.",
+      "type": "registry:ui",
+      "categories": ["forms"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/components/motion/combobox",
+        "referenceName": "beUI",
+        "previewGroup": "forms"
+      },
+      "dependencies": ["cmdk", "radix-ui", "lucide-react"],
+      "files": [
+        {
+          "path": "registry/searchable-combobox.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/option-picker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/app-controls.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "multi-select",
+      "title": "Multi-select",
+      "description": "Search and add multiple filter values with removable selection chips.",
+      "type": "registry:ui",
+      "categories": ["forms"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/components/motion/multi-select",
+        "referenceName": "beUI",
+        "previewGroup": "forms"
+      },
+      "dependencies": ["cmdk", "radix-ui", "lucide-react"],
+      "files": [
+        {
+          "path": "registry/multi-select.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/option-picker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/app-controls.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "animated-radio-group",
+      "title": "Radio group",
+      "description": "Choose one of several named options and see their tradeoffs side by side.",
+      "type": "registry:ui",
+      "categories": ["forms", "motion"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/components/motion/radio",
+        "referenceName": "beUI",
+        "previewGroup": "forms"
+      },
+      "files": [
+        {
+          "path": "registry/animated-radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "date-range-field",
+      "title": "Date range field",
+      "description": "Set start and end dates for reporting, exports, or scheduling.",
+      "type": "registry:ui",
+      "categories": ["forms"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/components/motion/date-range-picker",
+        "referenceName": "beUI",
+        "previewGroup": "forms"
+      },
+      "files": [
+        {
+          "path": "registry/date-range-field.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/app-controls.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "file-upload",
+      "title": "File upload",
+      "description": "Choose or drop files with inline feedback for unsupported types and sizes.",
+      "type": "registry:ui",
+      "categories": ["forms"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/components/blocks/file-upload",
+        "referenceName": "beUI",
+        "previewGroup": "forms"
+      },
+      "dependencies": ["lucide-react"],
+      "files": [
+        {
+          "path": "registry/file-upload.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "sortable-data-table",
+      "title": "Sortable data table",
+      "description": "Compare records, sort typed values, and optionally select rows.",
+      "type": "registry:block",
+      "categories": ["data"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/components/motion/table",
+        "referenceName": "beUI",
+        "previewGroup": "dashboard"
+      },
+      "dependencies": ["lucide-react"],
+      "files": [
+        {
+          "path": "registry/sortable-data-table.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "metric-card",
+      "title": "Metric card",
+      "description": "Show one dashboard KPI with its unit, comparison period, or a supporting trend.",
+      "type": "registry:ui",
+      "categories": ["data"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/components/motion/card",
+        "referenceName": "beUI",
+        "previewGroup": "dashboard"
+      },
+      "files": [
+        {
+          "path": "registry/metric-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "metric-sparkline",
+      "title": "Metric sparkline",
+      "description": "Show the direction of a metric over time in a small dashboard footprint.",
+      "type": "registry:ui",
+      "categories": ["data"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/charts/sparkline",
+        "referenceName": "beUI",
+        "previewGroup": "dashboard"
+      },
+      "files": [
+        {
+          "path": "registry/metric-sparkline.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "report-bar-chart",
+      "title": "Report bar chart",
+      "description": "Compare category totals with horizontal bars and exact values.",
+      "type": "registry:ui",
+      "categories": ["data", "motion"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/charts/bar-chart",
+        "referenceName": "beUI",
+        "previewGroup": "dashboard"
+      },
+      "files": [
+        {
+          "path": "registry/report-bar-chart.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "distribution-chart",
+      "title": "Distribution chart",
+      "description": "See how a total breaks into a handful of named categories.",
+      "type": "registry:ui",
+      "categories": ["data"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/charts/donut-chart",
+        "referenceName": "beUI",
+        "previewGroup": "dashboard"
+      },
+      "files": [
+        {
+          "path": "registry/distribution-chart.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "file-tree",
+      "title": "File tree",
+      "description": "Browse nested folders and choose a report, document, or project file.",
+      "type": "registry:ui",
+      "categories": ["data"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/components/motion/file-tree",
+        "referenceName": "beUI",
+        "previewGroup": "dashboard"
+      },
+      "dependencies": ["lucide-react"],
+      "files": [
+        {
+          "path": "registry/file-tree.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "activity-timeline",
+      "title": "Activity timeline",
+      "description": "List dated changes, approvals, and handoffs in chronological order.",
+      "type": "registry:ui",
+      "categories": ["data"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/components/motion/timeline",
+        "referenceName": "beUI",
+        "previewGroup": "dashboard"
+      },
+      "files": [
+        {
+          "path": "registry/activity-timeline.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "reorder-list",
+      "title": "Reorderable list",
+      "description": "Prioritize a queue by dragging items or using the move buttons.",
+      "type": "registry:ui",
+      "categories": ["data", "motion"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/components/motion/sortable-stack",
+        "referenceName": "beUI",
+        "previewGroup": "dashboard"
+      },
+      "dependencies": ["lucide-react", "motion"],
+      "files": [
+        {
+          "path": "registry/reorder-list.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "action-menu",
+      "title": "Action menu",
+      "description": "Place related secondary actions in one keyboard-friendly menu.",
+      "type": "registry:ui",
+      "categories": ["navigation"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/components/motion/dropdown-menu",
+        "referenceName": "beUI",
+        "previewGroup": "actions"
+      },
+      "dependencies": ["lucide-react", "radix-ui"],
+      "files": [
+        {
+          "path": "registry/action-menu.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/app-controls.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "filter-popover",
+      "title": "Filter popover",
+      "description": "Reveal filter controls from a named trigger that shows how many are active.",
+      "type": "registry:ui",
+      "categories": ["navigation"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/components/motion/popover",
+        "referenceName": "beUI",
+        "previewGroup": "actions"
+      },
+      "dependencies": ["lucide-react", "radix-ui"],
+      "files": [
+        {
+          "path": "registry/filter-popover.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/app-controls.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "help-tooltip",
+      "title": "Help tooltip",
+      "description": "Explain a short term or icon on hover or keyboard focus.",
+      "type": "registry:ui",
+      "categories": ["navigation"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/components/motion/tooltip",
+        "referenceName": "beUI",
+        "previewGroup": "actions"
+      },
+      "dependencies": ["radix-ui"],
+      "files": [
+        {
+          "path": "registry/help-tooltip.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/app-controls.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "command-palette",
+      "title": "Command palette",
+      "description": "Find and run a workspace action without hunting through menus.",
+      "type": "registry:block",
+      "categories": ["navigation"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/components/blocks/command-palette",
+        "referenceName": "beUI",
+        "previewGroup": "actions"
+      },
+      "dependencies": ["cmdk", "radix-ui", "lucide-react"],
+      "files": [
+        {
+          "path": "registry/command-palette.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/app-controls.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "record-drawer",
+      "title": "Record drawer",
+      "description": "Open record details or a short edit without losing the underlying list.",
+      "type": "registry:block",
+      "categories": ["navigation", "motion"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/components/motion/drawer",
+        "referenceName": "beUI",
+        "previewGroup": "actions"
+      },
+      "dependencies": ["lucide-react", "radix-ui", "motion"],
+      "files": [
+        {
+          "path": "registry/record-drawer.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/app-controls.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "confirmation-dialog",
+      "title": "Confirmation dialog",
+      "description": "Ask for a decision before an action with a meaningful consequence.",
+      "type": "registry:ui",
+      "categories": ["navigation", "motion"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/components/motion/center-morph-modal",
+        "referenceName": "beUI",
+        "previewGroup": "actions"
+      },
+      "dependencies": ["radix-ui", "motion"],
+      "files": [
+        {
+          "path": "registry/confirmation-dialog.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/app-controls.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "workspace-sidebar",
+      "title": "Workspace sidebar",
+      "description": "Show main app sections in an expandable sidebar or compact labeled icon rail.",
+      "type": "registry:ui",
+      "categories": ["navigation", "motion"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/components/motion/animated-sidebar",
+        "referenceName": "beUI",
+        "previewGroup": "actions"
+      },
+      "dependencies": ["lucide-react", "motion"],
+      "files": [
+        {
+          "path": "registry/workspace-sidebar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/app-controls.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "bulk-action-bar",
+      "title": "Bulk action bar",
+      "description": "Reveal actions and a count after one or more rows are selected.",
+      "type": "registry:ui",
+      "categories": ["navigation", "motion"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/components/blocks/expandable-action-bar",
+        "referenceName": "beUI",
+        "previewGroup": "actions"
+      },
+      "dependencies": ["lucide-react", "motion"],
+      "files": [
+        {
+          "path": "registry/bulk-action-bar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/app-controls.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "app-theme-toggle",
+      "title": "App theme toggle",
+      "description": "Switch between light and dark appearance with a clear action label.",
+      "type": "registry:ui",
+      "categories": ["navigation", "motion"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/components/motion/theme-toggle",
+        "referenceName": "beUI",
+        "previewGroup": "actions"
+      },
+      "dependencies": ["lucide-react", "motion"],
+      "files": [
+        {
+          "path": "registry/app-theme-toggle.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/app-controls.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "toast-stack",
+      "title": "Toast stack",
+      "description": "Stack short confirmations from the app with dismissal and optional Undo.",
+      "type": "registry:block",
+      "categories": ["feedback"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/components/motion/animated-toast-stack",
+        "referenceName": "beUI",
+        "previewGroup": "actions"
+      },
+      "dependencies": ["lucide-react", "radix-ui"],
+      "files": [
+        {
+          "path": "registry/toast-stack.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/app-controls.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "notification-inbox",
+      "title": "Notification inbox",
+      "description": "Keep unread alerts and past notifications accessible in a single place.",
+      "type": "registry:block",
+      "categories": ["feedback"],
+      "meta": {
+        "referenceUrl": "https://beui.dev/components/blocks/notification-stack",
+        "referenceName": "beUI",
+        "previewGroup": "actions"
+      },
+      "dependencies": ["lucide-react", "radix-ui"],
+      "files": [
+        {
+          "path": "registry/notification-inbox.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/app-controls.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "workflow-stepper",
+      "title": "Workflow stepper",
+      "description": "Break a structured task into clear steps while preserving earlier answers.",
+      "type": "registry:block",
+      "categories": ["forms", "motion"],
+      "meta": {
+        "referenceUrl": "https://reactbits.dev/components/stepper",
+        "referenceName": "React Bits",
+        "previewGroup": "forms"
+      },
+      "dependencies": ["motion"],
+      "files": [
+        {
+          "path": "registry/workflow-stepper.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/app-controls.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "animated-work-queue",
+      "title": "Animated work queue",
+      "description": "Choose a record from a compact queue whose highlight follows selection.",
+      "type": "registry:ui",
+      "categories": ["data", "motion"],
+      "meta": {
+        "referenceUrl": "https://reactbits.dev/components/animated-list",
+        "referenceName": "React Bits",
+        "previewGroup": "dashboard"
+      },
+      "dependencies": ["motion"],
+      "files": [
+        {
+          "path": "registry/animated-work-queue.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "copy-field",
+      "title": "Copy field",
+      "description": "Copy a visible record ID, reference code, or link with confirmation.",
+      "type": "registry:ui",
+      "categories": ["feedback"],
+      "meta": {
+        "referenceUrl": "https://opensourceui.in/components/copy-button",
+        "referenceName": "Opensource UI",
+        "previewGroup": "actions"
+      },
+      "dependencies": ["lucide-react"],
+      "files": [
+        {
+          "path": "registry/copy-field.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/app-controls.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "keyboard-shortcuts",
+      "title": "Keyboard shortcuts",
+      "description": "Show the keyboard commands that apply in a workspace.",
+      "type": "registry:ui",
+      "categories": ["navigation"],
+      "meta": {
+        "referenceUrl": "https://opensourceui.in/components/keyboard-shortcuts",
+        "referenceName": "Opensource UI",
+        "previewGroup": "actions"
+      },
+      "files": [
+        {
+          "path": "registry/keyboard-shortcuts.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "password-field",
+      "title": "Password field",
+      "description": "Enter a password with a keyboard-accessible visibility toggle.",
+      "type": "registry:ui",
+      "categories": ["forms"],
+      "meta": {
+        "referenceUrl": "https://opensourceui.in/components/password-field-input",
+        "referenceName": "Opensource UI",
+        "previewGroup": "forms"
+      },
+      "dependencies": ["lucide-react"],
+      "files": [
+        {
+          "path": "registry/password-field.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/app-controls.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "deployment-checklist",
+      "title": "Deployment checklist",
+      "description": "Track job steps, progress, failures, and retries from validation through publish.",
+      "type": "registry:block",
+      "categories": ["feedback"],
+      "meta": {
+        "referenceUrl": "https://great-ui.com/components/deployment-checklist",
+        "referenceName": "Great UI",
+        "previewGroup": "great-ui",
+        "keywords": [
+          "pipeline",
+          "job progress",
+          "release",
+          "run checks",
+          "report export"
+        ]
+      },
+      "files": [
+        {
+          "path": "registry/deployment-checklist.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ],
+      "dependencies": ["lucide-react"]
+    },
+    {
+      "name": "revision-history",
+      "title": "Revision history",
+      "description": "Inspect earlier record versions, who changed them, and the previous and new values.",
+      "type": "registry:block",
+      "categories": ["data"],
+      "meta": {
+        "referenceUrl": "https://great-ui.com/components/revision-timeline",
+        "referenceName": "Great UI",
+        "previewGroup": "great-ui",
+        "keywords": [
+          "audit log",
+          "version history",
+          "change log",
+          "record comparison"
+        ]
+      },
+      "files": [
+        {
+          "path": "registry/revision-history.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "skeleton",
+      "title": "Skeleton",
+      "description": "Reserve a report, table, or card’s layout while its data loads.",
+      "type": "registry:ui",
+      "categories": ["feedback", "motion"],
+      "meta": {
+        "referenceName": "shadcn/ui",
+        "referenceUrl": "https://ui.shadcn.com/docs/components/radix/skeleton",
+        "previewGroup": "shadcn",
+        "keywords": ["loading", "placeholder", "table skeleton", "layout shift"]
+      },
+      "dependencies": ["tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "progress",
+      "title": "Progress bar",
+      "description": "Show measured progress for imports, exports, and batch operations.",
+      "type": "registry:ui",
+      "categories": ["feedback", "motion"],
+      "meta": {
+        "referenceName": "shadcn/ui",
+        "referenceUrl": "https://ui.shadcn.com/docs/components/radix/progress",
+        "previewGroup": "shadcn",
+        "keywords": [
+          "determinate",
+          "percentage",
+          "upload progress",
+          "rows processed"
+        ]
+      },
+      "dependencies": ["radix-ui", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/progress.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "resizable-panels",
+      "title": "Resizable panels",
+      "description": "Resize a split workspace while keeping the report list and details in view.",
+      "type": "registry:ui",
+      "categories": ["navigation"],
+      "meta": {
+        "referenceName": "shadcn/ui",
+        "referenceUrl": "https://ui.shadcn.com/docs/components/radix/resizable",
+        "previewGroup": "shadcn",
+        "keywords": [
+          "split pane",
+          "record inspector",
+          "resize handle",
+          "side by side"
+        ]
+      },
+      "dependencies": [
+        "react-resizable-panels@^4",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "registry/resizable-panels.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "title": "Toggle group",
+      "description": "Keep a short set of independently selectable filters visible.",
+      "type": "registry:ui",
+      "categories": ["forms"],
+      "meta": {
+        "referenceName": "shadcn/ui",
+        "referenceUrl": "https://ui.shadcn.com/docs/components/radix/toggle-group",
+        "previewGroup": "shadcn",
+        "keywords": ["filter chips", "multi pick", "pressed", "toolbar"]
+      },
+      "dependencies": ["radix-ui", "lucide-react"],
+      "files": [
+        {
+          "path": "registry/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+      ]
+    },
+    {
+      "name": "agent-status",
+      "title": "Agent status",
+      "description": "A Thinking Orb and a written status for an assistant that searches, processes, or drafts.",
+      "type": "registry:ui",
+      "categories": ["feedback", "motion"],
+      "meta": {
+        "referenceUrl": "https://libraries.dev/orbs",
+        "referenceName": "Libraries.dev",
+        "previewGroup": "libraries-dev",
+        "keywords": [
+          "thinking orbs",
+          "AI assistant",
+          "agent loading",
+          "searching reports",
+          "generation state"
+        ]
+      },
+      "dependencies": [
+        "thinking-orbs@^0.3.2",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "registry/agent-status.tsx",
           "type": "registry:ui"
         }
       ],

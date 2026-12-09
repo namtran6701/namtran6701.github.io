@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "command-palette",
+  "title": "Command palette",
+  "description": "Find and run a workspace action without hunting through menus.",
+  "dependencies": [
+    "cmdk",
+    "radix-ui",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/command-palette.tsx",
+      "content": "\"use client\";\n\nimport { Command } from \"cmdk\";\nimport { Search, X } from \"lucide-react\";\nimport { Dialog } from \"radix-ui\";\nimport { useEffect, useState } from \"react\";\nimport { actionClass, fieldClass, useAppPortal } from \"./app-controls\";\n\nexport interface PaletteAction {\n  id: string;\n  label: string;\n  keywords?: readonly string[];\n  onSelect: () => void;\n}\n\nexport function CommandPalette({\n  label = \"Search commands\",\n  actions,\n  shortcut = false,\n}: {\n  label?: string;\n  actions: readonly PaletteAction[];\n  shortcut?: boolean;\n}) {\n  const [open, setOpen] = useState(false);\n  const { container, triggerRef } = useAppPortal();\n\n  useEffect(() => {\n    if (!shortcut) return;\n    function handle(event: KeyboardEvent) {\n      if (\n        event.defaultPrevented ||\n        event.repeat ||\n        !(event.metaKey || event.ctrlKey) ||\n        event.key.toLowerCase() !== \"k\"\n      )\n        return;\n      event.preventDefault();\n      setOpen((current) => !current);\n    }\n    document.addEventListener(\"keydown\", handle);\n    return () => document.removeEventListener(\"keydown\", handle);\n  }, [shortcut]);\n\n  return (\n    <Dialog.Root open={open} onOpenChange={setOpen}>\n      <Dialog.Trigger ref={triggerRef} className={actionClass}>\n        <Search size={16} aria-hidden=\"true\" />\n        {label}\n        {shortcut && (\n          <kbd className=\"text-xs text-secondary-label\">⌘/Ctrl K</kbd>\n        )}\n      </Dialog.Trigger>\n      <Dialog.Portal container={container}>\n        <Dialog.Overlay className=\"fixed inset-0 z-40 bg-label/30\" />\n        <Dialog.Content\n          className=\"fixed start-1/2 top-[15dvh] z-50 grid w-[min(28rem,calc(100vw-2rem))] -translate-x-1/2 gap-2 rounded-[1.25rem] border border-separator bg-surface p-3 text-label shadow-xl\"\n          aria-describedby={undefined}\n        >\n          <div className=\"flex items-center justify-between gap-2\">\n            <Dialog.Title className=\"text-base font-semibold\">\n              {label}\n            </Dialog.Title>\n            <Dialog.Close\n              title=\"Close command palette\"\n              aria-label=\"Close command palette\"\n              className={actionClass}\n            >\n              <X size={16} aria-hidden=\"true\" />\n            </Dialog.Close>\n          </div>\n          <Command label=\"Search available commands\" loop>\n            <Command.Input\n              autoFocus\n              placeholder=\"Find an action…\"\n              className={fieldClass}\n            />\n            <Command.List className=\"mt-1 max-h-[min(17rem,55dvh)] overflow-auto\">\n              <Command.Empty className=\"p-3 text-sm text-secondary-label\">\n                No matching commands.\n              </Command.Empty>\n              {actions.map((action) => (\n                <Command.Item\n                  key={action.id}\n                  value={action.id}\n                  keywords={[action.label, ...(action.keywords ?? [])]}\n                  onSelect={() => {\n                    setOpen(false);\n                    action.onSelect();\n                  }}\n                  className=\"flex min-h-11 cursor-pointer items-center rounded-lg px-3 py-2 text-sm/5 wrap-anywhere data-[selected=true]:bg-fill\"\n                >\n                  {action.label}\n                </Command.Item>\n              ))}\n            </Command.List>\n          </Command>\n        </Dialog.Content>\n      </Dialog.Portal>\n    </Dialog.Root>\n  );\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/app-controls.tsx",
+      "content": "\"use client\";\n\nimport { useCallback, useState } from \"react\";\n\nexport const fieldClass =\n  \"block min-h-11 w-full min-w-0 rounded-xl border border-secondary-label/65 bg-surface px-3 py-2 text-sm/5 text-label placeholder:text-secondary-label focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50\";\nexport const actionClass =\n  \"inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl border border-separator bg-surface px-3 py-2 text-sm/5 font-medium text-label enabled:cursor-pointer enabled:hover:bg-fill focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent disabled:opacity-50\";\nexport const panelClass =\n  \"z-50 max-h-[min(70dvh,var(--radix-popper-available-height,70dvh))] max-w-[calc(100vw-2rem)] overflow-auto rounded-xl border border-separator bg-surface p-2 text-label shadow-md\";\n\nexport function useAppPortal() {\n  const [container, setContainer] = useState<HTMLElement>();\n  const triggerRef = useCallback((node: HTMLElement | null) => {\n    // Native modal dialogs only expose content inside their own top layer.\n    if (node) setContainer(node.closest(\"dialog\") ?? undefined);\n  }, []);\n  return { container, triggerRef };\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "referenceUrl": "https://beui.dev/components/blocks/command-palette",
+    "referenceName": "beUI",
+    "previewGroup": "actions"
+  },
+  "categories": [
+    "navigation"
+  ],
+  "type": "registry:block"
+}

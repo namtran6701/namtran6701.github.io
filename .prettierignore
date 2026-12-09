@@ -2,3 +2,7 @@ node_modules
 dist
 public/r
 package-lock.json
+src/source-catalog.json
+publisher-demos/vendor/
+publisher-demos/shadcn-style.css
+publisher-demos/source-animation.css

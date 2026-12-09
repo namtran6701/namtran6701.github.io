@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reorder-list",
+  "title": "Reorderable list",
+  "description": "Prioritize a queue by dragging items or using the move buttons.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/reorder-list.tsx",
+      "content": "\"use client\";\n\nimport { ArrowDown, ArrowUp, GripVertical } from \"lucide-react\";\nimport { motion, useReducedMotion } from \"motion/react\";\nimport { useState } from \"react\";\n\nexport interface ReorderItem {\n  id: string;\n  label: string;\n}\nconst moveButton =\n  \"grid size-11 shrink-0 cursor-pointer place-items-center rounded-lg hover:bg-fill focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40\";\n\nexport function ReorderList({\n  label,\n  items,\n  onReorder,\n}: {\n  label: string;\n  items: readonly ReorderItem[];\n  onReorder: (items: ReorderItem[]) => void;\n}) {\n  const [dragging, setDragging] = useState<string>();\n  const [status, setStatus] = useState(\"\");\n  const reduceMotion = useReducedMotion();\n  function move(id: string, index: number) {\n    const from = items.findIndex((item) => item.id === id);\n    if (from < 0 || from === index || index < 0 || index >= items.length)\n      return;\n    const updated = [...items];\n    const [item] = updated.splice(from, 1);\n    updated.splice(index, 0, item);\n    onReorder(updated);\n    setStatus(item.label + \" moved to position \" + (index + 1) + \".\");\n  }\n  return (\n    <div className=\"grid w-full min-w-0 gap-2\">\n      {!items.length && (\n        <p className=\"text-sm/5 text-secondary-label\">Nothing to reorder.</p>\n      )}\n      <ol aria-label={label} className=\"grid gap-2\">\n        {items.map((item, index) => (\n          <motion.li\n            key={item.id}\n            layout={reduceMotion || dragging ? false : \"position\"}\n            transition={{ type: \"spring\", duration: 0.24, bounce: 0.08 }}\n            onDragOver={(event) => {\n              if (dragging) event.preventDefault();\n            }}\n            onDrop={(event) => {\n              if (!dragging) return;\n              event.preventDefault();\n              move(dragging, index);\n              setDragging(undefined);\n            }}\n            className={\n              \"flex min-w-0 flex-wrap items-center gap-1 rounded-xl border border-separator p-1 text-label \" +\n              (dragging === item.id ? \"bg-fill\" : \"bg-surface\")\n            }\n          >\n            <span className=\"flex min-w-24 flex-1 items-center gap-1 ps-1 text-sm/5 wrap-anywhere\">\n              <span\n                draggable\n                onDragStart={(event) => {\n                  setDragging(item.id);\n                  event.dataTransfer.effectAllowed = \"move\";\n                  event.dataTransfer.setData(\"text/plain\", item.label);\n                }}\n                onDragEnd={() => setDragging(undefined)}\n                className=\"grid size-8 shrink-0 cursor-grab place-items-center text-secondary-label\"\n                aria-hidden=\"true\"\n              >\n                <GripVertical size={16} />\n              </span>\n              {item.label}\n            </span>\n            <div className=\"ms-auto flex\">\n              <button\n                type=\"button\"\n                title=\"Move up\"\n                aria-label={\"Move \" + item.label + \" up\"}\n                disabled={index === 0}\n                onClick={() => move(item.id, index - 1)}\n                className={moveButton}\n              >\n                <ArrowUp size={16} aria-hidden=\"true\" />\n              </button>\n              <button\n                type=\"button\"\n                title=\"Move down\"\n                aria-label={\"Move \" + item.label + \" down\"}\n                disabled={index === items.length - 1}\n                onClick={() => move(item.id, index + 1)}\n                className={moveButton}\n              >\n                <ArrowDown size={16} aria-hidden=\"true\" />\n              </button>\n            </div>\n          </motion.li>\n        ))}\n      </ol>\n      <span role=\"status\" className=\"sr-only\">\n        {status}\n      </span>\n    </div>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "referenceUrl": "https://beui.dev/components/motion/sortable-stack",
+    "referenceName": "beUI",
+    "previewGroup": "dashboard"
+  },
+  "categories": [
+    "data",
+    "motion"
+  ],
+  "type": "registry:ui"
+}

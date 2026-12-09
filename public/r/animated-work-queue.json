@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "animated-work-queue",
+  "title": "Animated work queue",
+  "description": "Choose a record from a compact queue whose highlight follows selection.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/animated-work-queue.tsx",
+      "content": "\"use client\";\n\nimport { LayoutGroup, motion, useReducedMotion } from \"motion/react\";\nimport { useId } from \"react\";\n\nexport interface WorkQueueItem {\n  id: string;\n  label: string;\n  detail?: string;\n}\n\nexport function AnimatedWorkQueue({\n  label,\n  items,\n  value,\n  onValueChange,\n}: {\n  label: string;\n  items: readonly WorkQueueItem[];\n  value?: string;\n  onValueChange: (id: string) => void;\n}) {\n  const id = useId();\n  const reduce = useReducedMotion();\n  if (!items.length)\n    return (\n      <p className=\"text-sm/5 text-secondary-label\">The queue is empty.</p>\n    );\n  return (\n    <LayoutGroup id={id}>\n      <ul aria-label={label} className=\"grid w-full min-w-0 gap-1\">\n        {items.map((item, index) => (\n          <li key={item.id}>\n            <button\n              id={id + \"-\" + index}\n              type=\"button\"\n              aria-pressed={value === item.id}\n              onClick={() => onValueChange(item.id)}\n              onKeyDown={(event) => {\n                if (event.key !== \"ArrowDown\" && event.key !== \"ArrowUp\")\n                  return;\n                event.preventDefault();\n                const next =\n                  (index +\n                    (event.key === \"ArrowDown\" ? 1 : -1) +\n                    items.length) %\n                  items.length;\n                document.getElementById(id + \"-\" + next)?.focus();\n              }}\n              className=\"relative isolate grid min-h-11 w-full min-w-0 cursor-pointer gap-0.5 rounded-lg px-3 py-2 text-start text-sm/5 wrap-anywhere text-label hover:bg-canvas aria-pressed:font-semibold focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent\"\n            >\n              {value === item.id && (\n                <motion.span\n                  aria-hidden=\"true\"\n                  layoutId={reduce ? undefined : \"current-item\"}\n                  transition={{ type: \"spring\", duration: 0.24, bounce: 0.1 }}\n                  className=\"absolute inset-0 -z-10 rounded-lg bg-fill\"\n                />\n              )}\n              {item.label}\n              {item.detail && (\n                <span className=\"text-xs/4 font-normal text-secondary-label\">\n                  {item.detail}\n                </span>\n              )}\n            </button>\n          </li>\n        ))}\n      </ul>\n    </LayoutGroup>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "referenceUrl": "https://reactbits.dev/components/animated-list",
+    "referenceName": "React Bits",
+    "previewGroup": "dashboard"
+  },
+  "categories": [
+    "data",
+    "motion"
+  ],
+  "type": "registry:ui"
+}

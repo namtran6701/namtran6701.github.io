@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "animated-radio-group",
+  "title": "Radio group",
+  "description": "Choose one of several named options and see their tradeoffs side by side.",
+  "registryDependencies": [
+    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/animated-radio-group.tsx",
+      "content": "\"use client\";\n\nimport { useId } from \"react\";\n\nexport function AnimatedRadioGroup({\n  label,\n  options,\n  value,\n  onValueChange,\n  name,\n}: {\n  label: string;\n  options: readonly {\n    value: string;\n    label: string;\n    hint?: string;\n    disabled?: boolean;\n  }[];\n  value: string;\n  onValueChange: (value: string) => void;\n  name?: string;\n}) {\n  const id = useId();\n  return (\n    <fieldset className=\"grid w-full min-w-0 gap-1 text-label\">\n      <legend className=\"mb-2 text-sm/5 font-medium\">{label}</legend>\n      {options.map((option) => (\n        <label\n          key={option.value}\n          className=\"flex min-h-11 items-center gap-3 rounded-xl border border-separator bg-surface px-3 py-2 has-[:checked]:bg-fill has-[:enabled]:cursor-pointer has-[:disabled]:opacity-50\"\n        >\n          <input\n            type=\"radio\"\n            name={name ?? id}\n            value={option.value}\n            checked={value === option.value}\n            onChange={() => onValueChange(option.value)}\n            disabled={option.disabled}\n            className=\"peer sr-only\"\n            aria-describedby={option.hint ? id + \"-\" + option.value : undefined}\n          />\n          <span\n            aria-hidden=\"true\"\n            className=\"grid size-5 shrink-0 place-items-center rounded-full border border-secondary-label peer-checked:border-accent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent peer-checked:[&>span]:scale-100\"\n          >\n            <span className=\"size-2.5 scale-0 rounded-full bg-accent transition-transform duration-200 motion-reduce:transition-none\" />\n          </span>\n          <span className=\"min-w-0 wrap-anywhere\">\n            <span className=\"block text-sm/5 font-medium\">{option.label}</span>\n            {option.hint && (\n              <span\n                id={id + \"-\" + option.value}\n                className=\"block text-xs/4 text-secondary-label\"\n                aria-hidden=\"true\"\n              >\n                {option.hint}\n              </span>\n            )}\n          </span>\n        </label>\n      ))}\n    </fieldset>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "referenceUrl": "https://beui.dev/components/motion/radio",
+    "referenceName": "beUI",
+    "previewGroup": "forms"
+  },
+  "categories": [
+    "forms",
+    "motion"
+  ],
+  "type": "registry:ui"
+}

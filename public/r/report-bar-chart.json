@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "report-bar-chart",
+  "title": "Report bar chart",
+  "description": "Compare category totals with horizontal bars and exact values.",
+  "registryDependencies": [
+    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/report-bar-chart.tsx",
+      "content": "export interface ReportBar {\n  id: string;\n  label: string;\n  value: number;\n}\n\nexport function ReportBarChart({\n  label,\n  rows,\n  format = String,\n}: {\n  label: string;\n  rows: readonly ReportBar[];\n  format?: (value: number) => string;\n}) {\n  const data = rows.filter(\n    (row) => Number.isFinite(row.value) && row.value >= 0,\n  );\n  const max = data.reduce((largest, row) => Math.max(largest, row.value), 0);\n  return (\n    <figure className=\"grid w-full min-w-0 gap-3 text-label\">\n      <figcaption className=\"text-sm/5 font-semibold\">{label}</figcaption>\n      {data.length ? (\n        <ul className=\"grid gap-3\">\n          {data.map((row) => (\n            <li key={row.id} className=\"grid gap-1\">\n              <div className=\"flex min-w-0 flex-wrap justify-between gap-x-2 text-sm/5\">\n                <span className=\"min-w-0 wrap-anywhere\">{row.label}</span>\n                <span className=\"text-secondary-label tabular-nums\">\n                  {format(row.value)}\n                </span>\n              </div>\n              <div\n                aria-hidden=\"true\"\n                className=\"h-2 overflow-hidden rounded-full bg-fill\"\n              >\n                <div\n                  className=\"h-full rounded-full bg-chart-1 transition-transform duration-200 ease-out motion-reduce:transition-none ltr:origin-left rtl:origin-right\"\n                  style={{\n                    transform: \"scaleX(\" + (max ? row.value / max : 0) + \")\",\n                  }}\n                />\n              </div>\n            </li>\n          ))}\n        </ul>\n      ) : (\n        <p className=\"text-sm/5 text-secondary-label\">No chart data.</p>\n      )}\n    </figure>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "referenceUrl": "https://beui.dev/charts/bar-chart",
+    "referenceName": "beUI",
+    "previewGroup": "dashboard"
+  },
+  "categories": [
+    "data",
+    "motion"
+  ],
+  "type": "registry:ui"
+}

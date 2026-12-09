@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "activity-timeline",
+  "title": "Activity timeline",
+  "description": "List dated changes, approvals, and handoffs in chronological order.",
+  "registryDependencies": [
+    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/activity-timeline.tsx",
+      "content": "export interface TimelineEvent {\n  id: string;\n  title: string;\n  time: string;\n  dateTime?: string;\n  detail?: string;\n}\n\nexport function ActivityTimeline({\n  label,\n  events,\n}: {\n  label: string;\n  events: readonly TimelineEvent[];\n}) {\n  return events.length ? (\n    <ol aria-label={label} className=\"grid w-full min-w-0 gap-0 text-label\">\n      {events.map((event) => (\n        <li\n          key={event.id}\n          className=\"relative ms-1 border-s border-separator pb-4 ps-4 last:border-transparent last:pb-0\"\n        >\n          <span\n            aria-hidden=\"true\"\n            className=\"absolute start-0 top-1.5 size-2.5 -translate-x-1/2 rounded-full border border-surface bg-info rtl:translate-x-1/2\"\n          />\n          <div className=\"flex flex-wrap items-baseline justify-between gap-x-2\">\n            <p className=\"text-sm/5 font-medium wrap-anywhere\">{event.title}</p>\n            <time\n              dateTime={event.dateTime}\n              className=\"text-xs/4 text-secondary-label\"\n            >\n              {event.time}\n            </time>\n          </div>\n          {event.detail && (\n            <p className=\"mt-1 text-sm/5 wrap-anywhere text-secondary-label\">\n              {event.detail}\n            </p>\n          )}\n        </li>\n      ))}\n    </ol>\n  ) : (\n    <p className=\"text-sm/5 text-secondary-label\">No activity yet.</p>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "referenceUrl": "https://beui.dev/components/motion/timeline",
+    "referenceName": "beUI",
+    "previewGroup": "dashboard"
+  },
+  "categories": [
+    "data"
+  ],
+  "type": "registry:ui"
+}

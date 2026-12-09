@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "validated-input",
+  "title": "Validated input",
+  "description": "Collect a labeled value with a useful hint, inline errors, and optional success feedback.",
+  "dependencies": [
+    "lucide-react",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/validated-input.tsx",
+      "content": "\"use client\";\n\nimport { useId, type InputHTMLAttributes } from \"react\";\nimport { Check, CircleAlert } from \"lucide-react\";\nimport { twMerge } from \"tailwind-merge\";\nimport { fieldClass } from \"./app-controls\";\n\nexport interface ValidatedInputProps extends InputHTMLAttributes<HTMLInputElement> {\n  label: string;\n  hint?: string;\n  error?: string;\n  valid?: boolean;\n}\n\nexport function ValidatedInput({\n  label,\n  hint,\n  error,\n  valid,\n  id,\n  className,\n  ...props\n}: ValidatedInputProps) {\n  const generatedId = useId();\n  const inputId = id ?? generatedId;\n  const message = error ?? hint;\n  const description = [\n    props[\"aria-describedby\"],\n    message ? inputId + \"-help\" : undefined,\n  ]\n    .filter(Boolean)\n    .join(\" \");\n  return (\n    <div className={twMerge(\"grid w-full min-w-0 gap-2\", className)}>\n      <label htmlFor={inputId} className=\"text-sm/5 font-medium text-label\">\n        {label}\n      </label>\n      <div className=\"relative\">\n        <input\n          {...props}\n          id={inputId}\n          aria-describedby={description || undefined}\n          aria-invalid={error ? true : props[\"aria-invalid\"]}\n          className={twMerge(\n            fieldClass,\n            (error || valid) && \"pe-10\",\n            error && \"border-destructive\",\n          )}\n        />\n        {error ? (\n          <CircleAlert\n            size={16}\n            aria-hidden=\"true\"\n            className=\"pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-destructive\"\n          />\n        ) : (\n          valid && (\n            <Check\n              size={16}\n              aria-hidden=\"true\"\n              className=\"pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-success\"\n            />\n          )\n        )}\n      </div>\n      {message && (\n        <p\n          id={inputId + \"-help\"}\n          role={error ? \"alert\" : undefined}\n          className={twMerge(\n            \"text-sm/5 wrap-anywhere text-secondary-label\",\n            error && \"text-destructive\",\n          )}\n        >\n          {message}\n        </p>\n      )}\n    </div>\n  );\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/app-controls.tsx",
+      "content": "\"use client\";\n\nimport { useCallback, useState } from \"react\";\n\nexport const fieldClass =\n  \"block min-h-11 w-full min-w-0 rounded-xl border border-secondary-label/65 bg-surface px-3 py-2 text-sm/5 text-label placeholder:text-secondary-label focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50\";\nexport const actionClass =\n  \"inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl border border-separator bg-surface px-3 py-2 text-sm/5 font-medium text-label enabled:cursor-pointer enabled:hover:bg-fill focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent disabled:opacity-50\";\nexport const panelClass =\n  \"z-50 max-h-[min(70dvh,var(--radix-popper-available-height,70dvh))] max-w-[calc(100vw-2rem)] overflow-auto rounded-xl border border-separator bg-surface p-2 text-label shadow-md\";\n\nexport function useAppPortal() {\n  const [container, setContainer] = useState<HTMLElement>();\n  const triggerRef = useCallback((node: HTMLElement | null) => {\n    // Native modal dialogs only expose content inside their own top layer.\n    if (node) setContainer(node.closest(\"dialog\") ?? undefined);\n  }, []);\n  return { container, triggerRef };\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "referenceUrl": "https://beui.dev/components/motion/input",
+    "referenceName": "beUI",
+    "previewGroup": "forms"
+  },
+  "categories": [
+    "forms",
+    "motion"
+  ],
+  "type": "registry:ui"
+}

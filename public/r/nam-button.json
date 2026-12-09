@@ -16,5 +16,8 @@
       "type": "registry:ui"
     }
   ],
+  "categories": [
+    "forms"
+  ],
   "type": "registry:ui"
 }

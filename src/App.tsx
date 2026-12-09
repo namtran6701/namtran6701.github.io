@@ -7,8 +7,6 @@ import {
   type ReactNode,
 } from "react";
 import {
-  Activity,
-  ArrowDownToLine,
   ArrowRight,
   Download,
   Trash2,
@@ -26,24 +24,30 @@ import {
   Search,
   Terminal,
   X,
-  type LucideIcon,
 } from "lucide-react";
 import { ScrollProgressPreview } from "./components/ScrollProgressPreview";
 import { HookSidebarPreview } from "./components/HookSidebarPreview";
 import { ExpandableTabsPreview } from "./components/ExpandableTabsPreview";
 import { collectionPreviews } from "./components/CollectionPreviews";
+import { WorkbenchPreview } from "./components/WorkbenchPreview";
 import {
   NumberTickerPreview,
   PreviewRailPreview,
   SpringAccordionPreview,
 } from "./components/MotionPreviews";
 import { CopyButton } from "./components/CopyButton";
-import catalog from "../registry.json";
+import { CatalogBrowser } from "./components/CatalogBrowser";
+import { PublisherPreview } from "./components/PublisherPreview";
+import {
+  sourceLabel,
+  useCatalogItems,
+  useCatalogLocation,
+  type CatalogItem,
+} from "./catalog";
 import designPrinciples from "./design-principles.txt?raw";
 import { guidelines } from "./guidelines";
 import { Button as MotionButton } from "../registry/motion-button";
 import { NamButton } from "../registry/nam-button";
-import { ProfileCard } from "../registry/profile-card";
 import { FeedbackWidget } from "../registry/feedback-widget";
 import { EmptyState } from "../registry/empty-state";
 
@@ -52,60 +56,13 @@ const sources = import.meta.glob<string>("../registry/*.tsx", {
   import: "default",
 });
 
-interface Item {
-  name: string;
-  type: string;
-  title: string;
-  description: string;
-  categories?: string[];
-  meta?: { referenceUrl?: string };
-  files: { path: string; type: string }[];
-}
-const designs = catalog.items.filter(
-  (item) => item.type !== "registry:theme",
-) as Item[];
 const repo = "https://github.com/namtran6701/Nam-Design-System";
 
-const categories: {
-  label: string;
-  icon: LucideIcon;
-  match: (item: Item) => boolean;
-}[] = [
-  { label: "All designs", icon: Grid2X2, match: () => true },
-  {
-    label: "Components",
-    icon: Layers,
-    match: (item) => item.type === "registry:ui",
-  },
-  {
-    label: "Blocks",
-    icon: Code2,
-    match: (item) => item.type === "registry:block",
-  },
-  {
-    label: "Motion",
-    icon: Activity,
-    match: (item) => item.categories?.includes("motion") ?? false,
-  },
-];
-
-const motionKinds = [
-  { id: "all", label: "All" },
-  { id: "forms", label: "Forms" },
-  { id: "navigation", label: "Navigation" },
-  { id: "feedback", label: "Feedback" },
-  { id: "visuals", label: "Visuals" },
-] as const;
-
-function typeLabel(type: string) {
-  return type.replace(/^registry:/, "").toUpperCase();
-}
-
-function command(item: Item) {
+function command(item: CatalogItem) {
   return `npx shadcn@latest add ${new URL(`r/${item.name}.json`, new URL(".", window.location.href)).href}`;
 }
 
-function sourcesFor(item: Item) {
+function sourcesFor(item: CatalogItem) {
   return item.files
     .map((file) => ({ path: file.path, load: sources[`../${file.path}`] }))
     .filter((file) => typeof file.load === "function");
@@ -168,10 +125,12 @@ function Modal({
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   useLayoutEffect(() => {
-    ref.current?.showModal();
+    const dialog = ref.current;
+    dialog?.showModal();
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
+      dialog?.close();
       document.body.style.overflow = previousOverflow;
     };
   }, []);
@@ -181,8 +140,12 @@ function Modal({
       className={className}
       aria-labelledby={labelledBy}
       tabIndex={0}
-      onCancel={onClose}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
       onClick={(event) => {
+        if (event.target !== event.currentTarget) return;
         const box = event.currentTarget.getBoundingClientRect();
         const outside =
           event.clientX < box.left ||
@@ -198,12 +161,11 @@ function Modal({
 }
 
 export default function App() {
-  const [query, setQuery] = useState("");
-  const [category, setCategory] = useState(categories[0].label);
-  const [motionKind, setMotionKind] =
-    useState<(typeof motionKinds)[number]["id"]>("all");
-  const [selected, setSelected] = useState<Item | null>(null);
+  const { location, change, closeDesign, designHref } = useCatalogLocation();
+  const catalog = useCatalogItems();
+  const selected = catalog.items.find((item) => item.name === location.design);
   const [tab, setTab] = useState("Preview");
+  useEffect(() => setTab("Preview"), [location.design]);
   const [guide, setGuide] = useState(false);
   const [notice, setNotice] = useState("");
   const [dark, setDark] = useState(
@@ -282,15 +244,6 @@ export default function App() {
           </div>
         </div>
       ),
-      "profile-card": (
-        <ProfileCard
-          onContact={() =>
-            setNotice(
-              "Contact clicked — connect this to your own contact flow.",
-            )
-          }
-        />
-      ),
       "feedback-widget": (
         <div className="feedback-example">
           <p>Have an idea? Try the feedback button.</p>
@@ -312,22 +265,22 @@ export default function App() {
     }),
     [],
   );
-  const missingPreview = <p>Add a preview in src/App.tsx.</p>;
-  const match =
-    categories.find((entry) => entry.label === category)?.match ?? (() => true);
-  const items = designs.filter(
-    (item) =>
-      match(item) &&
-      (category !== "Motion" ||
-        motionKind === "all" ||
-        item.categories?.includes(motionKind)) &&
-      `${item.name} ${item.title} ${item.description}`
-        .toLowerCase()
-        .includes(query.toLowerCase()),
-  );
-  function open(item: Item) {
-    setSelected(item);
+  function previewFor(item: CatalogItem, eager = false) {
+    if (item.meta?.previewGroup) {
+      return (
+        <WorkbenchPreview
+          group={item.meta.previewGroup}
+          name={item.name}
+          eager={eager}
+        />
+      );
+    }
+    return previews[item.name] ?? <p>Add a preview in src/App.tsx.</p>;
+  }
+  const selectedGuide = selected ? guidelines[selected.name] : undefined;
+  function open(item: CatalogItem) {
     setTab("Preview");
+    change({ design: item.name });
   }
   return (
     <div className="app-shell">
@@ -351,18 +304,16 @@ export default function App() {
             Favorite<span className="brand-subtitle">Design Components</span>
           </span>
         </a>
-        <nav aria-label="Collection categories">
-          {categories.map(({ label, icon: Icon, match: inCategory }) => (
-            <button
-              key={label}
-              aria-pressed={category === label}
-              onClick={() => setCategory(label)}
-            >
-              <Icon size={18} aria-hidden="true" />
-              {label}
-              <span>{designs.filter(inCategory).length}</span>
-            </button>
-          ))}
+        <nav className="site-nav" aria-label="Site">
+          <a href="#collection">Collection</a>
+          <a href="#design-principles">Design principles</a>
+          <button
+            type="button"
+            className="catalog-add"
+            onClick={() => setGuide(true)}
+          >
+            <Plus size={16} aria-hidden="true" /> Add design
+          </button>
         </nav>
         <div className="sidebar-actions">
           <button
@@ -384,149 +335,29 @@ export default function App() {
         </div>
       </aside>
       <main>
-        <header className="topbar">
-          <span>
-            Workspace <span className="slash">/</span>{" "}
-            <strong>Collection</strong>
-          </span>
-        </header>
         <div className="main-content">
-          <section className="intro">
-            <div>
-              <h1>
-                Components.
-                <br />
-                <span>Ready to use.</span>
-              </h1>
-            </div>
-            <div className="hero-actions">
-              <a className="primary-action" href="#collection">
-                Explore the collection{" "}
-                <ArrowDownToLine size={16} aria-hidden="true" />
-              </a>
-              <button className="text-action" onClick={() => setGuide(true)}>
-                Add a design <Plus size={17} aria-hidden="true" />
-              </button>
-            </div>
-            <div className="hero-art" aria-hidden="true">
-              <div className="art-orbit" />
-              <div className="art-panel art-panel-back">
-                <span />
-                <span />
-                <span />
-              </div>
-              <div className="art-panel art-panel-front">
-                <div className="art-icon">
-                  <Layers size={35} strokeWidth={1.4} />
-                </div>
-                <div className="art-line" />
-                <div className="art-line short" />
-                <div className="art-pill">
-                  <Check size={18} />
-                </div>
-              </div>
-              <div className="art-tile">
-                <Code2 size={30} strokeWidth={1.6} />
-              </div>
-            </div>
-          </section>
-          <section id="collection" className="collection">
-            <div className="collection-toolbar">
+          <section
+            id="collection"
+            className="collection"
+            aria-labelledby="collection-title"
+          >
+            <header className="catalog-heading">
               <div>
-                <h2>{category}</h2>
-                <span>
-                  {items.length} {items.length === 1 ? "design" : "designs"}
-                </span>
+                <h1 id="collection-title">Component library</h1>
+                <p>
+                  Browse and preview components, dashboard layouts, and motion
+                  from the Nam registry and six public catalogs.
+                </p>
               </div>
-              <label className="search">
-                <Search size={17} aria-hidden="true" />
-                <input
-                  aria-label="Search designs"
-                  placeholder="Find a design…"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                />
-                {query && (
-                  <button
-                    aria-label="Clear search"
-                    onClick={() => setQuery("")}
-                  >
-                    <X size={15} />
-                  </button>
-                )}
-              </label>
-            </div>
-            {category === "Motion" && (
-              <div
-                role="group"
-                aria-label="Filter motion designs"
-                className="mb-4 flex flex-wrap gap-2"
-              >
-                {motionKinds.map((kind) => (
-                  <button
-                    key={kind.id}
-                    type="button"
-                    aria-label={kind.id === "all" ? "All motion" : undefined}
-                    aria-pressed={motionKind === kind.id}
-                    onClick={() => setMotionKind(kind.id)}
-                    className="min-h-11 min-w-11 cursor-pointer rounded-full border border-separator bg-surface px-3 text-sm/5 text-label hover:bg-fill aria-pressed:bg-fill aria-pressed:font-semibold"
-                  >
-                    {kind.label}
-                  </button>
-                ))}
-              </div>
-            )}
-            <div
-              className="design-grid"
-              key={`${category}:${motionKind}:${query}`}
-            >
-              {items.map((item) => (
-                <article key={item.name} className="design-card">
-                  <div
-                    className={`card-preview ${item.name}`}
-                    data-motion={
-                      item.categories?.includes("motion") || undefined
-                    }
-                  >
-                    {previews[item.name] ?? missingPreview}
-                  </div>
-                  <div className="card-info">
-                    <div>
-                      <span className="item-type">{typeLabel(item.type)}</span>
-                      <h3>
-                        <button onClick={() => open(item)}>
-                          {item.title}
-                          <ArrowUpRight size={17} aria-hidden="true" />
-                        </button>
-                      </h3>
-                      <p>{item.description}</p>
-                    </div>
-                    <div className="card-footer">
-                      <span>React · Tailwind</span>
-                      <button onClick={() => open(item)}>
-                        View design <span aria-hidden="true">→</span>
-                      </button>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-            {!items.length && (
-              <div className="no-results">
-                <Search size={25} aria-hidden="true" />
-                <h3>No designs found</h3>
-                <p>Try another search or browse all designs.</p>
-                <button
-                  onClick={() => {
-                    setQuery("");
-                    setCategory(categories[0].label);
-                    setMotionKind("all");
-                  }}
-                >
-                  Reset filters
-                </button>
-              </div>
-            )}
+            </header>
+            <CatalogBrowser
+              catalog={catalog}
+              location={location}
+              change={change}
+              designHref={designHref}
+              onOpen={open}
+              previewFor={previewFor}
+            />
           </section>
           <section
             id="design-principles"
@@ -604,125 +435,138 @@ export default function App() {
       )}
       {selected && (
         <Modal
+          key={selected.name}
           labelledBy="design-title"
-          className="detail-dialog"
-          onClose={() => setSelected(null)}
+          className={`detail-dialog${selected.publisher ? " publisher-dialog" : ""}`}
+          onClose={closeDesign}
         >
           <div className="dialog-heading">
             <div>
-              <span className="eyebrow">YOUR COLLECTION</span>
+              <span className="eyebrow">
+                {selected.publisher ? sourceLabel(selected) : "Nam registry"}
+              </span>
               <h2 id="design-title">{selected.title}</h2>
             </div>
             <button
               className="icon-button"
               aria-label="Close design"
-              onClick={() => setSelected(null)}
+              onClick={closeDesign}
             >
               <X size={20} />
             </button>
           </div>
-          <p className="dialog-description">{selected.description}</p>
-          <div className="view-tabs">
-            {(
-              [
-                ["Preview", Grid2X2],
-                ["Guidelines", BookOpen],
-                ["Code", Code2],
-              ] as const
-            )
-              .filter(
-                ([label]) =>
-                  label !== "Guidelines" || guidelines[selected.name],
-              )
-              .map(([label, Icon]) => (
-                <button
-                  aria-pressed={tab === label}
-                  key={label}
-                  onClick={() => setTab(label)}
-                >
-                  <Icon size={16} aria-hidden="true" />
-                  {label}
-                </button>
-              ))}
-          </div>
-          {tab === "Guidelines" && guidelines[selected.name] ? (
-            <div className="guidelines">
-              {(
-                [
-                  ["When to use", "use", CircleCheck, "do"],
-                  ["When not to use", "avoid", CircleX, "avoid"],
-                  ["States", "states", Layers, ""],
-                  ["Accessibility", "a11y", Check, ""],
-                ] as const
-              ).map(([heading, key, Icon, tone]) => (
-                <section key={key} className={`guideline-block ${tone}`}>
-                  <h3>
-                    <Icon size={17} aria-hidden="true" />
-                    {heading}
-                  </h3>
-                  {key === "states" ? (
-                    <div className="state-chips">
-                      {guidelines[selected.name].states.map((state) => (
-                        <span key={state}>{state}</span>
-                      ))}
-                    </div>
-                  ) : (
-                    <ul>
-                      {guidelines[selected.name][key].map((line) => (
-                        <li key={line}>{line}</li>
-                      ))}
-                    </ul>
-                  )}
-                </section>
-              ))}
-            </div>
-          ) : tab === "Preview" ? (
-            <div
-              className={`detail-preview ${selected.name}`}
-              data-motion={selected.categories?.includes("motion") || undefined}
-            >
-              {previews[selected.name] ?? missingPreview}
-            </div>
+          {selected.publisher ? (
+            <PublisherPreview item={selected} />
           ) : (
-            sourcesFor(selected).map((file) => (
-              <SourcePanel key={file.path} {...file} />
-            ))
+            <>
+              <p className="dialog-description">{selected.description}</p>
+              <div className="view-tabs">
+                {(
+                  [
+                    ["Preview", Grid2X2],
+                    ["Guidelines", BookOpen],
+                    ["Code", Code2],
+                  ] as const
+                )
+                  .filter(([label]) => label !== "Guidelines" || selectedGuide)
+                  .map(([label, Icon]) => (
+                    <button
+                      aria-pressed={tab === label}
+                      key={label}
+                      onClick={() => setTab(label)}
+                    >
+                      <Icon size={16} aria-hidden="true" />
+                      {label}
+                    </button>
+                  ))}
+              </div>
+              {tab === "Guidelines" && selectedGuide ? (
+                <div className="guidelines">
+                  {(
+                    [
+                      ["When to use", "use", CircleCheck, "do"],
+                      ["When not to use", "avoid", CircleX, "avoid"],
+                      ["States", "states", Layers, ""],
+                      ["Accessibility", "a11y", Check, ""],
+                    ] as const
+                  )
+                    .filter(([, key]) => selectedGuide[key]?.length)
+                    .map(([heading, key, Icon, tone]) => (
+                      <section key={key} className={`guideline-block ${tone}`}>
+                        <h3>
+                          <Icon size={17} aria-hidden="true" />
+                          {heading}
+                        </h3>
+                        {key === "states" ? (
+                          <div className="state-chips">
+                            {selectedGuide.states.map((state) => (
+                              <span key={state}>{state}</span>
+                            ))}
+                          </div>
+                        ) : (
+                          <ul>
+                            {selectedGuide[key]?.map((line) => (
+                              <li key={line}>{line}</li>
+                            ))}
+                          </ul>
+                        )}
+                      </section>
+                    ))}
+                </div>
+              ) : tab === "Preview" ? (
+                <div
+                  className={`detail-preview ${selected.name}`}
+                  data-motion={
+                    selected.categories?.includes("motion") || undefined
+                  }
+                >
+                  {previewFor(selected, true)}
+                </div>
+              ) : (
+                sourcesFor(selected).map((file) => (
+                  <SourcePanel key={file.path} {...file} />
+                ))
+              )}
+              {tab === "Code" && !sourcesFor(selected).length && (
+                <p className="dialog-description">
+                  No source found for this design. Registry files must live
+                  directly in <code>registry/</code> to appear here.
+                </p>
+              )}
+              {selected.meta?.referenceUrl && (
+                <a
+                  href={selected.meta.referenceUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-lg text-sm/5 text-secondary-label underline underline-offset-4 hover:text-label"
+                >
+                  View on {selected.meta.referenceName ?? "beUI"}{" "}
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+              )}
+              <div className="install">
+                <h3>
+                  <Terminal size={17} aria-hidden="true" /> Take it to your app
+                </h3>
+                <p>
+                  Run in a React + Tailwind project with shadcn initialized.
+                </p>
+                <div className="command">
+                  <code>{command(selected)}</code>
+                  <CopyButton
+                    key={selected.name}
+                    label="Copy install command"
+                    text={command(selected)}
+                  />
+                </div>
+                <small>
+                  {["localhost", "127.0.0.1"].includes(window.location.hostname)
+                    ? "Local preview commands work on this computer. Deploy the gallery for a shareable URL."
+                    : "Copies the source into your app. Customize it freely; updates are not automatic."}
+                </small>
+              </div>
+            </>
           )}
-          {tab === "Code" && !sourcesFor(selected).length && (
-            <p className="dialog-description">
-              No source found for this design. Registry files must live directly
-              in <code>registry/</code> to appear here.
-            </p>
-          )}
-          {selected.meta?.referenceUrl && (
-            <a
-              href={selected.meta.referenceUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-lg text-sm/5 text-secondary-label underline underline-offset-4 hover:text-label"
-            >
-              View on beUI <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
-          )}
-          <div className="install">
-            <h3>
-              <Terminal size={17} aria-hidden="true" /> Take it to your app
-            </h3>
-            <p>Run in a React + Tailwind project with shadcn initialized.</p>
-            <div className="command">
-              <code>{command(selected)}</code>
-              <CopyButton
-                key={selected.name}
-                label="Copy install command"
-                text={command(selected)}
-              />
-            </div>
-            <small>
-              {["localhost", "127.0.0.1"].includes(window.location.hostname)
-                ? "Local preview commands work on this computer. Deploy the gallery for a shareable URL."
-                : "Copies the source into your app. Customize it freely; updates are not automatic."}
-            </small>
-          </div>
         </Modal>
       )}
       {guide && (

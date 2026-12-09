@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "distribution-chart",
+  "title": "Distribution chart",
+  "description": "See how a total breaks into a handful of named categories.",
+  "registryDependencies": [
+    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/distribution-chart.tsx",
+      "content": "export interface DistributionPart {\n  id: string;\n  label: string;\n  value: number;\n}\n\nconst colors = [\n  \"var(--chart-1)\",\n  \"var(--chart-2)\",\n  \"var(--chart-3)\",\n  \"var(--chart-4)\",\n  \"var(--chart-5)\",\n  \"var(--chart-6)\",\n];\n\nexport function DistributionChart({\n  label,\n  parts,\n  format = String,\n}: {\n  label: string;\n  parts: readonly DistributionPart[];\n  format?: (value: number) => string;\n}) {\n  const data = parts.filter(\n    (part) => Number.isFinite(part.value) && part.value >= 0,\n  );\n  const total = data.reduce((sum, part) => sum + part.value, 0);\n  let cursor = 0;\n  const stops = data.map((part, index) => {\n    const start = cursor;\n    cursor += total ? (part.value / total) * 100 : 0;\n    return colors[index % colors.length] + \" \" + start + \"% \" + cursor + \"%\";\n  });\n\n  return (\n    <figure className=\"grid w-full min-w-0 gap-3 text-label\">\n      <figcaption className=\"text-sm/5 font-semibold\">{label}</figcaption>\n      <div className=\"flex flex-wrap items-center gap-4\">\n        <div\n          aria-hidden=\"true\"\n          className=\"grid size-24 shrink-0 place-items-center rounded-full bg-fill\"\n          style={{\n            backgroundImage:\n              total > 0 && stops.length > 1\n                ? \"conic-gradient(\" + stops.join(\", \") + \")\"\n                : undefined,\n            backgroundColor:\n              total > 0 && stops.length === 1 ? colors[0] : undefined,\n          }}\n        >\n          <div className=\"grid size-16 place-items-center rounded-full bg-surface p-1 text-sm/5 font-semibold wrap-anywhere tabular-nums\">\n            {format(total)}\n          </div>\n        </div>\n        <ul className=\"grid min-w-0 flex-1 gap-2\">\n          {data.map((part, index) => (\n            <li\n              key={part.id}\n              className=\"flex min-w-0 items-center gap-2 text-sm/5\"\n            >\n              <span\n                aria-hidden=\"true\"\n                className=\"size-2.5 shrink-0 rounded-full\"\n                style={{ backgroundColor: colors[index % colors.length] }}\n              />\n              <span className=\"min-w-0 flex-1 wrap-anywhere\">{part.label}</span>\n              <span className=\"text-secondary-label tabular-nums\">\n                {format(part.value)}\n              </span>\n            </li>\n          ))}\n        </ul>\n      </div>\n      {data.length > 0 && <p className=\"sr-only\">Total: {format(total)}</p>}\n      {!data.length && (\n        <p className=\"text-sm/5 text-secondary-label\">No chart data.</p>\n      )}\n    </figure>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "referenceUrl": "https://beui.dev/charts/donut-chart",
+    "referenceName": "beUI",
+    "previewGroup": "dashboard"
+  },
+  "categories": [
+    "data"
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "action-menu",
+  "title": "Action menu",
+  "description": "Place related secondary actions in one keyboard-friendly menu.",
+  "dependencies": [
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/action-menu.tsx",
+      "content": "\"use client\";\n\nimport { ChevronDown } from \"lucide-react\";\nimport { DropdownMenu } from \"radix-ui\";\nimport type { ReactNode } from \"react\";\nimport { actionClass, panelClass, useAppPortal } from \"./app-controls\";\n\nexport interface MenuAction {\n  id: string;\n  label: string;\n  icon?: ReactNode;\n  disabled?: boolean;\n  destructive?: boolean;\n  onSelect: () => void;\n}\n\nexport function ActionMenu({\n  label = \"Actions\",\n  actions,\n}: {\n  label?: string;\n  actions: readonly MenuAction[];\n}) {\n  const { container, triggerRef } = useAppPortal();\n  return (\n    <DropdownMenu.Root>\n      <DropdownMenu.Trigger\n        ref={triggerRef}\n        disabled={!actions.length}\n        className={actionClass}\n      >\n        {label}\n        <ChevronDown size={14} aria-hidden=\"true\" />\n      </DropdownMenu.Trigger>\n      <DropdownMenu.Portal container={container}>\n        <DropdownMenu.Content\n          align=\"start\"\n          sideOffset={6}\n          collisionPadding={12}\n          className={panelClass + \" min-w-36\"}\n        >\n          {actions.map((action) => (\n            <DropdownMenu.Item\n              key={action.id}\n              disabled={action.disabled}\n              onSelect={action.onSelect}\n              className={\n                \"flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-sm/5 wrap-anywhere outline-none data-[highlighted]:bg-fill data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 \" +\n                (action.destructive ? \"text-destructive\" : \"text-label\")\n              }\n            >\n              {action.icon && (\n                <span aria-hidden=\"true\" className=\"shrink-0\">\n                  {action.icon}\n                </span>\n              )}\n              {action.label}\n            </DropdownMenu.Item>\n          ))}\n        </DropdownMenu.Content>\n      </DropdownMenu.Portal>\n    </DropdownMenu.Root>\n  );\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/app-controls.tsx",
+      "content": "\"use client\";\n\nimport { useCallback, useState } from \"react\";\n\nexport const fieldClass =\n  \"block min-h-11 w-full min-w-0 rounded-xl border border-secondary-label/65 bg-surface px-3 py-2 text-sm/5 text-label placeholder:text-secondary-label focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50\";\nexport const actionClass =\n  \"inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl border border-separator bg-surface px-3 py-2 text-sm/5 font-medium text-label enabled:cursor-pointer enabled:hover:bg-fill focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent disabled:opacity-50\";\nexport const panelClass =\n  \"z-50 max-h-[min(70dvh,var(--radix-popper-available-height,70dvh))] max-w-[calc(100vw-2rem)] overflow-auto rounded-xl border border-separator bg-surface p-2 text-label shadow-md\";\n\nexport function useAppPortal() {\n  const [container, setContainer] = useState<HTMLElement>();\n  const triggerRef = useCallback((node: HTMLElement | null) => {\n    // Native modal dialogs only expose content inside their own top layer.\n    if (node) setContainer(node.closest(\"dialog\") ?? undefined);\n  }, []);\n  return { container, triggerRef };\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "referenceUrl": "https://beui.dev/components/motion/dropdown-menu",
+    "referenceName": "beUI",
+    "previewGroup": "actions"
+  },
+  "categories": [
+    "navigation"
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress",
+  "title": "Progress bar",
+  "description": "Show measured progress for imports, exports, and batch operations.",
+  "dependencies": [
+    "radix-ui",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/progress.tsx",
+      "content": "\"use client\";\n\nimport { Progress as ProgressPrimitive } from \"radix-ui\";\nimport { useId } from \"react\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport interface ProgressProps {\n  label: string;\n  value: number | null;\n  max?: number;\n  pendingLabel?: string;\n  formatValue?: (value: number, max: number) => string;\n  className?: string;\n}\n\nexport function Progress({\n  label,\n  value,\n  max = 100,\n  pendingLabel = \"In progress\",\n  formatValue,\n  className,\n}: ProgressProps) {\n  const id = useId();\n  const validMax = Number.isFinite(max) && max > 0;\n  const total = validMax ? max : 100;\n  const current =\n    validMax && value !== null && Number.isFinite(value)\n      ? Math.min(Math.max(value, 0), max)\n      : null;\n  const fraction = current === null ? 0 : current / total;\n  const valueLabel =\n    current === null\n      ? pendingLabel\n      : (formatValue?.(current, total) ?? Math.round(fraction * 100) + \"%\");\n\n  return (\n    <div className={twMerge(\"grid w-full min-w-0 gap-2 text-label\", className)}>\n      <div className=\"flex flex-wrap items-baseline justify-between gap-x-2 text-sm/5\">\n        <span id={id} className=\"font-medium wrap-anywhere\">\n          {label}\n        </span>\n        <span aria-hidden=\"true\" className=\"text-secondary-label tabular-nums\">\n          {valueLabel}\n        </span>\n      </div>\n      <ProgressPrimitive.Root\n        aria-labelledby={id}\n        aria-valuetext={valueLabel}\n        value={current}\n        max={total}\n        className=\"h-2.5 overflow-hidden rounded-full bg-fill\"\n      >\n        <ProgressPrimitive.Indicator\n          className={twMerge(\n            \"h-full rounded-full bg-accent\",\n            current === null\n              ? \"w-1/3 motion-safe:animate-pulse\"\n              : \"origin-left transition-transform duration-200 motion-reduce:transition-none rtl:origin-right\",\n          )}\n          style={\n            current === null\n              ? undefined\n              : { transform: \"scaleX(\" + fraction + \")\" }\n          }\n        />\n      </ProgressPrimitive.Root>\n    </div>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "referenceName": "shadcn/ui",
+    "referenceUrl": "https://ui.shadcn.com/docs/components/radix/progress",
+    "previewGroup": "shadcn",
+    "keywords": [
+      "determinate",
+      "percentage",
+      "upload progress",
+      "rows processed"
+    ]
+  },
+  "categories": [
+    "feedback",
+    "motion"
+  ],
+  "type": "registry:ui"
+}

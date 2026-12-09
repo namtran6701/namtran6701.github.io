@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-status",
+  "title": "Agent status",
+  "description": "A Thinking Orb and a written status for an assistant that searches, processes, or drafts.",
+  "dependencies": [
+    "thinking-orbs@^0.3.2",
+    "lucide-react",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/agent-status.tsx",
+      "content": "\"use client\";\n\nimport { CircleCheck } from \"lucide-react\";\nimport { ThinkingOrb } from \"thinking-orbs\";\nimport { twMerge } from \"tailwind-merge\";\n\nconst statusLabels = {\n  searching: \"Searching records\",\n  working: \"Processing request\",\n  composing: \"Drafting response\",\n  complete: \"Response ready\",\n} as const;\n\nexport type AgentStatusStage = keyof typeof statusLabels;\n\nexport interface AgentStatusProps {\n  stage: AgentStatusStage;\n  label?: string;\n  className?: string;\n}\n\nexport function AgentStatus({ stage, label, className }: AgentStatusProps) {\n  return (\n    <div\n      role=\"status\"\n      aria-atomic=\"true\"\n      className={twMerge(\n        \"flex min-w-0 items-center gap-2 rounded-xl border border-separator bg-canvas px-2 py-1 text-label\",\n        className,\n      )}\n    >\n      <span\n        aria-hidden=\"true\"\n        className=\"grid size-16 shrink-0 place-items-center\"\n      >\n        {stage === \"complete\" ? (\n          <CircleCheck size={24} className=\"text-success\" />\n        ) : (\n          <ThinkingOrb state={stage} size={64} />\n        )}\n      </span>\n      <span className=\"min-w-0 flex-1 text-sm/5 font-medium wrap-anywhere\">\n        {label ?? statusLabels[stage]}\n      </span>\n    </div>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "referenceUrl": "https://libraries.dev/orbs",
+    "referenceName": "Libraries.dev",
+    "previewGroup": "libraries-dev",
+    "keywords": [
+      "thinking orbs",
+      "AI assistant",
+      "agent loading",
+      "searching reports",
+      "generation state"
+    ]
+  },
+  "categories": [
+    "feedback",
+    "motion"
+  ],
+  "type": "registry:ui"
+}

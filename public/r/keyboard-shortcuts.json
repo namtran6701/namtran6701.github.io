@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "keyboard-shortcuts",
+  "title": "Keyboard shortcuts",
+  "description": "Show the keyboard commands that apply in a workspace.",
+  "registryDependencies": [
+    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/keyboard-shortcuts.tsx",
+      "content": "export interface ShortcutRow {\n  id: string;\n  label: string;\n  keys: readonly string[];\n}\n\nexport function KeyboardShortcuts({\n  label,\n  shortcuts,\n}: {\n  label: string;\n  shortcuts: readonly ShortcutRow[];\n}) {\n  return (\n    <section\n      aria-label={label}\n      className=\"grid w-full min-w-0 gap-2 text-label\"\n    >\n      <p className=\"text-sm/5 font-semibold\">{label}</p>\n      <dl className=\"divide-y divide-separator\">\n        {shortcuts.map((shortcut) => (\n          <div\n            key={shortcut.id}\n            className=\"flex min-w-0 flex-wrap items-center justify-between gap-2 py-2\"\n          >\n            <dt className=\"min-w-0 flex-1 text-sm/5 wrap-anywhere\">\n              {shortcut.label}\n            </dt>\n            <dd className=\"flex flex-wrap gap-1\">\n              {shortcut.keys.map((key, index) => (\n                <kbd\n                  key={index}\n                  className=\"min-w-6 rounded-md border border-separator bg-canvas px-1.5 py-1 text-center font-sans text-xs/4 text-label\"\n                >\n                  {key}\n                </kbd>\n              ))}\n            </dd>\n          </div>\n        ))}\n      </dl>\n    </section>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "referenceUrl": "https://opensourceui.in/components/keyboard-shortcuts",
+    "referenceName": "Opensource UI",
+    "previewGroup": "actions"
+  },
+  "categories": [
+    "navigation"
+  ],
+  "type": "registry:ui"
+}

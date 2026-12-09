@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "select-field",
+  "title": "Select field",
+  "description": "Choose one value from a short list using the browser’s native picker.",
+  "dependencies": [
+    "lucide-react",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/select-field.tsx",
+      "content": "\"use client\";\n\nimport { ChevronDown } from \"lucide-react\";\nimport { useId, type SelectHTMLAttributes } from \"react\";\nimport { twMerge } from \"tailwind-merge\";\nimport { fieldClass } from \"./app-controls\";\n\nexport interface SelectFieldProps extends Omit<\n  SelectHTMLAttributes<HTMLSelectElement>,\n  \"multiple\" | \"size\"\n> {\n  label: string;\n}\n\nexport function SelectField({\n  label,\n  children,\n  className,\n  id,\n  ...props\n}: SelectFieldProps) {\n  const generatedId = useId();\n  const selectId = id ?? generatedId;\n  return (\n    <div className={twMerge(\"grid w-full min-w-0 gap-2\", className)}>\n      <label htmlFor={selectId} className=\"text-sm/5 font-medium text-label\">\n        {label}\n      </label>\n      <div className=\"relative\">\n        <select\n          {...props}\n          id={selectId}\n          className={twMerge(\n            fieldClass,\n            \"peer appearance-none pe-10 enabled:cursor-pointer\",\n          )}\n        >\n          {children}\n        </select>\n        <ChevronDown\n          size={16}\n          aria-hidden=\"true\"\n          className=\"pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-secondary-label transition-transform peer-focus:rotate-180 motion-reduce:transition-none\"\n        />\n      </div>\n    </div>\n  );\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/app-controls.tsx",
+      "content": "\"use client\";\n\nimport { useCallback, useState } from \"react\";\n\nexport const fieldClass =\n  \"block min-h-11 w-full min-w-0 rounded-xl border border-secondary-label/65 bg-surface px-3 py-2 text-sm/5 text-label placeholder:text-secondary-label focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50\";\nexport const actionClass =\n  \"inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl border border-separator bg-surface px-3 py-2 text-sm/5 font-medium text-label enabled:cursor-pointer enabled:hover:bg-fill focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent disabled:opacity-50\";\nexport const panelClass =\n  \"z-50 max-h-[min(70dvh,var(--radix-popper-available-height,70dvh))] max-w-[calc(100vw-2rem)] overflow-auto rounded-xl border border-separator bg-surface p-2 text-label shadow-md\";\n\nexport function useAppPortal() {\n  const [container, setContainer] = useState<HTMLElement>();\n  const triggerRef = useCallback((node: HTMLElement | null) => {\n    // Native modal dialogs only expose content inside their own top layer.\n    if (node) setContainer(node.closest(\"dialog\") ?? undefined);\n  }, []);\n  return { container, triggerRef };\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "referenceUrl": "https://beui.dev/components/motion/select",
+    "referenceName": "beUI",
+    "previewGroup": "forms"
+  },
+  "categories": [
+    "forms",
+    "motion"
+  ],
+  "type": "registry:ui"
+}

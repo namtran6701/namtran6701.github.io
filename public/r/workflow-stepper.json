@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "workflow-stepper",
+  "title": "Workflow stepper",
+  "description": "Break a structured task into clear steps while preserving earlier answers.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/workflow-stepper.tsx",
+      "content": "\"use client\";\n\nimport { motion, useReducedMotion } from \"motion/react\";\nimport { useId, type ReactNode } from \"react\";\nimport { actionClass } from \"./app-controls\";\n\nexport interface WorkflowStep {\n  id: string;\n  label: string;\n  content: ReactNode;\n}\n\nexport function WorkflowStepper({\n  label,\n  steps,\n  step,\n  onStepChange,\n  onComplete,\n  canContinue = true,\n  completeLabel = \"Complete\",\n}: {\n  label: string;\n  steps: readonly WorkflowStep[];\n  step: number;\n  onStepChange: (step: number) => void;\n  onComplete: () => void;\n  canContinue?: boolean;\n  completeLabel?: string;\n}) {\n  const id = useId();\n  const reduce = useReducedMotion();\n  if (!steps.length) return null;\n  const current = Number.isFinite(step)\n    ? Math.min(steps.length - 1, Math.max(0, Math.trunc(step)))\n    : 0;\n  const last = current === steps.length - 1;\n  return (\n    <section\n      aria-label={label}\n      className=\"grid w-full min-w-0 gap-3 text-label\"\n    >\n      <ol\n        aria-label=\"Progress\"\n        className=\"flex min-w-0 flex-wrap items-center gap-1\"\n      >\n        {steps.map((item, index) => (\n          <li\n            key={item.id}\n            aria-current={current === index ? \"step\" : undefined}\n            className={\n              \"flex min-w-0 items-center gap-1.5 rounded-lg px-1.5 py-1 text-xs/4 wrap-anywhere \" +\n              (current === index\n                ? \"bg-fill font-semibold\"\n                : \"text-secondary-label\")\n            }\n          >\n            <span className=\"tabular-nums\">{index + 1}.</span>\n            {item.label}\n          </li>\n        ))}\n      </ol>\n      <span role=\"status\" className=\"sr-only\">\n        Step {current + 1} of {steps.length}: {steps[current].label}\n      </span>\n      {steps.map((item, index) => (\n        <div\n          key={item.id}\n          hidden={index !== current}\n          role=\"region\"\n          aria-labelledby={id + \"-\" + index}\n        >\n          <motion.div\n            initial={false}\n            animate={{\n              opacity: reduce || index === current ? 1 : 0,\n              x: reduce || index === current ? 0 : 5,\n            }}\n            transition={{ duration: reduce || index !== current ? 0 : 0.18 }}\n          >\n            <h3 id={id + \"-\" + index} className=\"text-sm/5 font-semibold\">\n              {item.label}\n            </h3>\n            <div className=\"mt-2\">{item.content}</div>\n          </motion.div>\n        </div>\n      ))}\n      <div className=\"flex flex-wrap justify-between gap-2\">\n        <button\n          type=\"button\"\n          disabled={current === 0}\n          onClick={() => onStepChange(current - 1)}\n          className={actionClass}\n        >\n          Back\n        </button>\n        <button\n          type=\"button\"\n          disabled={!canContinue}\n          onClick={last ? onComplete : () => onStepChange(current + 1)}\n          className={actionClass + \" font-semibold\"}\n        >\n          {last ? completeLabel : \"Continue\"}\n        </button>\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/app-controls.tsx",
+      "content": "\"use client\";\n\nimport { useCallback, useState } from \"react\";\n\nexport const fieldClass =\n  \"block min-h-11 w-full min-w-0 rounded-xl border border-secondary-label/65 bg-surface px-3 py-2 text-sm/5 text-label placeholder:text-secondary-label focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50\";\nexport const actionClass =\n  \"inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl border border-separator bg-surface px-3 py-2 text-sm/5 font-medium text-label enabled:cursor-pointer enabled:hover:bg-fill focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent disabled:opacity-50\";\nexport const panelClass =\n  \"z-50 max-h-[min(70dvh,var(--radix-popper-available-height,70dvh))] max-w-[calc(100vw-2rem)] overflow-auto rounded-xl border border-separator bg-surface p-2 text-label shadow-md\";\n\nexport function useAppPortal() {\n  const [container, setContainer] = useState<HTMLElement>();\n  const triggerRef = useCallback((node: HTMLElement | null) => {\n    // Native modal dialogs only expose content inside their own top layer.\n    if (node) setContainer(node.closest(\"dialog\") ?? undefined);\n  }, []);\n  return { container, triggerRef };\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "referenceUrl": "https://reactbits.dev/components/stepper",
+    "referenceName": "React Bits",
+    "previewGroup": "forms"
+  },
+  "categories": [
+    "forms",
+    "motion"
+  ],
+  "type": "registry:block"
+}

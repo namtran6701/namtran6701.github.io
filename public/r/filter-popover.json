@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "filter-popover",
+  "title": "Filter popover",
+  "description": "Reveal filter controls from a named trigger that shows how many are active.",
+  "dependencies": [
+    "lucide-react",
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/filter-popover.tsx",
+      "content": "\"use client\";\n\nimport { SlidersHorizontal } from \"lucide-react\";\nimport { Popover } from \"radix-ui\";\nimport type { ReactNode } from \"react\";\nimport { actionClass, panelClass, useAppPortal } from \"./app-controls\";\n\nexport function FilterPopover({\n  label = \"Filters\",\n  count = 0,\n  children,\n}: {\n  label?: string;\n  count?: number;\n  children: ReactNode;\n}) {\n  const { container, triggerRef } = useAppPortal();\n  return (\n    <Popover.Root>\n      <Popover.Trigger ref={triggerRef} className={actionClass}>\n        <SlidersHorizontal size={16} aria-hidden=\"true\" />\n        {label}\n        {count > 0 && (\n          <span className=\"rounded-md bg-fill px-1.5 tabular-nums\">\n            {count}\n            <span className=\"sr-only\"> active</span>\n          </span>\n        )}\n      </Popover.Trigger>\n      <Popover.Portal container={container}>\n        <Popover.Content\n          sideOffset={6}\n          collisionPadding={12}\n          align=\"start\"\n          aria-label={label}\n          className={panelClass + \" w-64 p-3\"}\n        >\n          <div className=\"grid gap-3\">\n            {children}\n            <Popover.Close className={actionClass + \" justify-self-end\"}>\n              Done\n            </Popover.Close>\n          </div>\n        </Popover.Content>\n      </Popover.Portal>\n    </Popover.Root>\n  );\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/app-controls.tsx",
+      "content": "\"use client\";\n\nimport { useCallback, useState } from \"react\";\n\nexport const fieldClass =\n  \"block min-h-11 w-full min-w-0 rounded-xl border border-secondary-label/65 bg-surface px-3 py-2 text-sm/5 text-label placeholder:text-secondary-label focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50\";\nexport const actionClass =\n  \"inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl border border-separator bg-surface px-3 py-2 text-sm/5 font-medium text-label enabled:cursor-pointer enabled:hover:bg-fill focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent disabled:opacity-50\";\nexport const panelClass =\n  \"z-50 max-h-[min(70dvh,var(--radix-popper-available-height,70dvh))] max-w-[calc(100vw-2rem)] overflow-auto rounded-xl border border-separator bg-surface p-2 text-label shadow-md\";\n\nexport function useAppPortal() {\n  const [container, setContainer] = useState<HTMLElement>();\n  const triggerRef = useCallback((node: HTMLElement | null) => {\n    // Native modal dialogs only expose content inside their own top layer.\n    if (node) setContainer(node.closest(\"dialog\") ?? undefined);\n  }, []);\n  return { container, triggerRef };\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "referenceUrl": "https://beui.dev/components/motion/popover",
+    "referenceName": "beUI",
+    "previewGroup": "actions"
+  },
+  "categories": [
+    "navigation"
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "copy-field",
+  "title": "Copy field",
+  "description": "Copy a visible record ID, reference code, or link with confirmation.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/copy-field.tsx",
+      "content": "\"use client\";\n\nimport { Check, Copy } from \"lucide-react\";\nimport { useEffect, useState } from \"react\";\nimport { actionClass } from \"./app-controls\";\n\nexport function CopyField({ label, value }: { label: string; value: string }) {\n  const [result, setResult] = useState<{\n    value: string;\n    state: \"copied\" | \"failed\";\n  }>();\n  useEffect(() => {\n    if (result?.state !== \"copied\") return;\n    const timer = window.setTimeout(() => setResult(undefined), 2000);\n    return () => window.clearTimeout(timer);\n  }, [result]);\n\n  const status = result?.value === value ? result.state : undefined;\n  return (\n    <div className=\"grid w-full min-w-0 gap-2 text-label\">\n      <p className=\"text-sm/5 font-medium\">{label}</p>\n      <div className=\"flex min-w-0 items-center gap-2 rounded-xl border border-separator bg-canvas px-2 py-1\">\n        <code className=\"min-w-0 flex-1 select-all px-1 text-sm/5 wrap-anywhere\">\n          {value}\n        </code>\n        <button\n          type=\"button\"\n          title={status === \"copied\" ? \"Copied\" : \"Copy \" + label}\n          aria-label={\"Copy \" + label}\n          onClick={async () => {\n            try {\n              await navigator.clipboard.writeText(value);\n              setResult({ value, state: \"copied\" });\n            } catch {\n              setResult({ value, state: \"failed\" });\n            }\n          }}\n          className={actionClass + \" shrink-0\"}\n        >\n          {status === \"copied\" ? (\n            <Check size={16} aria-hidden=\"true\" className=\"text-success\" />\n          ) : (\n            <Copy size={16} aria-hidden=\"true\" />\n          )}\n        </button>\n      </div>\n      <span\n        role=\"status\"\n        className={\n          status === \"failed\" ? \"text-sm/5 text-destructive\" : \"sr-only\"\n        }\n      >\n        {status === \"copied\"\n          ? \"Copied.\"\n          : status === \"failed\"\n            ? \"Copy failed. Select the value and copy it manually.\"\n            : \"\"}\n      </span>\n    </div>\n  );\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/app-controls.tsx",
+      "content": "\"use client\";\n\nimport { useCallback, useState } from \"react\";\n\nexport const fieldClass =\n  \"block min-h-11 w-full min-w-0 rounded-xl border border-secondary-label/65 bg-surface px-3 py-2 text-sm/5 text-label placeholder:text-secondary-label focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50\";\nexport const actionClass =\n  \"inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl border border-separator bg-surface px-3 py-2 text-sm/5 font-medium text-label enabled:cursor-pointer enabled:hover:bg-fill focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent disabled:opacity-50\";\nexport const panelClass =\n  \"z-50 max-h-[min(70dvh,var(--radix-popper-available-height,70dvh))] max-w-[calc(100vw-2rem)] overflow-auto rounded-xl border border-separator bg-surface p-2 text-label shadow-md\";\n\nexport function useAppPortal() {\n  const [container, setContainer] = useState<HTMLElement>();\n  const triggerRef = useCallback((node: HTMLElement | null) => {\n    // Native modal dialogs only expose content inside their own top layer.\n    if (node) setContainer(node.closest(\"dialog\") ?? undefined);\n  }, []);\n  return { container, triggerRef };\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "referenceUrl": "https://opensourceui.in/components/copy-button",
+    "referenceName": "Opensource UI",
+    "previewGroup": "actions"
+  },
+  "categories": [
+    "feedback"
+  ],
+  "type": "registry:ui"
+}

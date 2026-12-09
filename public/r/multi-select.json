@@ -1,0 +1,40 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "multi-select",
+  "title": "Multi-select",
+  "description": "Search and add multiple filter values with removable selection chips.",
+  "dependencies": [
+    "cmdk",
+    "radix-ui",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/multi-select.tsx",
+      "content": "\"use client\";\n\nimport { X } from \"lucide-react\";\nimport { OptionPicker, type PickerOption } from \"./option-picker\";\n\nexport function MultiSelect({\n  label,\n  options,\n  value,\n  onValueChange,\n}: {\n  label: string;\n  options: readonly PickerOption[];\n  value: readonly string[];\n  onValueChange: (ids: string[]) => void;\n}) {\n  const selected = options.filter((option) => value.includes(option.id));\n  function remove(id: string) {\n    onValueChange(value.filter((key) => key !== id));\n  }\n  return (\n    <div className=\"grid w-full min-w-0 gap-2\">\n      <p className=\"text-sm/5 font-medium text-label\">{label}</p>\n      <OptionPicker\n        label={label}\n        options={options}\n        selected={value}\n        multiple\n        triggerText={\n          selected.length ? selected.length + \" selected\" : \"Choose options\"\n        }\n        onChoose={(id) =>\n          value.includes(id) ? remove(id) : onValueChange([...value, id])\n        }\n      />\n      {selected.length > 0 && (\n        <ul aria-label={\"Selected \" + label} className=\"flex flex-wrap gap-2\">\n          {selected.map((option) => (\n            <li\n              key={option.id}\n              className=\"flex max-w-full items-center rounded-lg bg-fill ps-3 text-sm/5 text-label\"\n            >\n              <span className=\"min-w-0 wrap-anywhere\">{option.label}</span>\n              <button\n                type=\"button\"\n                title={\"Remove \" + option.label}\n                aria-label={\"Remove \" + option.label}\n                onClick={() => remove(option.id)}\n                className=\"grid size-11 shrink-0 cursor-pointer place-items-center rounded-lg hover:bg-separator focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent\"\n              >\n                <X size={14} aria-hidden=\"true\" />\n              </button>\n            </li>\n          ))}\n        </ul>\n      )}\n    </div>\n  );\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/option-picker.tsx",
+      "content": "\"use client\";\n\nimport { Command } from \"cmdk\";\nimport { Popover } from \"radix-ui\";\nimport { Check, ChevronsUpDown } from \"lucide-react\";\nimport { useState } from \"react\";\nimport {\n  actionClass,\n  fieldClass,\n  panelClass,\n  useAppPortal,\n} from \"./app-controls\";\n\nexport interface PickerOption {\n  id: string;\n  label: string;\n  disabled?: boolean;\n}\n\nexport function OptionPicker({\n  label,\n  triggerText,\n  options,\n  selected,\n  multiple,\n  onChoose,\n}: {\n  label: string;\n  triggerText: string;\n  options: readonly PickerOption[];\n  selected: readonly string[];\n  multiple?: boolean;\n  onChoose: (id: string) => void;\n}) {\n  const [open, setOpen] = useState(false);\n  const { container, triggerRef } = useAppPortal();\n  return (\n    <Popover.Root open={open} onOpenChange={setOpen}>\n      <Popover.Trigger\n        ref={triggerRef}\n        className={actionClass + \" w-full min-w-0 justify-between text-start\"}\n        aria-label={label + \": \" + triggerText}\n      >\n        <span className=\"min-w-0 wrap-anywhere\">{triggerText}</span>\n        <ChevronsUpDown\n          size={16}\n          aria-hidden=\"true\"\n          className=\"shrink-0 text-secondary-label\"\n        />\n      </Popover.Trigger>\n      <Popover.Portal container={container}>\n        <Popover.Content\n          align=\"start\"\n          sideOffset={6}\n          collisionPadding={12}\n          aria-label={label}\n          className={panelClass + \" w-[var(--radix-popover-trigger-width)]\"}\n        >\n          <Command loop label={\"Search \" + label}>\n            <Command.Input\n              placeholder=\"Search options…\"\n              className={fieldClass}\n            />\n            <Command.List className=\"mt-1 max-h-48 overflow-auto\">\n              <Command.Empty className=\"p-3 text-sm text-secondary-label\">\n                No matches.\n              </Command.Empty>\n              {options.map((option) => (\n                <Command.Item\n                  key={option.id}\n                  value={option.id}\n                  keywords={[option.label]}\n                  disabled={option.disabled}\n                  onSelect={() => {\n                    onChoose(option.id);\n                    if (!multiple) setOpen(false);\n                  }}\n                  className=\"flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm/5 wrap-anywhere data-[selected=true]:bg-fill data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-50\"\n                >\n                  <span>\n                    {option.label}\n                    {selected.includes(option.id) && (\n                      <span className=\"sr-only\"> (chosen)</span>\n                    )}\n                  </span>\n                  {selected.includes(option.id) && (\n                    <Check\n                      size={16}\n                      aria-hidden=\"true\"\n                      className=\"shrink-0 text-info\"\n                    />\n                  )}\n                </Command.Item>\n              ))}\n            </Command.List>\n          </Command>\n        </Popover.Content>\n      </Popover.Portal>\n    </Popover.Root>\n  );\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/app-controls.tsx",
+      "content": "\"use client\";\n\nimport { useCallback, useState } from \"react\";\n\nexport const fieldClass =\n  \"block min-h-11 w-full min-w-0 rounded-xl border border-secondary-label/65 bg-surface px-3 py-2 text-sm/5 text-label placeholder:text-secondary-label focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50\";\nexport const actionClass =\n  \"inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl border border-separator bg-surface px-3 py-2 text-sm/5 font-medium text-label enabled:cursor-pointer enabled:hover:bg-fill focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent disabled:opacity-50\";\nexport const panelClass =\n  \"z-50 max-h-[min(70dvh,var(--radix-popper-available-height,70dvh))] max-w-[calc(100vw-2rem)] overflow-auto rounded-xl border border-separator bg-surface p-2 text-label shadow-md\";\n\nexport function useAppPortal() {\n  const [container, setContainer] = useState<HTMLElement>();\n  const triggerRef = useCallback((node: HTMLElement | null) => {\n    // Native modal dialogs only expose content inside their own top layer.\n    if (node) setContainer(node.closest(\"dialog\") ?? undefined);\n  }, []);\n  return { container, triggerRef };\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "referenceUrl": "https://beui.dev/components/motion/multi-select",
+    "referenceName": "beUI",
+    "previewGroup": "forms"
+  },
+  "categories": [
+    "forms"
+  ],
+  "type": "registry:ui"
+}

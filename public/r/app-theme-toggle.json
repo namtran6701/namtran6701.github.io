@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "app-theme-toggle",
+  "title": "App theme toggle",
+  "description": "Switch between light and dark appearance with a clear action label.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/app-theme-toggle.tsx",
+      "content": "\"use client\";\n\nimport { Moon, Sun } from \"lucide-react\";\nimport { motion, useReducedMotion } from \"motion/react\";\nimport { actionClass } from \"./app-controls\";\n\nexport function AppThemeToggle({\n  mode,\n  onModeChange,\n}: {\n  mode: \"light\" | \"dark\";\n  onModeChange: (mode: \"light\" | \"dark\") => void;\n}) {\n  const reduce = useReducedMotion();\n  const next = mode === \"dark\" ? \"light\" : \"dark\";\n  const Icon = next === \"light\" ? Sun : Moon;\n  return (\n    <button\n      type=\"button\"\n      title={\"Switch to \" + next + \" mode\"}\n      aria-label={\"Switch to \" + next + \" mode\"}\n      onClick={() => onModeChange(next)}\n      className={actionClass}\n    >\n      <motion.span\n        key={mode}\n        initial={reduce ? false : { rotate: -16, opacity: 0 }}\n        animate={{ rotate: 0, opacity: 1 }}\n        transition={{ duration: 0.2 }}\n      >\n        <Icon size={16} aria-hidden=\"true\" />\n      </motion.span>\n    </button>\n  );\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/app-controls.tsx",
+      "content": "\"use client\";\n\nimport { useCallback, useState } from \"react\";\n\nexport const fieldClass =\n  \"block min-h-11 w-full min-w-0 rounded-xl border border-secondary-label/65 bg-surface px-3 py-2 text-sm/5 text-label placeholder:text-secondary-label focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50\";\nexport const actionClass =\n  \"inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl border border-separator bg-surface px-3 py-2 text-sm/5 font-medium text-label enabled:cursor-pointer enabled:hover:bg-fill focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent disabled:opacity-50\";\nexport const panelClass =\n  \"z-50 max-h-[min(70dvh,var(--radix-popper-available-height,70dvh))] max-w-[calc(100vw-2rem)] overflow-auto rounded-xl border border-separator bg-surface p-2 text-label shadow-md\";\n\nexport function useAppPortal() {\n  const [container, setContainer] = useState<HTMLElement>();\n  const triggerRef = useCallback((node: HTMLElement | null) => {\n    // Native modal dialogs only expose content inside their own top layer.\n    if (node) setContainer(node.closest(\"dialog\") ?? undefined);\n  }, []);\n  return { container, triggerRef };\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "referenceUrl": "https://beui.dev/components/motion/theme-toggle",
+    "referenceName": "beUI",
+    "previewGroup": "actions"
+  },
+  "categories": [
+    "navigation",
+    "motion"
+  ],
+  "type": "registry:ui"
+}

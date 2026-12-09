@@ -11,5 +11,11 @@
     "resolveJsonModule": true,
     "allowImportingTsExtensions": true
   },
-  "include": ["src", "registry", "vite.config.ts"]
+  "include": [
+    "src",
+    "registry",
+    "publisher-demos/*.tsx",
+    "publisher-demos/original",
+    "vite.config.ts"
+  ]
 }

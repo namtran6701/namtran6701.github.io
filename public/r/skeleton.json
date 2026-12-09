@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton",
+  "title": "Skeleton",
+  "description": "Reserve a report, table, or card’s layout while its data loads.",
+  "dependencies": [
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/skeleton.tsx",
+      "content": "import { twMerge } from \"tailwind-merge\";\n\nexport function Skeleton({ className }: { className?: string }) {\n  return (\n    <div\n      aria-hidden=\"true\"\n      data-slot=\"skeleton\"\n      className={twMerge(\n        \"rounded-lg bg-fill motion-safe:animate-pulse\",\n        className,\n      )}\n    />\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "referenceName": "shadcn/ui",
+    "referenceUrl": "https://ui.shadcn.com/docs/components/radix/skeleton",
+    "previewGroup": "shadcn",
+    "keywords": [
+      "loading",
+      "placeholder",
+      "table skeleton",
+      "layout shift"
+    ]
+  },
+  "categories": [
+    "feedback",
+    "motion"
+  ],
+  "type": "registry:ui"
+}

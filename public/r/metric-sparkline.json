@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "metric-sparkline",
+  "title": "Metric sparkline",
+  "description": "Show the direction of a metric over time in a small dashboard footprint.",
+  "registryDependencies": [
+    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/metric-sparkline.tsx",
+      "content": "export interface SparklinePoint {\n  label: string;\n  value: number;\n}\n\nexport function MetricSparkline({\n  label,\n  points,\n  format = String,\n}: {\n  label: string;\n  points: readonly SparklinePoint[];\n  format?: (value: number) => string;\n}) {\n  const data = points.filter((point) => Number.isFinite(point.value));\n  if (!data.length)\n    return <p className=\"text-sm/5 text-secondary-label\">No trend data.</p>;\n  let min = data[0].value;\n  let max = min;\n  for (const point of data) {\n    min = Math.min(min, point.value);\n    max = Math.max(max, point.value);\n  }\n  const coordinates = data.map((point, index) => ({\n    x: data.length === 1 ? 0.5 : 0.025 + (index / (data.length - 1)) * 0.95,\n    y: max === min ? 0.5 : 0.12 + ((max - point.value) / (max - min)) * 0.76,\n  }));\n  const latest = data[data.length - 1];\n  const last = coordinates[coordinates.length - 1];\n  return (\n    <figure className=\"grid w-full min-w-0 gap-2 text-label\">\n      <figcaption className=\"flex flex-wrap items-baseline justify-between gap-x-2 text-sm/5\">\n        <span>{label}</span>\n        <strong className=\"tabular-nums\">{format(latest.value)}</strong>\n      </figcaption>\n      <div\n        aria-hidden=\"true\"\n        className=\"relative aspect-[4/1] w-full rounded-xl bg-canvas\"\n      >\n        {coordinates.slice(1).map((end, index) => {\n          const start = coordinates[index];\n          const x = end.x - start.x;\n          const y = (end.y - start.y) / 4;\n          return (\n            <span\n              key={index}\n              className=\"absolute h-0.5 origin-left rounded bg-chart-1\"\n              style={{\n                left: start.x * 100 + \"%\",\n                top: start.y * 100 + \"%\",\n                width: Math.hypot(x, y) * 100 + \"%\",\n                transform: \"rotate(\" + Math.atan2(y, x) + \"rad)\",\n              }}\n            />\n          );\n        })}\n        <span\n          className=\"absolute size-2 -translate-1/2 rounded-full bg-chart-1\"\n          style={{ left: last.x * 100 + \"%\", top: last.y * 100 + \"%\" }}\n        />\n      </div>\n      <p className=\"sr-only\">\n        {data\n          .map((point) => point.label + \": \" + format(point.value))\n          .join(\"; \")}\n      </p>\n    </figure>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "referenceUrl": "https://beui.dev/charts/sparkline",
+    "referenceName": "beUI",
+    "previewGroup": "dashboard"
+  },
+  "categories": [
+    "data"
+  ],
+  "type": "registry:ui"
+}

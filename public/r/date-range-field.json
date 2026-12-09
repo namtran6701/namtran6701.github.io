@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-range-field",
+  "title": "Date range field",
+  "description": "Set start and end dates for reporting, exports, or scheduling.",
+  "registryDependencies": [
+    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/date-range-field.tsx",
+      "content": "\"use client\";\n\nimport { useId } from \"react\";\nimport { fieldClass } from \"./app-controls\";\n\nexport interface DateRange {\n  start: string;\n  end: string;\n}\n\nexport function DateRangeField({\n  label = \"Date range\",\n  value,\n  onValueChange,\n  min,\n  max,\n  disabled,\n  name,\n}: {\n  label?: string;\n  value: DateRange;\n  onValueChange: (range: DateRange) => void;\n  min?: string;\n  max?: string;\n  disabled?: boolean;\n  name?: string;\n}) {\n  const id = useId();\n  const reversed = !!(value.start && value.end && value.start > value.end);\n  return (\n    <fieldset\n      disabled={disabled}\n      className=\"@container w-full min-w-0 text-label\"\n    >\n      <legend className=\"mb-2 text-sm/5 font-medium\">{label}</legend>\n      <div className=\"grid gap-2 @min-[22rem]:grid-cols-2\">\n        {([\"start\", \"end\"] as const).map((key) => (\n          <label key={key} className=\"grid min-w-0 gap-1 text-sm/5\">\n            {key === \"start\" ? \"Start date\" : \"End date\"}\n            <input\n              type=\"date\"\n              name={name ? name + \"-\" + key : undefined}\n              value={value[key]}\n              min={min}\n              max={max}\n              aria-invalid={reversed || undefined}\n              aria-describedby={reversed ? id : undefined}\n              onChange={(event) =>\n                onValueChange({ ...value, [key]: event.currentTarget.value })\n              }\n              className={fieldClass}\n            />\n          </label>\n        ))}\n      </div>\n      {reversed && (\n        <p id={id} role=\"alert\" className=\"mt-2 text-sm/5 text-destructive\">\n          Choose an end date on or after the start date.\n        </p>\n      )}\n    </fieldset>\n  );\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "registry/app-controls.tsx",
+      "content": "\"use client\";\n\nimport { useCallback, useState } from \"react\";\n\nexport const fieldClass =\n  \"block min-h-11 w-full min-w-0 rounded-xl border border-secondary-label/65 bg-surface px-3 py-2 text-sm/5 text-label placeholder:text-secondary-label focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50\";\nexport const actionClass =\n  \"inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl border border-separator bg-surface px-3 py-2 text-sm/5 font-medium text-label enabled:cursor-pointer enabled:hover:bg-fill focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent disabled:opacity-50\";\nexport const panelClass =\n  \"z-50 max-h-[min(70dvh,var(--radix-popper-available-height,70dvh))] max-w-[calc(100vw-2rem)] overflow-auto rounded-xl border border-separator bg-surface p-2 text-label shadow-md\";\n\nexport function useAppPortal() {\n  const [container, setContainer] = useState<HTMLElement>();\n  const triggerRef = useCallback((node: HTMLElement | null) => {\n    // Native modal dialogs only expose content inside their own top layer.\n    if (node) setContainer(node.closest(\"dialog\") ?? undefined);\n  }, []);\n  return { container, triggerRef };\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "referenceUrl": "https://beui.dev/components/motion/date-range-picker",
+    "referenceName": "beUI",
+    "previewGroup": "forms"
+  },
+  "categories": [
+    "forms"
+  ],
+  "type": "registry:ui"
+}

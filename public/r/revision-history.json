@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "revision-history",
+  "title": "Revision history",
+  "description": "Inspect earlier record versions, who changed them, and the previous and new values.",
+  "registryDependencies": [
+    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+  ],
+  "files": [
+    {
+      "path": "registry/revision-history.tsx",
+      "content": "\"use client\";\n\nimport { useId } from \"react\";\n\nexport interface RevisionChange {\n  id: string;\n  field: string;\n  before: string | null;\n  after: string | null;\n}\n\nexport interface RevisionEntry {\n  id: string;\n  label: string;\n  author: string;\n  time: string;\n  dateTime?: string;\n  changes: readonly RevisionChange[];\n}\n\nexport interface RevisionHistoryProps {\n  title: string;\n  revisions: readonly RevisionEntry[];\n  selectedId?: string;\n  onSelect: (id: string) => void;\n}\n\nexport function RevisionHistory({\n  title,\n  revisions,\n  selectedId,\n  onSelect,\n}: RevisionHistoryProps) {\n  const id = useId();\n  const active =\n    revisions.find((revision) => revision.id === selectedId) ?? revisions[0];\n\n  return (\n    <section\n      aria-labelledby={id + \"-title\"}\n      className=\"grid w-full min-w-0 gap-3 text-label\"\n    >\n      <h3 id={id + \"-title\"} className=\"text-sm/5 font-semibold wrap-anywhere\">\n        {title}\n      </h3>\n      {active ? (\n        <>\n          <label className=\"grid min-w-0 gap-1 text-sm/5 font-medium\">\n            Revision\n            <select\n              value={active.id}\n              onChange={(event) => onSelect(event.currentTarget.value)}\n              className=\"min-h-11 w-full min-w-0 rounded-xl border border-secondary-label/65 bg-surface px-2 py-2 text-sm/5 text-label focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent\"\n            >\n              {revisions.map((revision) => (\n                <option key={revision.id} value={revision.id}>\n                  {revision.label}\n                </option>\n              ))}\n            </select>\n          </label>\n          <div\n            role=\"region\"\n            aria-labelledby={id + \"-revision\"}\n            className=\"min-w-0 rounded-xl border border-separator bg-canvas p-3\"\n          >\n            <h4\n              id={id + \"-revision\"}\n              className=\"text-sm/5 font-semibold wrap-anywhere\"\n            >\n              {active.label}\n            </h4>\n            <p className=\"mt-1 text-xs/4 wrap-anywhere text-secondary-label\">\n              {active.author} ·{\" \"}\n              <time dateTime={active.dateTime}>{active.time}</time>\n            </p>\n            {active.changes.length ? (\n              <dl className=\"mt-3 grid gap-3\">\n                {active.changes.map((change) => (\n                  <div\n                    key={change.id}\n                    className=\"grid min-w-0 gap-1 border-t border-separator pt-2\"\n                  >\n                    <dt className=\"text-xs/4 font-semibold wrap-anywhere\">\n                      {change.field}\n                    </dt>\n                    <dd className=\"grid grid-cols-2 gap-2 text-sm/5 wrap-anywhere\">\n                      <span className=\"min-w-0\">\n                        <span className=\"block text-xs/4 text-secondary-label\">\n                          Before\n                        </span>\n                        {change.before ?? \"No value\"}\n                      </span>\n                      <span className=\"min-w-0\">\n                        <span className=\"block text-xs/4 text-secondary-label\">\n                          After\n                        </span>\n                        {change.after ?? \"No value\"}\n                      </span>\n                    </dd>\n                  </div>\n                ))}\n              </dl>\n            ) : (\n              <p className=\"mt-2 text-sm/5 text-secondary-label\">\n                No recorded changes.\n              </p>\n            )}\n          </div>\n        </>\n      ) : (\n        <p className=\"text-sm/5 text-secondary-label\">No revisions yet.</p>\n      )}\n    </section>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "meta": {
+    "referenceUrl": "https://great-ui.com/components/revision-timeline",
+    "referenceName": "Great UI",
+    "previewGroup": "great-ui",
+    "keywords": [
+      "audit log",
+      "version history",
+      "change log",
+      "record comparison"
+    ]
+  },
+  "categories": [
+    "data"
+  ],
+  "type": "registry:block"
+}
