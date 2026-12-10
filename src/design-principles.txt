@@ -1,0 +1,164 @@
+# Core principles
+A web design system modeled on Apple's Human Interface Guidelines. A project's own brand rules override the default values here, never the roles.
+
+Hierarchy
+Make the main task obvious. Give each view one purpose and one primary action. Controls and chrome defer to content.
+
+Harmony
+Take color, type, spacing, and motion from one set of tokens so every part feels like the same product.
+
+Consistency
+Follow conventions people already know: links look like links, checkboxes toggle, Escape closes, Enter submits. The same action has the same name, icon, and position everywhere. Reuse an existing component before creating a new one.
+Do: check the registry for an existing pattern before designing a new one.
+Don't: restyle native controls in ways that hide what they are.
+
+Clarity without clutter
+Make the interface self-explanatory through hierarchy, layout, clear controls, and meaningful feedback. Do not add text to explain what the UI already communicates. Remove filler, slogans, redundant captions, and instructions beside obvious actions. Keep essential labels, error messages, and accessible names. Put secondary explanations in tooltips instead of on the page.
+Do: let a checkmark replace a copy icon to confirm the copy.
+Don't: add a caption that repeats what the heading already says.
+
+# Foundations
+The tokens every pattern and component is built from.
+
+Color
+Name colors by role, never by value, so theming and dark mode change tokens, not components. The palette is black, white, and neutral grays; color is reserved for meaning.
+label: #1d1d1d, dark #f5f5f5. Primary text and actions.
+secondary-label: #6e6e6e, dark #a1a1a1. Supporting text.
+separator: #dedede, dark #333333. Dividers and borders.
+fill: #f1f1f1, dark #262626. Selected and pressed backgrounds.
+surface: #ffffff, dark #171717. Cards, dialogs, panels.
+canvas: #f5f5f5, dark #0a0a0a. Page background.
+destructive: #d92d20, dark #f97066. Delete and errors.
+success: #16a34a, dark #4ade80. Confirmation.
+warning: #b45309, dark #fbbf24. Caution.
+info: #2563eb, dark #60a5fa. Neutral notices.
+Use a status color only for that status, always paired with text or an icon.
+Apps get these tokens, and Tailwind classes like text-label and bg-surface, by installing the nam-theme registry item.
+Do: write color: var(--secondary-label).
+Don't: hardcode hex values in components, or use destructive red for emphasis.
+
+Dark mode
+Dark mode is its own palette, not an inversion. Show elevation with lighter surfaces instead of shadows. Use #f5f5f5 for text instead of pure white, and slightly desaturated status colors. Respect prefers-color-scheme and offer a manual override. Recheck contrast in both modes.
+Don't: put long text on a pure #000000 background.
+
+Backgrounds
+Flat canvas and surface colors stay the default because they never compete with content. Give hero and feature sections identity with a layered background instead: a few images tied to the subject, tinted toward the neutral palette, with a light texture on top. Map darks to a dark gray instead of pure black and lift lights only slightly, so contrast stays low and the layer reads as atmosphere, not content. Keep text on it at 4.5:1, add a solid scrim where it falls short, and keep long reading areas on a flat surface.
+Do: a pricing-report hero over tinted scans of charts and newsprint with a faint grain.
+Don't: use unrelated stock imagery, full-contrast photos behind text, or layered backgrounds on every section.
+
+Materials
+Use translucent blur only for chrome that floats over content, like sticky headers, floating controls, and sheets, so people keep a sense of what is underneath. Keep at least 85% surface behind text so it still passes contrast. Never use translucency behind long text or on content itself. Under prefers-reduced-transparency, replace the material with the solid surface color.
+Do: a sticky header with color-mix(in srgb, var(--surface) 85%, transparent) and a backdrop blur.
+Don't: stack translucent layers, or blur behind body text.
+
+Typography
+Use -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif. Use named styles, never ad hoc sizes. Set sizes in rem so text follows the browser font-size setting; values below are px at the 16px default.
+Display: clamp(40px, 6vw, 64px) / 1.05, weight 650. Hero headline, once per page.
+Title 1: 32px / 1.2, weight 600. Page or section title.
+Title 2: 24px / 1.25, weight 600. Subsection or dialog title.
+Headline: 17px / 1.4, weight 600. Card title or group header.
+Body: 16px / 1.6, weight 400. Running text; 17–18px for long reads.
+Callout: 15px / 1.5, weight 400. Emphasized supporting text.
+Subhead: 14px / 1.4, weight 500. Buttons, controls, tabs.
+Footnote: 13px / 1.4, weight 400. Metadata and helper text.
+Caption: 12px / 1.35, weight 500. Labels, chips, timestamps.
+Keep weights between 400 and 650, use sentence case, and let text wrap.
+
+Layout and spacing
+Use the 4, 8, 12, 16, 24, 32, 48, 64px spacing scale and nothing off it. Keep reading widths around 60–70 characters. Prefer whitespace to decorative containers, with subtle dividers and restrained shadows. Use 8px corners for small elements, 12px for controls, and 20–24px for cards and dialogs. On mobile, use 16px gutters, stack cramped columns, keep controls reachable, and never scroll horizontally.
+
+Whitespace
+Fill the page with purpose. Landing pages and views should not feel empty: use text, images, or animation to put space to work. Leave whitespace only when it earns its place, by separating groups, framing the primary action, or improving readability. Every empty area should make the page look cleaner, not unfinished. Boxes placed side by side should balance: match their heights, rebalance the content between them, or stack them, so a shorter box never leaves a gap below it.
+Do: pair a short headline with an image or animation that fills the space beside it.
+Don't: leave large blank bands between sections, center a few words in an otherwise empty viewport, or put a short card next to a much taller one.
+
+Motion
+Let motion communicate state, hierarchy, and relationships, never decoration. Use 150–250ms for control feedback, 300–450ms for dialogs and sheets, and 600–900ms for entrances with small staggers. Animate transform and opacity only; ease out on enter and exit faster than you enter. Avoid heavy bounce and keep ambient animation away from reading areas. Under prefers-reduced-motion, remove nonessential movement and show the final state.
+Do: grow a panel from the control that opened it.
+Don't: animate width or top, or loop motion near text.
+
+Icons
+Use one icon family with a consistent stroke: 16px in controls, 20–24px in navigation. Pair icons with labels unless the meaning is universal: close, search, copy, add, delete, settings. Icon-only controls need an accessible name and a tooltip. Hide decorative icons from assistive technology.
+Don't: invent metaphors, or mix filled and outlined styles in one view.
+
+Accessibility
+Use touch targets of at least 44 by 44px. Maintain 4.5:1 contrast for normal text and 3:1 for large text and control boundaries. Show visible focus on every interactive element, never hidden behind sticky headers or overlays. Support the full keyboard, with Escape dismissing dialogs, menus, and popovers. Give every control an accessible name, and prefer semantic HTML over ARIA. Never rely on color, hover, icons, or motion alone. Offer a single-pointer alternative to any drag, and don't ask people to re-enter information they already gave.
+Do: test every flow with only a keyboard, then with a screen reader.
+Don't: remove focus outlines or put essential actions behind hover.
+
+Writing
+Use sentence case, familiar words, and the shortest wording that keeps the meaning. Include text only when it identifies content, clarifies a choice, enables an action, or explains a necessary next step. Front-load the key word in labels and headings. Errors say what happened and how to fix it, without blame.
+Do: "Billing settings", not "Settings for billing".
+Don't: use jargon, internal names, slogans, or captions that repeat the heading.
+
+# Patterns
+Recurring tasks and flows, built from the foundations.
+
+Feedback and system status
+Respond to every action within 100ms. Show progress for anything over 1 second and say what is happening for anything over 4 seconds. Confirm success where it happened, inline or with a brief toast that fades on its own. Errors stay until the person resolves or dismisses them.
+Do: turn the button itself into a sending state, then a success state.
+Don't: show a spinner with no context, or a success modal that must be dismissed.
+
+Loading
+Use skeletons that match the final layout for content and inline spinners for actions. Reserve space so nothing shifts when content arrives. Delay loading indicators about 300ms so fast responses don't flicker. Use optimistic updates for low-risk actions and roll back with a clear message on failure.
+Don't: block the whole page for a partial update.
+
+Forms and input
+Give every field a visible label above it; placeholders only show format examples. Mark the minority case, required or optional, not both. Use the correct type, inputmode, and autocomplete. Validate on blur or submit, not on every keystroke during first entry. Put errors next to the field, say how to fix them, and move focus to the first error on submit. Keep entered data after an error.
+Do: "Enter an email like name@example.com."
+Don't: "Invalid input", silent disabled submit buttons, or clearing the form after a failed submit.
+
+Actions
+Use one primary action per view or section and quieter styles for the rest. Label actions with a specific verb that says what happens. Put the primary action last in dialogs and forms. Links navigate, buttons act.
+Don't: use "OK", "Submit", or "Click here" when a specific verb fits.
+
+Destructive actions
+Prefer undo over confirmation. When an action can't be undone, confirm with a dialog that names the object and the consequence, and label the confirm button with the destructive verb. Use destructive color only on the button that destroys, and never make it the default focus.
+Do: "Delete 'Q3 report'? This removes it for everyone." with Delete and Cancel.
+Don't: "Are you sure?" with Yes and No.
+
+Interruptions
+Interrupt only when the person must decide before continuing. Choose the lightest option that works.
+Passive status, like "Saved": toast.
+Issue tied to one place: inline message.
+Focused subtask without leaving context: sheet or popover.
+Required decision: modal dialog.
+Don't: stack dialogs, or open one on page load.
+
+Navigation and wayfinding
+People always know where they are, where they can go, and how to get back. Mark the current location with more than color: weight, an indicator, and aria-current. Keep navigation in the same place across views, and don't hide primary navigation behind a menu on desktop. Keep the back button working and put meaningful state like filters, tabs, and search in the URL.
+
+Empty, error, and edge states
+Design the empty, loading, partial, error, and overflow versions of every view. Empty states say what will appear and offer the action that fills them. Error states say what went wrong in plain words and offer a way forward. Test with very long names, zero items, one item, and thousands.
+Do: "No projects yet." with a Create project button.
+Don't: a blank area, or a raw error code with no next step.
+
+# Components
+When to use each one, when not to, and what it must handle. Per-component guidance for this registry lives in each design's Guidelines tab.
+
+Buttons
+Use primary for the single most important action, secondary for supporting actions, and ghost or outline for low emphasis like Cancel. Never use a button to navigate. States: default, hover, pressed, focus, disabled, loading. Icon-only buttons need an accessible name and a tooltip, and width stays stable when the label switches to loading.
+
+Text fields
+Use for short free-form input with a visible label above. Use select, radio, or a segmented control for fixed choices. States: default, focus, filled, disabled, read-only, error with message. Link errors with aria-describedby, set aria-invalid on error, and use the correct autocomplete.
+
+Dialogs
+Use for a required decision or a short, focused task that blocks the flow. Use a toast for passive messages and a page or sheet for long forms. States: open, closing, loading on confirm, error inside the dialog. Trap focus, label the dialog by its title, close on Escape, and return focus to the trigger.
+
+Sheets and popovers
+Use for a subtask or extra options without leaving context: sheets from the bottom on mobile, popovers anchored to a control on desktop. The trigger exposes aria-expanded, focus moves in on open and back on close, and Escape or an outside click dismisses.
+
+Toasts
+Use for brief, passive confirmation of something the person just did, at most one line plus one action like Undo. Never for errors that need action. Use role="status", include a dismiss button, keep it visible at least 5 seconds, and pause on hover and focus.
+
+Menus
+Use for actions or options tied to one control, with destructive items last and separated. Arrow keys move between items, Enter selects, Escape closes, and focus returns to the trigger.
+
+Navigation bars and sidebars
+Use a sidebar on wide screens and a top bar or bottom tabs on mobile, with about 7 top-level items at most. Wrap in a labeled nav, and mark the current item with aria-current="page" plus an indicator beyond color.
+
+Cards
+Use to group a self-contained item with a title and one or two actions. Never nest cards, and use a table for dense data. The title is a real heading. If the whole card is clickable, make it one link with no nested controls.
+
+Empty states
+Use for first use, cleared content, and zero results. Never for errors or loading. The title is a heading, the illustration is hidden from assistive technology, and the action is a real button with a specific verb.

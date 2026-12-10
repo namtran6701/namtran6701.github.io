@@ -1,6 +1,4 @@
 import {
-  lazy,
-  Suspense,
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -40,14 +38,13 @@ import {
 import { CopyButton } from "./components/CopyButton";
 import { CatalogBrowser } from "./components/CatalogBrowser";
 import { PublisherPreview } from "./components/PublisherPreview";
-
-const SkillBrowser = lazy(() => import("./components/SkillBrowser"));
 import {
   sourceLabel,
   useCatalogItems,
   useCatalogLocation,
   type CatalogItem,
 } from "./catalog";
+import designPrinciples from "./design-principles.txt?raw";
 import { guidelines } from "./guidelines";
 import { Button as MotionButton } from "../registry/motion-button";
 import { NamButton } from "../registry/nam-button";
@@ -60,7 +57,6 @@ const sources = import.meta.glob<string>("../registry/*.tsx", {
 });
 
 const repo = "https://github.com/namtran6701/Nam-Design-System";
-const profile = "https://github.com/namtran6701";
 
 function command(item: CatalogItem) {
   return `npx shadcn@latest add ${new URL(`r/${item.name}.json`, new URL(".", window.location.href)).href}`;
@@ -332,13 +328,8 @@ export default function App() {
               <Moon size={18} aria-hidden="true" />
             )}
           </button>
-          <a
-            className="repo-link"
-            href={profile}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Code2 size={17} aria-hidden="true" /> GitHub{" "}
+          <a className="repo-link" href={repo} target="_blank" rel="noreferrer">
+            <Code2 size={17} aria-hidden="true" /> GitHub repository{" "}
             <ArrowUpRight size={15} aria-hidden="true" />
           </a>
         </div>
@@ -373,9 +364,61 @@ export default function App() {
             className="principles-section"
             aria-labelledby="principles-title"
           >
-            <Suspense fallback={<h2 id="principles-title">Design principles</h2>}>
-              <SkillBrowser />
-            </Suspense>
+            <div className="principles-heading">
+              <h2 id="principles-title">Design principles</h2>
+            </div>
+            <article
+              className="principles-text"
+              aria-label="Agent design instructions"
+              tabIndex={0}
+            >
+              <CopyButton
+                className="principles-copy"
+                label="Copy design principles"
+                text={designPrinciples}
+              />
+              {designPrinciples
+                .trim()
+                .split("\n\n")
+                .map((section) => {
+                  const [title, ...body] = section.split("\n");
+                  if (title.startsWith("# ")) {
+                    return (
+                      <div className="principle-group" key={title}>
+                        <h3>{title.slice(2)}</h3>
+                        <p>{body.join("\n")}</p>
+                      </div>
+                    );
+                  }
+                  const text = body.filter((line) => !/^Do(n't)?: /.test(line));
+                  const examples = body.filter((line) =>
+                    /^Do(n't)?: /.test(line),
+                  );
+                  return (
+                    <div className="principle" key={title}>
+                      <h4>{title}</h4>
+                      <p>{text.join("\n")}</p>
+                      {examples.length > 0 && (
+                        <ul className="principle-examples">
+                          {examples.map((line) => {
+                            const avoid = line.startsWith("Don't");
+                            const Icon = avoid ? CircleX : CircleCheck;
+                            return (
+                              <li key={line} className={avoid ? "avoid" : "do"}>
+                                <Icon size={17} aria-hidden="true" />
+                                <span>
+                                  <strong>{avoid ? "Don't" : "Do"}</strong>
+                                  {line.replace(/^Do(n't)?:/, "")}
+                                </span>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      )}
+                    </div>
+                  );
+                })}
+            </article>
           </section>
         </div>
       </main>
