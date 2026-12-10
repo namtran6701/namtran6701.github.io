@@ -6,7 +6,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { ChevronDown, Download, FileText, Folder } from "lucide-react";
+import { Download, FileText, Folder, LoaderCircle } from "lucide-react";
 import {
   defaultRehypePlugins,
   Streamdown,
@@ -96,7 +96,9 @@ async function downloadZip() {
 export default function SkillBrowser() {
   const [current, setCurrent] = useState(files[0].name);
   const [anchor, setAnchor] = useState("");
+  const [zip, setZip] = useState<"idle" | "busy" | "error">("idle");
   const viewer = useRef<HTMLElement>(null);
+  const fromLink = useRef(false);
   const file = files.find((item) => item.name === current) ?? files[0];
   const { frontmatter, body } = split(file.text);
 
@@ -105,6 +107,13 @@ export default function SkillBrowser() {
     if (!box) return;
     const target = anchor && box.querySelector(`#${CSS.escape(anchor)}`);
     box.scrollTop = target instanceof HTMLElement ? target.offsetTop - 24 : 0;
+    // Move keyboard focus with a followed link so people keep their place.
+    if (fromLink.current) {
+      fromLink.current = false;
+      const focusTarget = target instanceof HTMLElement ? target : box;
+      if (focusTarget !== box) focusTarget.tabIndex = -1;
+      focusTarget.focus({ preventScroll: true });
+    }
   }, [current, anchor]);
 
   const components = useMemo<Components>(() => {
@@ -131,6 +140,7 @@ export default function SkillBrowser() {
             href="#design-principles"
             onClick={(event) => {
               event.preventDefault();
+              fromLink.current = true;
               if (name) setCurrent(name);
               setAnchor(url.hash.slice(1));
             }}
@@ -154,10 +164,34 @@ export default function SkillBrowser() {
           <button
             type="button"
             className="primary-action"
-            onClick={downloadZip}
+            aria-busy={zip === "busy"}
+            disabled={zip === "busy"}
+            onClick={async () => {
+              setZip("busy");
+              try {
+                await downloadZip();
+                setZip("idle");
+              } catch {
+                setZip("error");
+              }
+            }}
           >
-            <Download size={16} aria-hidden="true" /> Download {skill}.zip
+            {zip === "busy" ? (
+              <LoaderCircle
+                size={16}
+                aria-hidden="true"
+                className="motion-safe:animate-spin"
+              />
+            ) : (
+              <Download size={16} aria-hidden="true" />
+            )}{" "}
+            Download {skill}.zip
           </button>
+          {zip === "error" && (
+            <p className="skill-error" role="alert">
+              The download didn't start. Check your connection and try again.
+            </p>
+          )}
           <div className="command">
             <code>{installCommand}</code>
             <CopyButton label="Copy install command" text={installCommand} />
@@ -166,7 +200,6 @@ export default function SkillBrowser() {
         <ul className="skill-tree" aria-label="Skill files">
           <li>
             <span className="skill-tree-folder">
-              <ChevronDown size={14} aria-hidden="true" />
               <Folder size={16} aria-hidden="true" />
               {skill}/
             </span>
