@@ -149,8 +149,16 @@ function readLocation(): CatalogLocation {
       catalogGroups.find((entry) => entry.id === group)?.id ?? defaults.group,
     page: /^\d{1,5}$/.test(page) ? page : defaults.page,
     view: params.get("view") === "list" ? "list" : defaults.view,
-    design: params.get("design") ?? defaults.design,
+    design: currentDesignId(params.get("design") ?? defaults.design),
   };
+}
+
+// Collection ids used to carry a "<pack>:" prefix. A prefixed slug that a
+// registry component now owns was renamed with a "-2" suffix.
+function currentDesignId(id: string) {
+  const slug = id.slice(id.indexOf(":") + 1);
+  if (slug === id) return id;
+  return registryItems.some((item) => item.name === slug) ? `${slug}-2` : slug;
 }
 
 function toUrl(state: CatalogLocation) {
@@ -164,6 +172,12 @@ function toUrl(state: CatalogLocation) {
 
 export function useCatalogLocation() {
   const [location, setLocation] = useState(readLocation);
+
+  useEffect(() => {
+    const url = toUrl(readLocation());
+    if (url.href !== window.location.href)
+      window.history.replaceState(window.history.state, "", url);
+  }, []);
 
   useEffect(() => {
     const sync = () => setLocation(readLocation());
