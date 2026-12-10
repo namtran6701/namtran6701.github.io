@@ -29,7 +29,7 @@ const destinations = [
     id: "principles",
     label: "Principles",
     description: "Find the rules behind color, layout, and motion.",
-    href: `${repository}/blob/main/src/design-principles.txt`,
+    href: `${repository}/tree/main/skills/nam-design-principle`,
   },
 ];
 

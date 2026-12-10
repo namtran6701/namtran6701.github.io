@@ -4,11 +4,9 @@ React + Tailwind v4 gallery and shadcn registry. Toolchain: npm, Vite, TypeScrip
 
 ## Design rules
 
-`src/design-principles.txt` is the source of truth for every design decision in this repo. Read it before designing or changing any UI, and follow it, including the Do/Don't lines. Don't duplicate its rules elsewhere; edit that file when a principle changes.
+`skills/nam-design-principle/` is the source of truth for every design decision in this repo. Start at its `SKILL.md`, read the files it points to before designing or changing any UI, and follow them, including the Do/Don't lines and the checklist. Don't duplicate its rules elsewhere; edit those files when a principle changes.
 
-It mirrors the `nam-design-principle` skill (`~/.claude/skills/nam-design-principle/`), grouped the same way: Core principles, Foundations, Patterns, Components. When one changes, update the other.
-
-The format is parsed by `src/App.tsx`: sections separated by a blank line, title on the first line, Do:/Don't: lines last. A section whose title starts with `# ` is a group heading. Keep that format.
+It is a copy of the `nam-design-principle` skill (`~/.claude/skills/nam-design-principle/`). When one changes, copy the change to the other. The landing page renders every file in that folder and zips it for download, so a new file there shows up without code changes. Prettier ignores the folder so the copies stay byte-identical.
 
 ## Adding or changing a component
 
