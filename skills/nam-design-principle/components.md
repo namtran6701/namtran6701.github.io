@@ -5,7 +5,7 @@ Each component lists when to use it, when not to, its required states, and acces
 ## Buttons
 
 - **Use:** prominent (filled) for the most important action, secondary for supporting actions, plain text for low emphasis. Cancel depends on context: an xmark or "Cancel" in a sheet's top bar, a plain text button in an alert, a secondary button in a desktop dialog footer.
-- **Look:** Apple-style. Prominent is an `accent` fill with `on-accent` text; secondary is a `fill` background with `accent` text; plain is `accent` text only. Subhead at the emphasized weight (600), title case, starting with a verb. Capsule shape at regular size and up; a rounded rectangle only for small, dense desktop controls. No borders or shadows.
+- **Look:** Apple-style. Prominent is an `accent` fill with `on-accent` text; secondary is a `fill` background with `link` text; plain is `link` text only. Subhead at the emphasized weight (600), title case, starting with a verb. Capsule shape at regular size and up; a rounded rectangle only for small, dense desktop controls. No borders or shadows.
 - **Avoid:** more than one or two prominent buttons per view; marking the preferred action with size instead of style; buttons that navigate (use a link styled as a button); arrows on every button. A trailing arrow goes only on the one action that moves forward or leaves the page.
 - **States:** default, hover, pressed, focus, disabled, loading. Loading changes the label to say what's happening ("Checkout" becomes "Checking Out…") beside a spinner.
 - **A11y:** 44px target; icon-only buttons need `aria-label` and a tooltip; a min-width keeps the layout from jumping when the label changes.
@@ -120,7 +120,7 @@ Apple has no toast; this is a web convention and a last resort. Prefer in-place 
 
 - **Stepper:** minus and plus buttons beside a visible value, for small adjustments; disable each end at its limit.
 - **Slider:** a capsule track in `fill-strong` with the filled part in `accent`; the minimum on the leading side; optional icons at each end for the range's meaning.
-- **Compact date picker:** shows the chosen date in `accent` text and opens a calendar popover (a sheet at phone width).
+- **Compact date picker:** shows the chosen date in `link` text and opens a calendar popover (a sheet at phone width).
 - **A11y:** native `<input type="range">` or `role="slider"` with `aria-valuetext`; the stepper value is announced on change.
 
 ## Progress indicators and page controls
@@ -145,7 +145,7 @@ Apple has no toast; this is a web convention and a last resort. Prefer in-place 
 
 - **Use:** persistent movement between top-level sections. Phone: a floating tab bar at the bottom. Tablet widths: a tab bar at the top, with a sidebar toggle for complex apps. Desktop: a sidebar, visible by default, hideable, at most two levels.
 - **Avoid:** more than five tabs on a phone, or a More overflow tab; actions in a tab bar (tabs only navigate); hiding or disabling tabs; hiding primary navigation on desktop.
-- **Look:** the current tab tinted with `accent` on a glass bar, or a `fill` highlight in a sidebar; every other item in monochrome `label`, adapting to what's behind the glass. Tab icons are filled, with one-word labels. An optional search tab sits trailing. An accessory above the bar holds a persistent feature (a now-playing control), never a screen's actions; the bar minimizes on scroll only when there's an accessory.
+- **Look:** the current tab tinted with `link` on a glass bar, or a `fill` highlight in a sidebar; every other item in monochrome `label`, adapting to what's behind the glass. Tab icons are filled, with one-word labels. An optional search tab sits trailing. An accessory above the bar holds a persistent feature (a now-playing control), never a screen's actions; the bar minimizes on scroll only when there's an accessory.
 - **States:** default, hover, current, focus, collapsed (mobile).
 - **A11y:** `<nav>` with a label; current item has `aria-current="page"` plus a visual indicator beyond color.
 

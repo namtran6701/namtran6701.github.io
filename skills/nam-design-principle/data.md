@@ -15,7 +15,7 @@ Charts, KPI tiles, tables, and dashboards. Builds on [foundations.md](foundation
 ## KPI tiles
 
 - A number never stands alone. Pair it with its context: change vs the previous period, vs target, or a sparkline of the trend.
-- Show the change as an arrow plus a signed value ("▲ 12% vs last month"). Color it by direction (green up, red down, as in Stocks) when direction is the point; flip the meaning for locales where red means up, such as China. Otherwise keep it `secondary-label`.
+- Show the change as an arrow plus a signed value ("▲ 12% vs last month"). Color it by direction (`success` green up, `destructive` red down, as in Stocks) when direction is the point; flip the meaning for locales where red means up, such as China. Otherwise keep it `secondary-label`.
 - The label sits above the number in Footnote, front-loaded ("Revenue, this month"). Definitions go in a tooltip on the label.
 - Value uses Large Title (or Display for a single hero number) with `tabular-nums`. Keep tiles in a row the same height.
 
@@ -73,7 +73,7 @@ Apple prefers common chart types: a bar, line, point, or range chart styled well
 - Interactive charts lead with the summary header (see [Apple-style chart anatomy](#apple-style-chart-anatomy)); the takeaway is a plain sentence with numbers ("Up 12%, totaling 1,234"). Report charts use a takeaway title in Title 3.
 - Strong contrast between the hero mark (`chart-1`, full saturation) and everything else (`chart-muted`, light). The contrast is what makes it look intentional.
 - Category labels get an icon from the one icon family, or the brand logo for brands.
-- Value labels sit on or at the end of the mark, in the mark's color; the hero value is bold and larger.
+- Value labels sit on or at the end of the mark, in `label` (or `secondary-label` for context marks); series colors are too light for text. The hero value is bold and larger.
 - No chart chrome: no box, no background, minimal axes. Let the chart use the full width of its container.
 - Lines get rounded caps and an end dot with the label. Interactive charts keep a light trailing axis and reveal exact values by scrubbing; static previews drop axes and labels. Value labels instead of an axis are for reports and video only.
 - An on-topic photo or illustration of the subject may sit beside the hero chart, never behind the data.
@@ -126,7 +126,7 @@ Model interactive charts on Health, Fitness, Stocks, and Screen Time. [charts.md
 - Use a leader line only when the text can't sit next to its mark: 1px `separator`, straight or one elbow, ending 4px short of the mark. No arrowheads.
 - An event on a time axis gets a thin vertical rule (1px dashed `separator`) running full plot height, labeled at the top.
 - A range (a promo period, a recession) gets a shaded band in `chart-muted` at 8–12% opacity behind the data, labeled at the top left.
-- A highlighted point is a 6px dot in the series color with a 2px `surface` ring; the value label sits above it in the series color.
+- A highlighted point is a 6px dot in the series color with a 2px `surface` ring; the value label sits above it in `label`.
 - Annotations never repeat the title. The title says what happened; the annotation says when or why.
 
 ❌ Don't: callout boxes, arrows, rotated text, or labeling every peak.

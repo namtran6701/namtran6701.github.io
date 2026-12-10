@@ -57,11 +57,11 @@ Patterns that make a design read as AI-generated. Each rule lives in the section
 - Tested with long text, zero items, one item, and many.
 - Keyboard only works end to end, focus is visible, Escape dismisses overlays.
 - Touch targets are at least 44 × 44px.
-- Light mode only unless the user asks for dark. Colors use Apple's values as is; any custom color pair meets Apple's floor of 4.5:1 below 18px and 3:1 at 18px and up or bold.
+- Light mode only unless the user asks for dark. Text meets WCAG AA (4.5:1 below 18px, 3:1 at 18px and up or bold): use the role tokens, which already pass, never `system-*` or `chart-*` colors for text, and check any custom pair.
 - Hero and section copy on marketing pages emphasizes its 1–3 key words by weight, not whole sentences.
 - Any widely recognizable brand or company shows its logo, not text.
 - Colors come from role tokens; status color always pairs with text or an icon.
-- One or two `accent`-filled buttons per view, one per toolbar. Switches are green, links use `link`, and bar icons and text are monochrome `label`.
+- One or two `accent`-filled buttons per view, one per toolbar. Switches are green, tinted text and icons use `link`, and other bar icons and text are monochrome `label`.
 - Text uses named type styles in rem, spacing uses the scale. Controls (buttons, menu items, segments, section headers) use title case; headings and body use sentence case.
 - Buttons and other touch controls are capsules; nested corners are concentric (inner radius = outer radius minus padding).
 - Motion uses springs. Reduced motion removes the bounce and turns movement into a cross-fade.

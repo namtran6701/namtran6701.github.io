@@ -1,6 +1,6 @@
 # Foundations
 
-The tokens every pattern and component is built from. Values are Apple's own (HIG, 2025 values), used as is; a project brand replaces the values, never the roles. When something isn't covered here, do what Apple's apps do (Health, Fitness, Stocks, Weather, Settings).
+The tokens every pattern and component is built from. Values are Apple's own (HIG, 2025 values), except where a role carries text: those are darkened just enough to pass WCAG AA (see [Contrast](#contrast)). A project brand replaces the values, never the roles. When something isn't covered here, do what Apple's apps do (Health, Fitness, Stocks, Weather, Settings).
 
 ## Color
 
@@ -9,7 +9,7 @@ Name colors by role, never by value. Components reference roles only, so theming
 | Role | Light | Dark | Use |
 |---|---|---|---|
 | `label` | #000000 | #ffffff | Primary text |
-| `secondary-label` | rgb(60 60 67 / 0.6) | rgb(235 235 245 / 0.6) | Supporting text, metadata |
+| `secondary-label` | rgb(60 60 67 / 0.75) | rgb(235 235 245 / 0.6) | Supporting text, metadata |
 | `tertiary-label` | rgb(60 60 67 / 0.3) | rgb(235 235 245 / 0.3) | Inactive text only |
 | `quaternary-label` | rgb(60 60 67 / 0.18) | rgb(235 235 245 / 0.16) | Watermarks only |
 | `placeholder` | rgb(60 60 67 / 0.3) | rgb(235 235 245 / 0.3) | Placeholder text in fields |
@@ -25,21 +25,38 @@ Name colors by role, never by value. Components reference roles only, so theming
 | `plain` | #ffffff | #000000 | Plain layout: page background |
 | `plain-2` | #f2f2f7 | #1c1c1e | Plain layout: raised content on `plain` |
 | `plain-3` | #ffffff | #2c2c2e | Plain layout: content inside `plain-2` |
-| `accent` | #0088ff | #0091ff | Primary buttons, selected segments and tabs, focus rings |
+| `accent` | #006dcc | #0078d4 | Fills under white text (primary buttons), focus rings |
 | `on-accent` | #ffffff | #ffffff | Text and icons on `accent` |
-| `link` | #0088ff | #0091ff | Text links |
+| `link` | #006dcc | #0d96ff | Text links, and any tinted text or icon: plain and secondary buttons, the current tab |
 | `switch-on` | #34c759 | #30d158 | The track of a switch that is on |
-| `destructive` | #ff383c | #ff4245 | Delete, irreversible actions, errors |
-| `success` | #34c759 | #30d158 | Confirmation |
-| `warning` | #ff8d28 | #ff9230 | Caution |
-| `info` | #0088ff | #0091ff | Neutral notices |
+| `destructive` | #cc2d30 | #ff595b | Delete, irreversible actions, errors |
+| `success` | #217d38 | #30d158 | Confirmation |
+| `warning` | #a35a1a | #ff9230 | Caution |
+| `info` | #006dcc | #0d96ff | Neutral notices |
 
-- Values are Apple's 2025 system colors and semantic colors in their default appearance. Labels, `separator`, and the fills are translucent, as in iOS, so they adapt to whatever sits behind them.
+- Values are Apple's 2025 system colors and semantic colors in their default appearance, except the text-carrying roles marked in [Contrast](#contrast). Labels, `separator`, and the fills are translucent, as in iOS, so they adapt to whatever sits behind them.
 - Each screen uses one background set: grouped (`canvas`, `surface`, `surface-2`) for Settings-style screens, plain (`plain`, `plain-2`, `plain-3`) for everything else. Never mix the two on one screen.
 - Pick the fill by the size of the shape: the smaller the shape, the stronger the fill.
-- `accent` is the app's one tint, as in Apple's apps: the background of the primary action, the selected segment or tab, and focus rings. It never decorates, and it never replaces a status color. Switches use `switch-on` (green), links use `link`, and icons and text in bars stay monochrome `label`.
+- Blue is the app's one tint, as in Apple's apps, split into two tokens: `accent` for fills that carry white text (the primary action) and focus rings, `link` for tinted text and icons (links, plain and secondary buttons, the current tab). In light mode they're the same value; in dark mode no single blue passes both ways. The tint never decorates and never replaces a status color. Switches use `switch-on` (green), and other icons and text in bars stay monochrome `label`.
 - Use a status color only for that status, always paired with text or an icon. Apps get these tokens, and Tailwind classes like `text-label` and `bg-surface`, by installing the `nam-theme` registry item.
-- Check contrast only for custom color pairs that Apple doesn't define. Aim for 7:1 on small custom text, as Apple asks.
+
+### Contrast
+
+Apple's default blue, red, green, orange, and `secondary-label` fall below WCAG AA (4.5:1) as text on white: 3.4 to 3.5:1 for blue, red, and secondary text, and about 2:1 for green and orange. Apple ships them anyway; a website can't. So every role that carries text, or sits under white text, uses a darker value of the same hue:
+
+| Role | Apple light | Used light | Apple dark | Used dark |
+|---|---|---|---|---|
+| `secondary-label` | 0.6 alpha | 0.75 alpha | 0.6 alpha | unchanged |
+| `accent` | #0088ff | #006dcc | #0091ff | #0078d4 |
+| `link`, `info` | #0088ff | #006dcc | #0091ff | #0d96ff |
+| `destructive` | #ff383c | #cc2d30 | #ff4245 | #ff595b |
+| `success` | #34c759 | #217d38 | #30d158 | unchanged |
+| `warning` | #ff8d28 | #a35a1a | #ff9230 | unchanged |
+
+- Each value is the one closest to Apple's that reaches 4.5:1 on `plain`, `canvas`, and a `fill` over white (light), or on the elevated `surface` #2c2c2e (dark). `accent` is checked the other way: white text on it reaches 4.5:1.
+- Shapes that carry no text keep Apple's values: `switch-on`, the system palette, chart series, and icon tiles. Text never takes a `system-*` or `chart-*` color; it uses the role tokens above or `label`.
+- `tertiary-label` stays Apple's value because it's for inactive text only, which WCAG exempts. `placeholder` stays too, so every field also needs a visible label.
+- Any other custom pair meets 4.5:1 below 18px, and 3:1 at 18px and up or bold. Icons and focus rings need 3:1.
 
 ### System palette
 
@@ -62,10 +79,10 @@ For icon tiles, domain colors, and chart series. Use these names, not raw hex; e
 
 ### Increased contrast
 
-Under `@media (prefers-contrast: more)`, every tint and status role switches to its increased contrast column above (`accent`, `link`, and `info` to blue; `destructive` to red; `success` and `switch-on` to green; `warning` to orange; charts to their hues), glass becomes solid with a 1px contrasting border, and translucent separators become `separator-opaque`. The `nam-theme` item ships this block.
+Under `@media (prefers-contrast: more)`, the system palette, `switch-on`, and charts switch to the increased contrast columns above; the text-carrying roles go further, to 7:1 in light mode (`accent`, `link`, and `info` #005299, `destructive` #9c2225, `success` #185e2a, `warning` #7a4413) and to Apple's increased contrast dark values in dark mode, with `accent` #005a9e so white text still reads on it; glass becomes solid with a 1px contrasting border, and translucent separators become `separator-opaque`. The `nam-theme` item ships this block.
 
 ✅ Do: `color: var(--secondary-label)`; a blue Done button and gray secondary buttons.
-❌ Don't: hardcode hex in components, use destructive red for emphasis, or fill several buttons in one view with `accent`.
+❌ Don't: hardcode hex in components, use destructive red for emphasis, fill several buttons in one view with `accent`, or set text in a `system-*` or `chart-*` color.
 
 ## Dark mode
 
@@ -219,7 +236,7 @@ Tooling, one per element, never two animating the same one:
 
 - One icon family. Size icons from the text beside them (about 1em to 1.2em) and match the stroke to the text weight (Lucide `strokeWidth` about 1.5 next to Regular text, 2 next to Semibold).
 - On the web, use Lucide (`lucide-react`): its thin, even stroke is the closest match to SF Symbols. SF Symbols are licensed for Apple-platform apps; check its terms before using it anywhere else.
-- Icons take the color of the text beside them; `accent` only on interactive or selected icons.
+- Icons take the color of the text beside them; `link` only on interactive or selected icons.
 - Pair icons with labels unless the meaning is universal: close, search, copy, add, delete, settings.
 - Icon-only controls need an accessible name and a tooltip. Decorative icons are hidden from assistive technology.
 
@@ -242,7 +259,7 @@ When a dashboard or front-end UI shows any widely recognizable brand or company,
 ## Accessibility
 
 - Touch targets at least 44 × 44px.
-- Apple's color values are used as is. Custom pairs meet Apple's floor: 4.5:1 for text below 18px, 3:1 at 18px and up or in bold.
+- Text meets WCAG AA: 4.5:1 below 18px, 3:1 at 18px and up or in bold. The role tokens already pass ([Contrast](#contrast)); check any custom pair.
 - Visible focus on every interactive element, never hidden behind sticky headers or overlays.
 - Full keyboard support; Escape dismisses dialogs, menus, and popovers.
 - Accessible names on every control. Semantic HTML before ARIA.
