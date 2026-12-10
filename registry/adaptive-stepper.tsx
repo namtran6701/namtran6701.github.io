@@ -1,6 +1,5 @@
 "use client";
 
-// Inspired by https://beui.dev/components/motion/adaptive-stepper
 import { Minus, Plus } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { twMerge } from "tailwind-merge";

@@ -1,9 +1,9 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "../publisher-demos/shadcn-style.css";
-@import "../publisher-demos/source-animation.css";
-@source "../publisher-demos";
+@import "../collection/core-style.css";
+@import "../collection/source-animation.css";
+@source "../collection";
 @source "../node_modules/streamdown/dist";
 @custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 @theme inline {
@@ -15,6 +15,8 @@
   --color-canvas: var(--canvas);
   --color-accent: var(--accent);
   --color-on-accent: var(--on-accent);
+  --color-link: var(--link);
+  --color-switch-on: var(--switch-on);
   --color-destructive: var(--destructive);
   --color-success: var(--success);
   --color-warning: var(--warning);
@@ -69,36 +71,40 @@
 :root {
   color-scheme: light;
   --label: #000000;
-  --secondary-label: #6c6c70;
-  --separator: #d1d1d6;
-  --fill: #e5e5ea;
+  --secondary-label: rgb(60 60 67 / 0.6);
+  --separator: rgb(60 60 67 / 0.29);
+  --fill: rgb(118 118 128 / 0.12);
   --surface: #ffffff;
   --canvas: #f2f2f7;
-  --accent: #1e6ef4;
+  --accent: #0088ff;
   --on-accent: #ffffff;
-  --destructive: #e9152d;
-  --success: #008932;
-  --warning: #c55300;
-  --info: #1e6ef4;
-  --chart-1: #1e6ef4;
-  --chart-2: #c55300;
-  --chart-3: #008198;
-  --chart-4: #b02fc2;
-  --chart-5: #e7124d;
-  --chart-6: #a16a00;
+  --link: #0088ff;
+  --switch-on: #34c759;
+  --destructive: #ff383c;
+  --success: #34c759;
+  --warning: #ff8d28;
+  --info: #0088ff;
+  --chart-1: #0088ff;
+  --chart-2: #ff8d28;
+  --chart-3: #00c3d0;
+  --chart-4: #cb30e0;
+  --chart-5: #ff2d55;
+  --chart-6: #ffcc00;
   --chart-muted: #8e8e93;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
     --label: #ffffff;
-    --secondary-label: #aeaeb2;
-    --separator: #3a3a3c;
-    --fill: #2c2c2e;
+    --secondary-label: rgb(235 235 245 / 0.6);
+    --separator: rgb(84 84 88 / 0.6);
+    --fill: rgb(118 118 128 / 0.24);
     --surface: #1c1c1e;
     --canvas: #000000;
-    --accent: #1e6ef4;
+    --accent: #0091ff;
     --on-accent: #ffffff;
+    --link: #0091ff;
+    --switch-on: #30d158;
     --destructive: #ff4245;
     --success: #30d158;
     --warning: #ff9230;
@@ -116,13 +122,15 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --label: #ffffff;
-  --secondary-label: #aeaeb2;
-  --separator: #3a3a3c;
-  --fill: #2c2c2e;
+  --secondary-label: rgb(235 235 245 / 0.6);
+  --separator: rgb(84 84 88 / 0.6);
+  --fill: rgb(118 118 128 / 0.24);
   --surface: #1c1c1e;
   --canvas: #000000;
-  --accent: #1e6ef4;
+  --accent: #0091ff;
   --on-accent: #ffffff;
+  --link: #0091ff;
+  --switch-on: #30d158;
   --destructive: #ff4245;
   --success: #30d158;
   --warning: #ff9230;
@@ -150,10 +158,6 @@ button,
 a,
 input {
   -webkit-tap-highlight-color: transparent;
-}
-button,
-input {
-  font: inherit;
 }
 button {
   cursor: pointer;
@@ -460,29 +464,6 @@ h2 {
   color: var(--label);
   padding: 12px;
 }
-.toast {
-  position: fixed;
-  bottom: max(24px, env(safe-area-inset-bottom));
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--label);
-  color: var(--surface);
-  border-radius: 12px;
-  padding: 12px 16px;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  z-index: 20;
-  font-size: 0.8125rem;
-  max-width: calc(100vw - 32px);
-  box-shadow: 0 8px 30px #28282820;
-}
-.toast button {
-  background: none;
-  border: 0;
-  color: inherit;
-  padding: 8px;
-}
 dialog {
   position: fixed;
   inset: 0;
@@ -683,14 +664,6 @@ dialog::backdrop {
 .install p,
 .install small {
   font-size: 0.8125rem;
-}
-.toast {
-  border-radius: 18px;
-  animation: fade-in 0.25s ease;
-}
-.toast button {
-  min-width: 44px;
-  min-height: 44px;
 }
 @keyframes reveal {
   from {
@@ -1766,26 +1739,26 @@ dialog::-webkit-scrollbar-track,
   opacity: 0.5;
 }
 
-.publisher-dialog {
+.collection-dialog {
   width: min(calc(100% - 24px), 1000px);
   max-width: none;
 }
 
-.publisher-preview-bar {
+.collection-preview-bar {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-.publisher-preview-bar {
+.collection-preview-bar {
   justify-content: space-between;
   margin: 16px 0 8px;
   color: var(--secondary-label);
   font-size: 0.875rem;
 }
 
-.publisher-demo {
+.collection-demo {
   position: relative;
   isolation: isolate;
   contain: layout paint;
@@ -1812,13 +1785,13 @@ dialog::-webkit-scrollbar-track,
 }
 
 @layer base {
-  .publisher-demo :where(*) {
+  .collection-demo :where(*) {
     border-color: var(--demo-border, var(--separator));
   }
 }
 
-.publisher-demo[data-demo-source="opensource-ui"] {
-  /* Opensource UI demos use neutral-900 text and other light-canvas utilities. */
+.collection-demo[data-demo-pack="widgets"] {
+  /* Widget demos use neutral-900 text and other light-canvas utilities. */
   color-scheme: light;
   --demo-background: var(--color-neutral-50);
   --demo-foreground: var(--color-neutral-900);
@@ -1826,18 +1799,18 @@ dialog::-webkit-scrollbar-track,
   --demo-muted: var(--color-neutral-100);
 }
 
-.publisher-demo[data-demo-source="shadcn-ui"] {
+.collection-demo[data-demo-pack="core"] {
   --accent: var(--fill);
 }
 
-.publisher-demo[data-demo-kind="charts"] > :first-child,
-.publisher-demo[data-demo-source="shadcn-ui"][data-demo-kind="blocks"]
+.collection-demo[data-demo-kind="charts"] > :first-child,
+.collection-demo[data-demo-pack="core"][data-demo-kind="blocks"]
   > :first-child {
   width: 100%;
   min-width: 0;
 }
 
-.card-preview.publisher-live-card {
+.card-preview.collection-live-card {
   display: block;
   height: 312px;
   min-height: 0;
@@ -1845,38 +1818,18 @@ dialog::-webkit-scrollbar-track,
   background: var(--canvas);
 }
 
-.publisher-live-card[data-demo-kind="charts"] {
+.collection-live-card[data-demo-kind="charts"] {
   height: 384px;
 }
 
-.publisher-live-card > .publisher-demo {
+.collection-live-card > .collection-demo {
   height: 100%;
   border: 0;
   border-radius: 0;
   padding: 12px;
 }
 
-.publisher-demo > p[role="status"] {
+.collection-demo > p[role="status"] {
   color: var(--demo-secondary-label, var(--secondary-label));
   font-size: 0.875rem;
-}
-
-.publisher-variant {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 8px;
-  color: var(--secondary-label);
-  font-size: 0.875rem;
-}
-
-.publisher-variant select {
-  min-height: 44px;
-  max-width: 100%;
-  padding: 8px;
-  border: 1px solid var(--separator);
-  border-radius: 8px;
-  background: var(--surface);
-  color: var(--label);
 }

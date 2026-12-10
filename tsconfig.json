@@ -14,8 +14,10 @@
   "include": [
     "src",
     "registry",
-    "publisher-demos/*.tsx",
-    "publisher-demos/original",
+    "collection/*.tsx",
+    "collection/library/transitions",
+    "collection/library/effects",
+    "collection/library/extras",
     "vite.config.ts"
   ]
 }

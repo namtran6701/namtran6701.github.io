@@ -39,13 +39,13 @@ export function ResizablePanels({
   const Grip = horizontal ? GripVertical : GripHorizontal;
   const presets = [
     {
-      label: "More room for " + firstLabel,
+      label: "More Room for " + firstLabel,
       size: 68,
       Icon: horizontal ? PanelLeft : PanelTop,
     },
-    { label: "Equal split", size: 50, Icon: horizontal ? Columns2 : Rows2 },
+    { label: "Equal Split", size: 50, Icon: horizontal ? Columns2 : Rows2 },
     {
-      label: "More room for " + secondLabel,
+      label: "More Room for " + secondLabel,
       size: 32,
       Icon: horizontal ? PanelRight : PanelBottom,
     },

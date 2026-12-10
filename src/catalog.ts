@@ -19,34 +19,27 @@ export interface CatalogItem {
   description: string;
   categories?: string[];
   meta?: {
-    referenceUrl?: string;
-    referenceName?: string;
     previewGroup?: WorkbenchGroup;
     keywords?: string[];
   };
   files: { path: string; type: string }[];
-  publisher?: PublisherDesign;
+  collection?: CollectionDesign;
 }
 
-interface PublisherDesign {
-  source: string;
+interface CollectionDesign {
   slug: string;
   title: string;
-  url: string;
   topic: string;
   group: string;
   kind: string;
-  preview?: string;
-  image?: string;
+  pack: string;
   motion?: boolean;
-  install?: string[];
-  docs?: Record<string, string>;
 }
 
 const registryItems = manifest.items.filter(
   (item) => item.type !== "registry:theme",
 ) as CatalogItem[];
-const emptyCatalog: PublisherDesign[] = [];
+const emptyCatalog: CollectionDesign[] = [];
 
 export function useCatalogItems() {
   const [entries, setEntries] = useState(emptyCatalog);
@@ -59,8 +52,8 @@ export function useCatalogItems() {
     const request = new AbortController();
     fetch(sourceCatalogUrl, { signal: request.signal })
       .then((response) => {
-        if (!response.ok) throw new Error("Publisher catalog unavailable");
-        return response.json() as Promise<PublisherDesign[]>;
+        if (!response.ok) throw new Error("Collection catalog unavailable");
+        return response.json() as Promise<CollectionDesign[]>;
       })
       .then((entries) => {
         if (request.signal.aborted) return;
@@ -74,18 +67,18 @@ export function useCatalogItems() {
   }, [attempt]);
 
   const items = useMemo(() => {
-    const publisherItems = entries.map<CatalogItem>((publisher) => ({
-      name: `${publisher.source}:${publisher.slug}`,
-      title: publisher.title,
+    const collectionItems = entries.map<CatalogItem>((collection) => ({
+      name: collection.slug,
+      title: collection.title,
       description: "",
-      type: publisher.kind === "blocks" ? "registry:block" : "registry:ui",
-      categories: [publisher.group, ...(publisher.motion ? ["motion"] : [])],
+      type: collection.kind === "blocks" ? "registry:block" : "registry:ui",
+      categories: [collection.group, ...(collection.motion ? ["motion"] : [])],
       files: [],
-      publisher,
+      collection,
     }));
-    return [...registryItems, ...publisherItems].sort(
+    return [...registryItems, ...collectionItems].sort(
       (a, b) =>
-        Number(!!a.publisher) - Number(!!b.publisher) ||
+        Number(!!a.collection) - Number(!!b.collection) ||
         a.title.localeCompare(b.title),
     );
   }, [entries]);
@@ -127,7 +120,7 @@ export function itemType(item: CatalogItem) {
 }
 
 function itemKind(item: CatalogItem): string {
-  if (item.publisher) return item.publisher.kind;
+  if (item.collection) return item.collection.kind;
   if (/chart|sparkline/.test(item.name)) return "charts";
   return item.type === "registry:block" ? "blocks" : "components";
 }
@@ -247,8 +240,8 @@ export const indexCatalog = (items: CatalogItem[]) =>
         item.name,
         item.description,
         catalogGroups.find((entry) => entry.id === groupFor(item))?.label,
-        item.publisher?.topic,
-        item.publisher?.slug,
+        item.collection?.topic,
+        item.collection?.slug,
         alternateTerms[item.name],
         ...(item.meta?.keywords ?? []),
       ].join(" "),

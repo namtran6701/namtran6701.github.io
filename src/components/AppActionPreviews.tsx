@@ -86,7 +86,6 @@ function FilterPreview() {
 
 const definition = "Revenue expected to be earned in the selected month.";
 function TooltipPreview() {
-  const [expanded, setExpanded] = useState(false);
   return (
     <AppPreview>
       <div className="flex items-center justify-between gap-2">
@@ -95,15 +94,12 @@ function TooltipPreview() {
           <button
             type="button"
             aria-label="About projected revenue"
-            aria-expanded={expanded}
             className={actionClass}
-            onClick={() => setExpanded(!expanded)}
           >
             <CircleHelp size={16} aria-hidden="true" />
           </button>
         </HelpTooltip>
       </div>
-      {expanded && <p className={demoDetail}>{definition}</p>}
     </AppPreview>
   );
 }
@@ -131,7 +127,7 @@ function DrawerPreview() {
     <AppPreview>
       <p className="mb-3 text-sm/5 font-semibold">Northstar reporting</p>
       <RecordDrawer
-        trigger="View record"
+        trigger="View Record"
         title="Northstar"
         description="December revenue forecast"
       >
@@ -165,14 +161,14 @@ function ConfirmPreview() {
           className={actionClass}
           onClick={() => setRemoved(false)}
         >
-          Restore example
+          Restore Example
         </button>
       ) : (
         <ConfirmationDialog
-          trigger="Remove draft"
+          trigger="Remove Draft"
           title="Remove December draft?"
           description="The draft will be removed from the workspace."
-          confirmLabel="Remove draft"
+          confirmLabel="Remove Draft"
           destructive
           onConfirm={() => setRemoved(true)}
         />
@@ -326,13 +322,18 @@ function ToastPreview() {
             ...current.slice(-2),
             {
               id,
-              title: "Report saved",
-              description: "Your changes are ready to review.",
+              title: "Report archived",
+              description: "Find it in Archive.",
+              action: {
+                label: "Undo",
+                altText: "Undo archive",
+                onSelect: () => dismiss(id),
+              },
             },
           ]);
         }}
       >
-        Save example
+        Archive Report
       </button>
       <div className="mt-2">
         <ToastStack items={items} onDismiss={dismiss} inline />

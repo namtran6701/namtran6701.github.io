@@ -6,7 +6,7 @@ description: Nam's UI design system, structured like Apple's Human Interface Gui
 
 # Nam design principles
 
-A web design system modeled on Apple's Human Interface Guidelines and the look of Apple's own apps. When a choice isn't covered here, do what Health, Fitness, Stocks, Weather, or Settings do, while keeping WCAG contrast. A project's own design rules or brand system override anything here, including default colors and fonts.
+A web design system that replicates Apple's Human Interface Guidelines and the look of Apple's own apps. Where Apple ships a rule or a value, follow it exactly, colors included. When a choice isn't covered here, do what Health, Fitness, Stocks, Weather, or Settings do. A project's own design rules or brand system override anything here, including default colors and fonts.
 
 ## Core principles
 
@@ -14,7 +14,7 @@ A web design system modeled on Apple's Human Interface Guidelines and the look o
 2. **Harmony.** Color, type, spacing, and motion come from one set of tokens, so every part feels like the same product.
 3. **Consistency.** Follow conventions people already know. The same action has the same name, icon, and position everywhere.
 
-Underneath all three: clarity without clutter. Never add text to explain what the UI already shows. Put secondary explanations in tooltips instead of on the page. Don't leave space empty: fill it with text, images, or animation, and keep whitespace only where it makes the page cleaner and easier to read.
+Underneath all three: clarity without clutter. Never add text to explain what the UI already shows. Put secondary explanations off the page: a brief tooltip for a label, a popover for anything with structure; on touch screens they open on tap. On marketing pages, don't leave space empty: fill it with text, images, or animation, and keep whitespace only where it makes the page cleaner and easier to read. App screens follow Apple's spacing instead.
 
 ## How to apply
 
@@ -47,8 +47,8 @@ Patterns that make a design read as AI-generated. Each rule lives in the section
 - **Copy:** the words "quiet" and "real"; two-word sentences; little dots between words; made-up stats ([writing](foundations.md#writing), [emphasis](foundations.md#key-phrase-emphasis)).
 - **Layout:** everything in a card; three icon cards in a row; colored left borders ([layout](foundations.md#layout-and-spacing), [cards](components.md#cards)).
 - **Surface:** cream backgrounds; blurry glows behind the hero; dithering ([backgrounds](foundations.md#backgrounds)).
-- **Data:** gauges and donut KPIs; a colored delta pill on every tile; titles that name the dataset instead of the takeaway; legends where direct labels fit; status colors used as series colors ([data](data.md)).
-- **Icons and motion:** sparkle icons; arrows on every button; pulsing green dots; sections fading in on scroll ([icons](foundations.md#icons), [buttons](components.md#buttons), [motion](foundations.md#motion)).
+- **Data:** a gauge or donut for an unbounded number, or a decorative ring; a colored delta pill on every tile; titles that name the dataset instead of the takeaway; legends on line charts where direct labels fit; status colors used as arbitrary series colors ([data](data.md)).
+- **Icons and motion:** sparkle icons; arrows on every button; decorative pulsing dots (a pulse is only for genuinely ongoing activity); sections fading in on scroll ([icons](foundations.md#icons), [buttons](components.md#buttons), [motion](foundations.md#motion)).
 
 ## Checklist
 
@@ -56,22 +56,25 @@ Patterns that make a design read as AI-generated. Each rule lives in the section
 - Tested with long text, zero items, one item, and many.
 - Keyboard only works end to end, focus is visible, Escape dismisses overlays.
 - Touch targets are at least 44 × 44px.
-- Light mode only unless the user asks for dark. Text contrast is 4.5:1 (3:1 for large text) in each mode built.
-- Hero and section copy emphasizes its 1–3 key words, not whole sentences.
+- Light mode only unless the user asks for dark. Colors use Apple's values as is; any custom color pair meets Apple's floor of 4.5:1 below 18px and 3:1 at 18px and up or bold.
+- Hero and section copy on marketing pages emphasizes its 1–3 key words by weight, not whole sentences.
 - Any widely recognizable brand or company shows its logo, not text.
 - Colors come from role tokens; status color always pairs with text or an icon.
-- One `accent`-filled primary action per view; everything interactive that's selected or a link uses `accent`.
-- Text uses named type styles in rem, spacing uses the scale.
-- Reduced motion shows the final state.
+- One or two `accent`-filled buttons per view, one per toolbar. Switches are green, links use `link`, and bar icons and text are monochrome `label`.
+- Text uses named type styles in rem, spacing uses the scale. Controls (buttons, menu items, segments, section headers) use title case; headings and body use sentence case.
+- Buttons and other touch controls are capsules; nested corners are concentric (inner radius = outer radius minus padding).
+- Motion uses springs. Reduced motion removes the bounce and turns movement into a cross-fade.
 - Reduced transparency replaces blur with the solid surface color.
 - No horizontal scroll at phone width.
-- No copy the UI already communicates; extra context lives in tooltips.
+- No copy the UI already communicates; extra context lives in a tooltip or popover.
+- Feedback happens in place (the button or row changes); no toast where in-place feedback works.
+- Sheets guard unsaved changes on every way of dismissing them.
 - No colored accent stripes (thick left or top borders) on cards, banners, or tiles. For segment or persona identity, tint the whole card (soft color wash plus same-hue hairline border).
 - Dashboards: the key number is top-left and largest, every KPI has context (vs period or target), chart titles state the takeaway, numbers are right-aligned with tabular figures.
-- Charts: base size shown, source line present, palette tested for color blindness, text alternative states the takeaway.
+- Charts: a common form (bar, line, point, range) unless a novel one is central to the view and taught; base size shown; a source line on reports and published analysis; palette tested for color blindness; text alternative states the takeaway.
 - Charts were opened in the browser (or rendered as stills, for video) and screenshotted at desktop and phone width: the takeaway reads in five seconds, no labels collide or clip, and values match the source.
 - None of the [AI slop tells](#ai-slop-tells).
-- No empty areas without a purpose; whitespace separates, frames, or aids reading. Side-by-side boxes balance in height.
+- Marketing pages: no empty areas without a purpose; whitespace separates, frames, or aids reading. Side-by-side boxes balance in height.
 
 ## Apple references
 

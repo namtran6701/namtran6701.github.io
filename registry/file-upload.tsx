@@ -4,7 +4,7 @@ import { Upload } from "lucide-react";
 import { useId, useState } from "react";
 
 export function FileUpload({
-  label = "Choose files",
+  label = "Choose Files",
   accept,
   multiple,
   maxBytes,

@@ -1,6 +1,5 @@
 "use client";
 
-// Inspired by https://beui.dev/components/motion/alert
 import { CheckCircle2, CircleAlert, Info, X } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";

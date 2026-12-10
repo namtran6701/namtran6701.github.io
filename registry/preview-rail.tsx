@@ -1,6 +1,5 @@
 "use client";
 
-// Inspired by https://beui.dev/components/motion/preview-rail
 import { motion, useReducedMotion } from "motion/react";
 import { useId, useState, type MouseEvent } from "react";
 import { twMerge } from "tailwind-merge";

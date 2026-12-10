@@ -6,7 +6,7 @@ import { ToggleGroup } from "../../registry/toggle-group";
 import { AppPreview } from "./AppPreviewSurface";
 
 const actionClass =
-  "mt-3 min-h-11 min-w-11 cursor-pointer rounded-xl border border-separator bg-surface px-3 py-2 text-sm/5 font-medium text-label hover:bg-fill focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent";
+  "mt-3 min-h-11 min-w-11 cursor-pointer rounded-full border border-separator bg-surface px-3 py-2 text-sm/5 font-medium text-label hover:bg-fill focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent";
 
 const reports = [
   { label: "Revenue forecast", total: "$12,500" },
@@ -150,7 +150,7 @@ function ToggleGroupPreview() {
   );
 }
 
-export const shadcnPreviews: Record<string, ReactNode> = {
+export const corePreviews: Record<string, ReactNode> = {
   skeleton: <SkeletonPreview />,
   progress: <ProgressPreview />,
   "resizable-panels": <ResizablePreview />,

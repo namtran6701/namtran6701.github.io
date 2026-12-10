@@ -172,7 +172,7 @@ function WorkflowPreview() {
         onStepChange={setStep}
         onComplete={() => setDone(true)}
         canContinue={!!name.trim()}
-        completeLabel="Create report"
+        completeLabel="Create Report"
         steps={[
           {
             id: "details",

@@ -14,9 +14,7 @@
     }
   ],
   "meta": {
-    "referenceUrl": "https://great-ui.com/components/revision-timeline",
-    "referenceName": "Great UI",
-    "previewGroup": "great-ui",
+    "previewGroup": "transitions",
     "keywords": [
       "audit log",
       "version history",

@@ -1,6 +1,5 @@
 "use client";
 
-// Inspired by https://beui.dev/components/motion/checkbox
 import { Check, Minus } from "lucide-react";
 import { useLayoutEffect, useRef, type InputHTMLAttributes } from "react";
 import { twMerge } from "tailwind-merge";

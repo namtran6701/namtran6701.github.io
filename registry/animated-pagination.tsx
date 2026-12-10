@@ -1,6 +1,5 @@
 "use client";
 
-// Inspired by https://beui.dev/components/motion/pagination
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { LayoutGroup, motion, useReducedMotion } from "motion/react";
 import { useId } from "react";

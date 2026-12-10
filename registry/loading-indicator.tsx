@@ -1,4 +1,3 @@
-// Inspired by https://beui.dev/components/motion/loader
 import { LoaderCircle } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 

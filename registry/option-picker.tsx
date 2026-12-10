@@ -38,7 +38,10 @@ export function OptionPicker({
     <Popover.Root open={open} onOpenChange={setOpen}>
       <Popover.Trigger
         ref={triggerRef}
-        className={actionClass + " w-full min-w-0 justify-between text-start"}
+        className={
+          actionClass.replace("rounded-full", "rounded-xl") +
+          " w-full min-w-0 justify-between text-start"
+        }
         aria-label={label + ": " + triggerText}
       >
         <span className="min-w-0 wrap-anywhere">{triggerText}</span>

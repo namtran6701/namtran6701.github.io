@@ -1,6 +1,5 @@
 "use client";
 
-// Inspired by https://beui.dev/components/motion/breadcrumb
 import { ChevronRight, Ellipsis } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { twMerge } from "tailwind-merge";

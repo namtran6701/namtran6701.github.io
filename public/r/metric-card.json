@@ -9,13 +9,11 @@
   "files": [
     {
       "path": "registry/metric-card.tsx",
-      "content": "import type { ReactNode } from \"react\";\n\nexport function MetricCard({\n  label,\n  value,\n  delta,\n  context,\n  children,\n}: {\n  label: string;\n  value: ReactNode;\n  delta?: string;\n  context?: string;\n  children?: ReactNode;\n}) {\n  return (\n    <section\n      aria-label={label}\n      className=\"grid w-full min-w-0 gap-2 rounded-[1.25rem] border border-separator bg-surface p-4 text-label\"\n    >\n      <p className=\"text-sm/5 font-medium text-secondary-label\">{label}</p>\n      <p className=\"text-[2rem]/[1.2] font-semibold tracking-tight wrap-anywhere tabular-nums\">\n        {value}\n      </p>\n      {(delta || context) && (\n        <p className=\"flex flex-wrap gap-x-2 text-sm/5\">\n          <span className=\"font-medium\">{delta}</span>\n          <span className=\"text-secondary-label\">{context}</span>\n        </p>\n      )}\n      {children}\n    </section>\n  );\n}\n",
+      "content": "import type { ReactNode } from \"react\";\n\nexport function MetricCard({\n  label,\n  value,\n  delta,\n  context,\n  children,\n}: {\n  label: string;\n  value: ReactNode;\n  delta?: string;\n  context?: string;\n  children?: ReactNode;\n}) {\n  return (\n    <section\n      aria-label={label}\n      className=\"grid w-full min-w-0 gap-2 rounded-[26px] border border-separator bg-surface p-4 text-label\"\n    >\n      <p className=\"text-sm/5 font-medium text-secondary-label\">{label}</p>\n      <p className=\"text-[2rem]/[1.2] font-semibold tracking-tight wrap-anywhere tabular-nums\">\n        {value}\n      </p>\n      {(delta || context) && (\n        <p className=\"flex flex-wrap gap-x-2 text-sm/5\">\n          <span className=\"font-medium\">{delta}</span>\n          <span className=\"text-secondary-label\">{context}</span>\n        </p>\n      )}\n      {children}\n    </section>\n  );\n}\n",
       "type": "registry:ui"
     }
   ],
   "meta": {
-    "referenceUrl": "https://beui.dev/components/motion/card",
-    "referenceName": "beUI",
     "previewGroup": "dashboard"
   },
   "categories": [

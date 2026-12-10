@@ -18,6 +18,8 @@
           "color-canvas": "var(--canvas)",
           "color-accent": "var(--accent)",
           "color-on-accent": "var(--on-accent)",
+          "color-link": "var(--link)",
+          "color-switch-on": "var(--switch-on)",
           "color-destructive": "var(--destructive)",
           "color-success": "var(--success)",
           "color-warning": "var(--warning)",
@@ -32,34 +34,38 @@
         },
         "light": {
           "label": "#000000",
-          "secondary-label": "#6c6c70",
-          "separator": "#d1d1d6",
-          "fill": "#e5e5ea",
+          "secondary-label": "rgb(60 60 67 / 0.6)",
+          "separator": "rgb(60 60 67 / 0.29)",
+          "fill": "rgb(118 118 128 / 0.12)",
           "surface": "#ffffff",
           "canvas": "#f2f2f7",
-          "accent": "#1e6ef4",
+          "accent": "#0088ff",
           "on-accent": "#ffffff",
-          "destructive": "#e9152d",
-          "success": "#008932",
-          "warning": "#c55300",
-          "info": "#1e6ef4",
-          "chart-1": "#1e6ef4",
-          "chart-2": "#c55300",
-          "chart-3": "#008198",
-          "chart-4": "#b02fc2",
-          "chart-5": "#e7124d",
-          "chart-6": "#a16a00",
+          "link": "#0088ff",
+          "switch-on": "#34c759",
+          "destructive": "#ff383c",
+          "success": "#34c759",
+          "warning": "#ff8d28",
+          "info": "#0088ff",
+          "chart-1": "#0088ff",
+          "chart-2": "#ff8d28",
+          "chart-3": "#00c3d0",
+          "chart-4": "#cb30e0",
+          "chart-5": "#ff2d55",
+          "chart-6": "#ffcc00",
           "chart-muted": "#8e8e93"
         },
         "dark": {
           "label": "#ffffff",
-          "secondary-label": "#aeaeb2",
-          "separator": "#3a3a3c",
-          "fill": "#2c2c2e",
+          "secondary-label": "rgb(235 235 245 / 0.6)",
+          "separator": "rgb(84 84 88 / 0.6)",
+          "fill": "rgb(118 118 128 / 0.24)",
           "surface": "#1c1c1e",
           "canvas": "#000000",
-          "accent": "#1e6ef4",
+          "accent": "#0091ff",
           "on-accent": "#ffffff",
+          "link": "#0091ff",
+          "switch-on": "#30d158",
           "destructive": "#ff4245",
           "success": "#30d158",
           "warning": "#ff9230",
@@ -113,9 +119,7 @@
       "title": "Feedback widget",
       "description": "A corner trigger that expands into a feedback form, with sending, success, and retry states.",
       "categories": ["motion", "feedback"],
-      "meta": {
-        "referenceUrl": "https://beui.dev/components/blocks/feedback-widget"
-      },
+      "meta": {},
       "dependencies": ["lucide-react", "motion", "tailwind-merge"],
       "files": [
         {
@@ -152,9 +156,7 @@
       "title": "Expandable tabs",
       "description": "A compact icon bar that opens a panel and widens the active tab to show its label.",
       "categories": ["motion", "navigation"],
-      "meta": {
-        "referenceUrl": "https://beui.dev/components/blocks/expandable-tabs"
-      },
+      "meta": {},
       "dependencies": ["motion", "tailwind-merge"],
       "files": [
         {
@@ -170,9 +172,7 @@
       "title": "Preview rail",
       "description": "Navigation links with springing markers and a preview of each destination.",
       "categories": ["motion", "navigation"],
-      "meta": {
-        "referenceUrl": "https://beui.dev/components/motion/preview-rail"
-      },
+      "meta": {},
       "dependencies": ["motion", "tailwind-merge"],
       "files": [
         {
@@ -188,9 +188,7 @@
       "title": "Spring accordion",
       "description": "Expandable rows for settings and help content, with a soft spring as adjacent rows move.",
       "categories": ["motion", "navigation"],
-      "meta": {
-        "referenceUrl": "https://beui.dev/components/motion/bouncy-accordion"
-      },
+      "meta": {},
       "dependencies": ["lucide-react", "motion", "tailwind-merge"],
       "files": [
         {
@@ -206,9 +204,7 @@
       "title": "Number ticker",
       "description": "A rolling value change for dashboard metrics, balances, and totals.",
       "categories": ["motion", "data"],
-      "meta": {
-        "referenceUrl": "https://beui.dev/components/motion/number"
-      },
+      "meta": {},
       "dependencies": ["motion", "tailwind-merge"],
       "files": [
         {
@@ -239,9 +235,7 @@
       "title": "Animated switch",
       "description": "A sliding toggle for settings that take effect immediately.",
       "categories": ["motion", "forms"],
-      "meta": {
-        "referenceUrl": "https://beui.dev/components/motion/switch"
-      },
+      "meta": {},
       "dependencies": ["tailwind-merge"],
       "files": [
         {
@@ -257,9 +251,7 @@
       "title": "Animated checkbox",
       "description": "A form checkbox with animated check feedback and a mixed state for bulk selection.",
       "categories": ["motion", "forms"],
-      "meta": {
-        "referenceUrl": "https://beui.dev/components/motion/checkbox"
-      },
+      "meta": {},
       "dependencies": ["lucide-react", "tailwind-merge"],
       "files": [
         {
@@ -275,9 +267,7 @@
       "title": "Range slider",
       "description": "A keyboard-friendly range input with a thumb that lifts as you adjust it.",
       "categories": ["motion", "forms"],
-      "meta": {
-        "referenceUrl": "https://beui.dev/components/motion/range-slider"
-      },
+      "meta": {},
       "dependencies": ["tailwind-merge"],
       "files": [
         {
@@ -293,9 +283,7 @@
       "title": "Adaptive stepper",
       "description": "A bounded quantity selector with a rolling value and clear minimum and maximum states.",
       "categories": ["motion", "forms"],
-      "meta": {
-        "referenceUrl": "https://beui.dev/components/motion/adaptive-stepper"
-      },
+      "meta": {},
       "dependencies": ["lucide-react", "motion", "tailwind-merge"],
       "files": [
         {
@@ -311,9 +299,7 @@
       "title": "Color selector",
       "description": "Named swatches with a selection ring that moves between colors.",
       "categories": ["motion", "forms"],
-      "meta": {
-        "referenceUrl": "https://beui.dev/components/motion/color-selector"
-      },
+      "meta": {},
       "dependencies": ["motion", "tailwind-merge"],
       "files": [
         {
@@ -329,9 +315,7 @@
       "title": "Animated tabs",
       "description": "A sliding selection pill for switching between views in the same workspace.",
       "categories": ["motion", "navigation"],
-      "meta": {
-        "referenceUrl": "https://beui.dev/components/motion/tabs"
-      },
+      "meta": {},
       "dependencies": ["motion", "tailwind-merge"],
       "files": [
         {
@@ -347,9 +331,7 @@
       "title": "Animated pagination",
       "description": "A compact page navigator with a sliding current-page marker.",
       "categories": ["motion", "navigation"],
-      "meta": {
-        "referenceUrl": "https://beui.dev/components/motion/pagination"
-      },
+      "meta": {},
       "dependencies": ["lucide-react", "motion", "tailwind-merge"],
       "files": [
         {
@@ -365,9 +347,7 @@
       "title": "Animated breadcrumb",
       "description": "A page trail that tucks longer paths into an expandable list.",
       "categories": ["motion", "navigation"],
-      "meta": {
-        "referenceUrl": "https://beui.dev/components/motion/breadcrumb"
-      },
+      "meta": {},
       "dependencies": ["lucide-react", "motion", "tailwind-merge"],
       "files": [
         {
@@ -383,9 +363,7 @@
       "title": "Animated badge",
       "description": "A compact status label with an icon that animates when the state changes.",
       "categories": ["motion", "feedback"],
-      "meta": {
-        "referenceUrl": "https://beui.dev/components/motion/animated-badge"
-      },
+      "meta": {},
       "dependencies": ["lucide-react", "motion", "tailwind-merge"],
       "files": [
         {
@@ -401,9 +379,7 @@
       "title": "Animated alert",
       "description": "An inline notice that enters smoothly and can be dismissed when appropriate.",
       "categories": ["motion", "feedback"],
-      "meta": {
-        "referenceUrl": "https://beui.dev/components/motion/alert"
-      },
+      "meta": {},
       "dependencies": ["lucide-react", "motion", "tailwind-merge"],
       "files": [
         {
@@ -419,9 +395,7 @@
       "title": "Animated avatar group",
       "description": "Overlapping avatars that lift on hover and expand to reveal the full team.",
       "categories": ["motion", "data"],
-      "meta": {
-        "referenceUrl": "https://beui.dev/components/motion/avatar-group"
-      },
+      "meta": {},
       "dependencies": ["motion", "tailwind-merge"],
       "files": [
         {
@@ -437,9 +411,7 @@
       "title": "Loading indicator",
       "description": "Dots, bars, or a spinner paired with text that explains what is loading.",
       "categories": ["motion", "feedback"],
-      "meta": {
-        "referenceUrl": "https://beui.dev/components/motion/loader"
-      },
+      "meta": {},
       "dependencies": ["lucide-react", "tailwind-merge"],
       "files": [
         {
@@ -456,8 +428,6 @@
       "type": "registry:ui",
       "categories": ["forms", "motion"],
       "meta": {
-        "referenceUrl": "https://beui.dev/components/motion/input",
-        "referenceName": "beUI",
         "previewGroup": "forms"
       },
       "dependencies": ["lucide-react", "tailwind-merge"],
@@ -480,8 +450,6 @@
       "type": "registry:ui",
       "categories": ["forms", "motion"],
       "meta": {
-        "referenceUrl": "https://beui.dev/components/motion/select",
-        "referenceName": "beUI",
         "previewGroup": "forms"
       },
       "dependencies": ["lucide-react", "tailwind-merge"],
@@ -504,8 +472,6 @@
       "type": "registry:ui",
       "categories": ["forms"],
       "meta": {
-        "referenceUrl": "https://beui.dev/components/motion/combobox",
-        "referenceName": "beUI",
         "previewGroup": "forms"
       },
       "dependencies": ["cmdk", "radix-ui", "lucide-react"],
@@ -532,8 +498,6 @@
       "type": "registry:ui",
       "categories": ["forms"],
       "meta": {
-        "referenceUrl": "https://beui.dev/components/motion/multi-select",
-        "referenceName": "beUI",
         "previewGroup": "forms"
       },
       "dependencies": ["cmdk", "radix-ui", "lucide-react"],
@@ -560,8 +524,6 @@
       "type": "registry:ui",
       "categories": ["forms", "motion"],
       "meta": {
-        "referenceUrl": "https://beui.dev/components/motion/radio",
-        "referenceName": "beUI",
         "previewGroup": "forms"
       },
       "files": [
@@ -579,8 +541,6 @@
       "type": "registry:ui",
       "categories": ["forms"],
       "meta": {
-        "referenceUrl": "https://beui.dev/components/motion/date-range-picker",
-        "referenceName": "beUI",
         "previewGroup": "forms"
       },
       "files": [
@@ -602,8 +562,6 @@
       "type": "registry:ui",
       "categories": ["forms"],
       "meta": {
-        "referenceUrl": "https://beui.dev/components/blocks/file-upload",
-        "referenceName": "beUI",
         "previewGroup": "forms"
       },
       "dependencies": ["lucide-react"],
@@ -622,8 +580,6 @@
       "type": "registry:block",
       "categories": ["data"],
       "meta": {
-        "referenceUrl": "https://beui.dev/components/motion/table",
-        "referenceName": "beUI",
         "previewGroup": "dashboard"
       },
       "dependencies": ["lucide-react"],
@@ -642,8 +598,6 @@
       "type": "registry:ui",
       "categories": ["data"],
       "meta": {
-        "referenceUrl": "https://beui.dev/components/motion/card",
-        "referenceName": "beUI",
         "previewGroup": "dashboard"
       },
       "files": [
@@ -661,8 +615,6 @@
       "type": "registry:ui",
       "categories": ["data"],
       "meta": {
-        "referenceUrl": "https://beui.dev/charts/sparkline",
-        "referenceName": "beUI",
         "previewGroup": "dashboard"
       },
       "files": [
@@ -680,8 +632,6 @@
       "type": "registry:ui",
       "categories": ["data", "motion"],
       "meta": {
-        "referenceUrl": "https://beui.dev/charts/bar-chart",
-        "referenceName": "beUI",
         "previewGroup": "dashboard"
       },
       "files": [
@@ -699,8 +649,6 @@
       "type": "registry:ui",
       "categories": ["data"],
       "meta": {
-        "referenceUrl": "https://beui.dev/charts/donut-chart",
-        "referenceName": "beUI",
         "previewGroup": "dashboard"
       },
       "files": [
@@ -718,8 +666,6 @@
       "type": "registry:ui",
       "categories": ["data"],
       "meta": {
-        "referenceUrl": "https://beui.dev/components/motion/file-tree",
-        "referenceName": "beUI",
         "previewGroup": "dashboard"
       },
       "dependencies": ["lucide-react"],
@@ -738,8 +684,6 @@
       "type": "registry:ui",
       "categories": ["data"],
       "meta": {
-        "referenceUrl": "https://beui.dev/components/motion/timeline",
-        "referenceName": "beUI",
         "previewGroup": "dashboard"
       },
       "files": [
@@ -757,8 +701,6 @@
       "type": "registry:ui",
       "categories": ["data", "motion"],
       "meta": {
-        "referenceUrl": "https://beui.dev/components/motion/sortable-stack",
-        "referenceName": "beUI",
         "previewGroup": "dashboard"
       },
       "dependencies": ["lucide-react", "motion"],
@@ -777,8 +719,6 @@
       "type": "registry:ui",
       "categories": ["navigation"],
       "meta": {
-        "referenceUrl": "https://beui.dev/components/motion/dropdown-menu",
-        "referenceName": "beUI",
         "previewGroup": "actions"
       },
       "dependencies": ["lucide-react", "radix-ui"],
@@ -801,8 +741,6 @@
       "type": "registry:ui",
       "categories": ["navigation"],
       "meta": {
-        "referenceUrl": "https://beui.dev/components/motion/popover",
-        "referenceName": "beUI",
         "previewGroup": "actions"
       },
       "dependencies": ["lucide-react", "radix-ui"],
@@ -821,12 +759,10 @@
     {
       "name": "help-tooltip",
       "title": "Help tooltip",
-      "description": "Explain a short term or icon on hover or keyboard focus.",
+      "description": "Explain a short term or icon on hover, keyboard focus, or tap.",
       "type": "registry:ui",
       "categories": ["navigation"],
       "meta": {
-        "referenceUrl": "https://beui.dev/components/motion/tooltip",
-        "referenceName": "beUI",
         "previewGroup": "actions"
       },
       "dependencies": ["radix-ui"],
@@ -849,8 +785,6 @@
       "type": "registry:block",
       "categories": ["navigation"],
       "meta": {
-        "referenceUrl": "https://beui.dev/components/blocks/command-palette",
-        "referenceName": "beUI",
         "previewGroup": "actions"
       },
       "dependencies": ["cmdk", "radix-ui", "lucide-react"],
@@ -873,8 +807,6 @@
       "type": "registry:block",
       "categories": ["navigation", "motion"],
       "meta": {
-        "referenceUrl": "https://beui.dev/components/motion/drawer",
-        "referenceName": "beUI",
         "previewGroup": "actions"
       },
       "dependencies": ["lucide-react", "radix-ui", "motion"],
@@ -897,8 +829,6 @@
       "type": "registry:ui",
       "categories": ["navigation", "motion"],
       "meta": {
-        "referenceUrl": "https://beui.dev/components/motion/center-morph-modal",
-        "referenceName": "beUI",
         "previewGroup": "actions"
       },
       "dependencies": ["radix-ui", "motion"],
@@ -921,8 +851,6 @@
       "type": "registry:ui",
       "categories": ["navigation", "motion"],
       "meta": {
-        "referenceUrl": "https://beui.dev/components/motion/animated-sidebar",
-        "referenceName": "beUI",
         "previewGroup": "actions"
       },
       "dependencies": ["lucide-react", "motion"],
@@ -945,8 +873,6 @@
       "type": "registry:ui",
       "categories": ["navigation", "motion"],
       "meta": {
-        "referenceUrl": "https://beui.dev/components/blocks/expandable-action-bar",
-        "referenceName": "beUI",
         "previewGroup": "actions"
       },
       "dependencies": ["lucide-react", "motion"],
@@ -969,8 +895,6 @@
       "type": "registry:ui",
       "categories": ["navigation", "motion"],
       "meta": {
-        "referenceUrl": "https://beui.dev/components/motion/theme-toggle",
-        "referenceName": "beUI",
         "previewGroup": "actions"
       },
       "dependencies": ["lucide-react", "motion"],
@@ -989,12 +913,10 @@
     {
       "name": "toast-stack",
       "title": "Toast stack",
-      "description": "Stack short confirmations from the app with dismissal and optional Undo.",
+      "description": "Offer Undo after an action whose result is out of view, with dismissal.",
       "type": "registry:block",
       "categories": ["feedback"],
       "meta": {
-        "referenceUrl": "https://beui.dev/components/motion/animated-toast-stack",
-        "referenceName": "beUI",
         "previewGroup": "actions"
       },
       "dependencies": ["lucide-react", "radix-ui"],
@@ -1017,8 +939,6 @@
       "type": "registry:block",
       "categories": ["feedback"],
       "meta": {
-        "referenceUrl": "https://beui.dev/components/blocks/notification-stack",
-        "referenceName": "beUI",
         "previewGroup": "actions"
       },
       "dependencies": ["lucide-react", "radix-ui"],
@@ -1041,8 +961,6 @@
       "type": "registry:block",
       "categories": ["forms", "motion"],
       "meta": {
-        "referenceUrl": "https://reactbits.dev/components/stepper",
-        "referenceName": "React Bits",
         "previewGroup": "forms"
       },
       "dependencies": ["motion"],
@@ -1065,8 +983,6 @@
       "type": "registry:ui",
       "categories": ["data", "motion"],
       "meta": {
-        "referenceUrl": "https://reactbits.dev/components/animated-list",
-        "referenceName": "React Bits",
         "previewGroup": "dashboard"
       },
       "dependencies": ["motion"],
@@ -1085,8 +1001,6 @@
       "type": "registry:ui",
       "categories": ["feedback"],
       "meta": {
-        "referenceUrl": "https://opensourceui.in/components/copy-button",
-        "referenceName": "Opensource UI",
         "previewGroup": "actions"
       },
       "dependencies": ["lucide-react"],
@@ -1109,8 +1023,6 @@
       "type": "registry:ui",
       "categories": ["navigation"],
       "meta": {
-        "referenceUrl": "https://opensourceui.in/components/keyboard-shortcuts",
-        "referenceName": "Opensource UI",
         "previewGroup": "actions"
       },
       "files": [
@@ -1128,8 +1040,6 @@
       "type": "registry:ui",
       "categories": ["forms"],
       "meta": {
-        "referenceUrl": "https://opensourceui.in/components/password-field-input",
-        "referenceName": "Opensource UI",
         "previewGroup": "forms"
       },
       "dependencies": ["lucide-react"],
@@ -1152,9 +1062,7 @@
       "type": "registry:block",
       "categories": ["feedback"],
       "meta": {
-        "referenceUrl": "https://great-ui.com/components/deployment-checklist",
-        "referenceName": "Great UI",
-        "previewGroup": "great-ui",
+        "previewGroup": "transitions",
         "keywords": [
           "pipeline",
           "job progress",
@@ -1181,9 +1089,7 @@
       "type": "registry:block",
       "categories": ["data"],
       "meta": {
-        "referenceUrl": "https://great-ui.com/components/revision-timeline",
-        "referenceName": "Great UI",
-        "previewGroup": "great-ui",
+        "previewGroup": "transitions",
         "keywords": [
           "audit log",
           "version history",
@@ -1206,9 +1112,7 @@
       "type": "registry:ui",
       "categories": ["feedback", "motion"],
       "meta": {
-        "referenceName": "shadcn/ui",
-        "referenceUrl": "https://ui.shadcn.com/docs/components/radix/skeleton",
-        "previewGroup": "shadcn",
+        "previewGroup": "core",
         "keywords": ["loading", "placeholder", "table skeleton", "layout shift"]
       },
       "dependencies": ["tailwind-merge"],
@@ -1227,9 +1131,7 @@
       "type": "registry:ui",
       "categories": ["feedback", "motion"],
       "meta": {
-        "referenceName": "shadcn/ui",
-        "referenceUrl": "https://ui.shadcn.com/docs/components/radix/progress",
-        "previewGroup": "shadcn",
+        "previewGroup": "core",
         "keywords": [
           "determinate",
           "percentage",
@@ -1253,9 +1155,7 @@
       "type": "registry:ui",
       "categories": ["navigation"],
       "meta": {
-        "referenceName": "shadcn/ui",
-        "referenceUrl": "https://ui.shadcn.com/docs/components/radix/resizable",
-        "previewGroup": "shadcn",
+        "previewGroup": "core",
         "keywords": [
           "split pane",
           "record inspector",
@@ -1283,9 +1183,7 @@
       "type": "registry:ui",
       "categories": ["forms"],
       "meta": {
-        "referenceName": "shadcn/ui",
-        "referenceUrl": "https://ui.shadcn.com/docs/components/radix/toggle-group",
-        "previewGroup": "shadcn",
+        "previewGroup": "core",
         "keywords": ["filter chips", "multi pick", "pressed", "toolbar"]
       },
       "dependencies": ["radix-ui", "lucide-react"],
@@ -1304,9 +1202,7 @@
       "type": "registry:ui",
       "categories": ["feedback", "motion"],
       "meta": {
-        "referenceUrl": "https://libraries.dev/orbs",
-        "referenceName": "Libraries.dev",
-        "previewGroup": "libraries-dev",
+        "previewGroup": "effects",
         "keywords": [
           "thinking orbs",
           "AI assistant",

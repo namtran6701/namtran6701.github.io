@@ -18,9 +18,7 @@
     }
   ],
   "meta": {
-    "referenceName": "shadcn/ui",
-    "referenceUrl": "https://ui.shadcn.com/docs/components/radix/toggle-group",
-    "previewGroup": "shadcn",
+    "previewGroup": "core",
     "keywords": [
       "filter chips",
       "multi pick",

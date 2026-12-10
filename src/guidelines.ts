@@ -242,8 +242,9 @@ export const guidelines: Record<string, Guideline> = {
     use: [
       "Use for short supplementary context, such as how a metric is calculated.",
     ],
-    states: ["Idle", "Hover", "Focus", "Dismissed"],
+    states: ["Idle", "Hover", "Focus", "Tapped open", "Dismissed"],
     a11y: [
+      "Opens on hover and keyboard focus, and on touch a tap toggles it; tapping outside or pressing Escape closes it.",
       "Critical instructions belong in the interface. Keep the tooltip brief and free of interactive controls.",
     ],
   },
@@ -296,7 +297,10 @@ export const guidelines: Record<string, Guideline> = {
     ],
   },
   "toast-stack": {
-    use: ["Use to confirm a recent action or provide a short-lived Undo."],
+    use: [
+      "Use only to offer Undo after an action whose result is out of view, such as archiving or moving an item.",
+      "Don't use it to confirm a change people can already see; show that in place instead.",
+    ],
     states: ["Stacked", "Paused", "Action", "Dismissed"],
     a11y: [
       "Toasts remain for at least five seconds and pause on hover or focus. Important errors need persistent feedback.",

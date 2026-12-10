@@ -1,6 +1,5 @@
 "use client";
 
-// Inspired by https://beui.dev/components/motion/range-slider
 import type { InputHTMLAttributes } from "react";
 import { twMerge } from "tailwind-merge";
 

@@ -1,6 +1,5 @@
 "use client";
 
-// Inspired by https://beui.dev/components/motion/avatar-group
 import { motion, useReducedMotion } from "motion/react";
 import { useId, useState } from "react";
 import { twMerge } from "tailwind-merge";

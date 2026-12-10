@@ -92,7 +92,7 @@ function RevisionsPreview() {
   );
 }
 
-export const greatUiPreviews: Record<string, ReactNode> = {
+export const transitionPreviews: Record<string, ReactNode> = {
   "deployment-checklist": <DeploymentPreview />,
   "revision-history": <RevisionsPreview />,
 };

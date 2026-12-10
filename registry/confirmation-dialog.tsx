@@ -33,7 +33,7 @@ export function ConfirmationDialog({
             initial={reduce ? false : { scale: 0.96, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.3, ease: "easeOut" }}
-            className="grid gap-3 rounded-[1.25rem] border border-separator bg-surface p-4 text-label shadow-xl sm:p-6"
+            className="grid gap-3 rounded-[26px] border border-separator bg-surface p-4 text-label shadow-xl sm:p-6"
           >
             <AlertDialog.Title className="text-xl/6 font-semibold wrap-anywhere">
               {title}

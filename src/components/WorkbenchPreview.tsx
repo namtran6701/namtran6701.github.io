@@ -13,18 +13,20 @@ const previews = {
     const { appActionPreviews } = await import("./AppActionPreviews");
     return { default: ({ name }: { name: string }) => appActionPreviews[name] };
   }),
-  "great-ui": lazy(async () => {
-    const { greatUiPreviews } = await import("./GreatUiPreviews");
-    return { default: ({ name }: { name: string }) => greatUiPreviews[name] };
-  }),
-  shadcn: lazy(async () => {
-    const { shadcnPreviews } = await import("./ShadcnPreviews");
-    return { default: ({ name }: { name: string }) => shadcnPreviews[name] };
-  }),
-  "libraries-dev": lazy(async () => {
-    const { librariesDevPreviews } = await import("./LibrariesDevPreviews");
+  transitions: lazy(async () => {
+    const { transitionPreviews } = await import("./TransitionPreviews");
     return {
-      default: ({ name }: { name: string }) => librariesDevPreviews[name],
+      default: ({ name }: { name: string }) => transitionPreviews[name],
+    };
+  }),
+  core: lazy(async () => {
+    const { corePreviews } = await import("./CorePreviews");
+    return { default: ({ name }: { name: string }) => corePreviews[name] };
+  }),
+  effects: lazy(async () => {
+    const { effectPreviews } = await import("./EffectPreviews");
+    return {
+      default: ({ name }: { name: string }) => effectPreviews[name],
     };
   }),
 };

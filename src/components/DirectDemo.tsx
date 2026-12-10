@@ -6,17 +6,17 @@ import {
   type ComponentType,
   type ReactNode,
 } from "react";
-import { DemoPortalContext } from "../../publisher-demos/framework-shims";
+import { DemoPortalContext } from "../../collection/framework-shims";
 import type { CatalogItem } from "../catalog";
 
 const modules = import.meta.glob<{ default: ComponentType }>(
-  "../../publisher-demos/{vendor,original}/*/entries/*.tsx",
+  "../../collection/library/*/entries/*.tsx",
 );
 
 const demos = new Map<string, ComponentType>(
   Object.entries(modules).map(([path, load]) => {
-    const [, source, slug] = path.match(/\/([^/]+)\/entries\/([^/]+)\.tsx$/)!;
-    return [`${source}:${slug}`, lazy(load)] as const;
+    const [, slug] = path.match(/\/entries\/([^/]+)\.tsx$/)!;
+    return [slug, lazy(load)] as const;
   }),
 );
 
@@ -39,18 +39,18 @@ class DemoBoundary extends Component<{
   }
 }
 
-export function DirectPublisherDemo({ item }: { item: CatalogItem }) {
+export function DirectDemo({ item }: { item: CatalogItem }) {
   const [host, setHost] = useState<HTMLDivElement | null>(null);
   const Demo = demos.get(item.name);
-  const publisher = item.publisher;
-  if (!Demo || !publisher) return null;
+  const entry = item.collection;
+  if (!Demo || !entry) return null;
 
   return (
     <div
       ref={setHost}
-      className={`publisher-demo${publisher.source === "shadcn-ui" ? " style-rhea" : ""}`}
-      data-demo-source={publisher.source}
-      data-demo-kind={publisher.kind}
+      className={`collection-demo${entry.pack === "core" ? " style-rhea" : ""}`}
+      data-demo-pack={entry.pack}
+      data-demo-kind={entry.kind}
       aria-label={`${item.title} live demo`}
       onClickCapture={(event) => {
         // Example links should not navigate the collection.
@@ -63,13 +63,7 @@ export function DirectPublisherDemo({ item }: { item: CatalogItem }) {
       }}
     >
       <DemoPortalContext.Provider value={host}>
-        <DemoBoundary
-          fallback={
-            <p role="status">
-              Preview unavailable here. You can open the publisher demo.
-            </p>
-          }
-        >
+        <DemoBoundary fallback={<p role="status">Preview unavailable here.</p>}>
           <Suspense fallback={<p role="status">Loading preview…</p>}>
             {host && <Demo />}
           </Suspense>

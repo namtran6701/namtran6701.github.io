@@ -1,6 +1,5 @@
 "use client";
 
-// Inspired by https://beui.dev/components/motion/animated-badge
 import { CheckCircle2, Circle, CircleAlert, Clock, Info } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { twMerge } from "tailwind-merge";

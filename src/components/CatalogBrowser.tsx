@@ -26,7 +26,7 @@ import {
   type CatalogItem,
   type CatalogLocation,
 } from "../catalog";
-import { LivePreviewCard } from "./PublisherPreview";
+import { LivePreviewCard } from "./CollectionPreview";
 
 const previewLimit = 3;
 const pageSize = 24;
@@ -226,7 +226,7 @@ export function CatalogBrowser({
                 className="catalog-reset"
                 onClick={() => change(defaultFilters)}
               >
-                Clear filters
+                Clear Filters
               </button>
             )}
           </div>
@@ -264,7 +264,7 @@ export function CatalogBrowser({
                       <div className="design-grid">
                         {items.map((item) => (
                           <article key={item.name} className="design-card">
-                            {item.publisher ? (
+                            {item.collection ? (
                               <LivePreviewCard item={item} />
                             ) : (
                               <div
@@ -290,9 +290,9 @@ export function CatalogBrowser({
                                   <ArrowUpRight size={17} aria-hidden="true" />
                                 </a>
                               </h3>
-                              {(item.description || item.publisher?.topic) && (
+                              {(item.description || item.collection?.topic) && (
                                 <p>
-                                  {item.description || item.publisher?.topic}
+                                  {item.description || item.collection?.topic}
                                 </p>
                               )}
                             </div>
@@ -313,7 +313,7 @@ export function CatalogBrowser({
                               <div className="catalog-row-title">
                                 <h3>{item.title}</h3>
                                 <p id={item.name + "-summary"}>
-                                  {item.description || item.publisher?.topic}
+                                  {item.description || item.collection?.topic}
                                 </p>
                               </div>
                               <span className="catalog-meta">

@@ -282,7 +282,7 @@ export function BadgePreview() {
           setStatusIndex((current) => (current + 1) % statuses.length)
         }
       >
-        Next status
+        Next Status
       </NamButton>
     </PreviewSurface>
   );
@@ -359,7 +359,7 @@ export function LoaderPreview() {
         disabled={phase === "working"}
         onClick={() => setPhase("working")}
       >
-        Run export
+        Run Export
       </NamButton>
     </PreviewSurface>
   );

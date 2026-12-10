@@ -1,6 +1,5 @@
 "use client";
 
-// Inspired by https://beui.dev/components/motion/color-selector
 import { LayoutGroup, motion, useReducedMotion } from "motion/react";
 import { useId } from "react";
 import { twMerge } from "tailwind-merge";

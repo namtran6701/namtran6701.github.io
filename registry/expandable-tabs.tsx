@@ -1,6 +1,5 @@
 "use client";
 
-// Inspired by https://beui.dev/components/blocks/expandable-tabs
 import { motion, useReducedMotion } from "motion/react";
 import {
   useCallback,

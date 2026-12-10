@@ -17,9 +17,7 @@
     }
   ],
   "meta": {
-    "referenceUrl": "https://great-ui.com/components/deployment-checklist",
-    "referenceName": "Great UI",
-    "previewGroup": "great-ui",
+    "previewGroup": "transitions",
     "keywords": [
       "pipeline",
       "job progress",

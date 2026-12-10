@@ -18,9 +18,7 @@
     }
   ],
   "meta": {
-    "referenceName": "shadcn/ui",
-    "referenceUrl": "https://ui.shadcn.com/docs/components/radix/progress",
-    "previewGroup": "shadcn",
+    "previewGroup": "core",
     "keywords": [
       "determinate",
       "percentage",

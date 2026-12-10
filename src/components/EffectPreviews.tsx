@@ -38,6 +38,6 @@ function AgentStatusPreview() {
   );
 }
 
-export const librariesDevPreviews: Record<string, ReactNode> = {
+export const effectPreviews: Record<string, ReactNode> = {
   "agent-status": <AgentStatusPreview />,
 };

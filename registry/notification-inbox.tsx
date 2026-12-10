@@ -54,7 +54,7 @@ export function NotificationInbox({
               onClick={onReadAll}
               className={actionClass}
             >
-              Mark all read
+              Mark All Read
             </button>
           </div>
           {items.length ? (

@@ -15,12 +15,14 @@ Charts, KPI tiles, tables, and dashboards. Builds on [foundations.md](foundation
 ## KPI tiles
 
 - A number never stands alone. Pair it with its context: change vs the previous period, vs target, or a sparkline of the trend.
-- Show the change as an arrow plus a signed value ("▲ 12% vs last month"). Color it `success` or `destructive` only when up or down is clearly good or bad; otherwise keep it `secondary-label`.
+- Show the change as an arrow plus a signed value ("▲ 12% vs last month"). Color it by direction (green up, red down, as in Stocks) when direction is the point; flip the meaning for locales where red means up, such as China. Otherwise keep it `secondary-label`.
 - The label sits above the number in Footnote, front-loaded ("Revenue, this month"). Definitions go in a tooltip on the label.
 - Value uses Large Title (or Display for a single hero number) with `tabular-nums`. Keep tiles in a row the same height.
 
 ✅ Do: "Returns rate **4.2%** ▼ 0.8 pts vs Q2".
-❌ Don't: a gauge or donut for a single percentage, or a colored delta pill on every tile.
+- A bounded value (storage used, quota, progress toward a goal) may use a capacity gauge or ring, labeled with its current value and both ends of the range. Never reuse Activity-ring styling for unrelated data.
+
+❌ Don't: a gauge or donut for an unbounded number, or a colored delta pill on every tile.
 
 ## Choosing a chart
 
@@ -30,7 +32,7 @@ Pick by the relationship you're showing, not by variety.
 |---|---|---|
 | Change over time | Line; column for few periods; sparkline inline | Area stacks with many series |
 | Ranking or comparison | Horizontal bar, sorted | Unsorted bars, radar |
-| Part of a whole | Stacked bar (100%), or a single bar split in 2–4 parts | Pie, donut, treemap with tiny slices |
+| Part of a whole | One segmented capsule bar with narrow gaps between segments and a legend below (Storage); pie or donut for casual reading with 2–5 parts | Pie or donut with more than 7 parts, or when precision matters; treemap with tiny slices |
 | Distribution | Histogram, box or dot plot | Averages alone |
 | Relationship | Scatter, with the trend line if it matters | Dual-axis lines |
 | Gap or deviation | Diverging bar, dumbbell | Two side-by-side charts |
@@ -38,8 +40,11 @@ Pick by the relationship you're showing, not by variety.
 | Values by place | Choropleth of normalized values; sorted bar when geography isn't the point | Raw counts on a map, bubble maps for rates |
 | Exact values | Table | A chart with every value labeled |
 
-- This table is the floor, not the goal. Start from the elevated form in [Make it visual](#make-it-visual) and fall back to the plain bar or line only when the elevated one reads slower.
-- Never: pies, donuts, gauges, 3D, or radar charts.
+- Prefer these common forms, as Apple does. A novel form from [Make it visual](#make-it-visual) only when it's central to the view.
+- If the data doesn't need conveying or analyzing, use a sortable, searchable table instead of a chart.
+- Pie or donut: 2–5 parts (7 at most), largest first, "Other" last, small gaps between slices; switch to a horizontal bar when precision matters.
+- Gauge: one value in a bounded range, with the current value and both ends labeled.
+- 3D only when the shape of spatial data matters more than exact values, and people can interact with it. Never radar charts.
 - Horizontal bars when labels are long or there are more than about 7 categories.
 - Small multiples beat one chart with more than 4 series.
 - Likert: one style per deck, the same answer order and colors on every question, and the base shown.
@@ -47,10 +52,9 @@ Pick by the relationship you're showing, not by variety.
 
 ## Make it visual
 
-A default chart is the failure mode. Ask what would make the finding felt, not just read, then pick the form that does it.
+Apple prefers common chart types: a bar, line, point, or range chart styled well is the default, not a failure. A novel form is allowed only when it's central to the view, taught with a short "how to read" cue, and passes the five-second test.
 
-- Every view gets one hero chart in an elevated form. Supporting charts can stay plain, but styled with the polish below.
-- At most two unusual forms per view, so the page still reads as one system.
+- At most one novel form per view, so the page still reads as one system. Supporting charts stay common.
 
 | Instead of | Try | When it wins |
 |---|---|---|
@@ -66,17 +70,17 @@ A default chart is the failure mode. Ask what would make the finding felt, not j
 | KPI tile | Big-number hero with sparkline and context line | One number carries the whole view |
 
 **Polish that makes any chart look designed**
-- The title is the takeaway with its 1–3 key words emphasized (see key phrase emphasis in [foundations](foundations.md)). Make it larger than feels safe.
+- Interactive charts lead with the summary header (see [Apple-style chart anatomy](#apple-style-chart-anatomy)); the takeaway is a plain sentence with numbers ("Up 12%, totaling 1,234"). Report charts use a takeaway title in Title 3.
 - Strong contrast between the hero mark (`chart-1`, full saturation) and everything else (`chart-muted`, light). The contrast is what makes it look intentional.
 - Category labels get an icon from the one icon family, or the brand logo for brands.
 - Value labels sit on or at the end of the mark, in the mark's color; the hero value is bold and larger.
 - No chart chrome: no box, no background, minimal axes. Let the chart use the full width of its container.
-- Lines get rounded caps and an end dot with the label; bars get value labels instead of an axis when there are 12 or fewer.
+- Lines get rounded caps and an end dot with the label. Interactive charts keep a light trailing axis and reveal exact values by scrubbing; static previews drop axes and labels. Value labels instead of an axis are for reports and video only.
 - An on-topic photo or illustration of the subject may sit beside the hero chart, never behind the data.
 - Charts build in their reading order (axes, context, hero last), per [Motion](#motion).
 
 **Guardrails**
-- Five-second test: the elevated form reads as fast as the plain one, or it goes.
+- Five-second test: the novel form reads as fast as the common one, or it goes.
 - Unfamiliar forms (beeswarm, bump, sankey) get a one-line "how to read" tooltip on the title.
 - No pure decoration: every shape, icon, and color maps to data or identity.
 - The [honesty check](#honesty-check) applies in full.
@@ -91,7 +95,7 @@ A default chart is the failure mode. Ask what would make the finding felt, not j
 - The title states the takeaway, not the dataset: "Returns fell 18% after the policy change", not "Returns by month". The subtitle carries units and period.
 - Highlight what matters, mute the rest: the key series in `chart-1`, context series in `chart-muted`.
 - Annotate the moment that explains the shape (launch, price change, outage) directly on the chart with a short label.
-- Label series at the end of the line instead of a legend. Use a legend only when direct labels collide.
+- Label line series at the end of the line instead of a legend, unless direct labels collide. Stacked and segmented composition charts get a legend below, as Swift Charts does.
 - Show the target or benchmark as a thin reference line with a label, not a second series.
 
 ## Apple-style chart anatomy
@@ -100,7 +104,7 @@ Model interactive charts on Health, Fitness, Stocks, and Screen Time.
 
 - **Summary header above the plot:** label in Footnote `secondary-label` ("Daily average"), the value in Large Title with its unit smaller in `secondary-label` ("7,432 steps"), and the range in Footnote ("Nov 1–7, 2026"). The header replaces a chart title on dashboards; the takeaway goes in the header label or a line below.
 - **Scrubbing:** the whole plot area is the hit target. Dragging or hovering shows a thin vertical rule at the nearest value and swaps the header to that value and date. Leaving restores the summary.
-- **Average and target:** a 1px dashed rule in `secondary-label` with a short label at its end ("Avg"), not a second series.
+- **Average and target:** a rule with a short label at its end ("Avg"), not a second series. Health and Screen Time appear to draw it as a 1px dashed line in `secondary-label` (observed, verify on device); Apple's only documented example is a solid 3px rule with a headline label.
 - **Time range control:** a segmented control above the header (D, W, M, 6M, Y) when the range is the main way people explore.
 - **Highlighted bar:** the selected or current bar in the series color, the others in the same hue at about 30% opacity.
 - **Screen readers:** each chart has a title and a short summary of its trend and extremes, and each mark (or group) has an accessible label with value, unit, and period.
@@ -120,8 +124,8 @@ Model interactive charts on Health, Fitness, Stocks, and Screen Time.
 
 ## Chart marks
 
-- Bar charts start at zero. Line charts may start elsewhere when the change is the point, and say so in the axis.
-- Gridlines are faint `separator` and horizontal only; drop them when values are labeled. No chart borders or backgrounds.
+- Axis ranges follow Apple: fixed when the bounds mean something (battery, 0–100%), dynamic when values vary (step counts). Bars start at zero; ranges and points may start elsewhere when zero hides the story.
+- About four faint horizontal gridlines in `separator` at familiar steps (0, 5, 10), plus faint vertical gridlines at period boundaries (7-day steps, month or quarter starts). No chart borders or backgrounds.
 - Value axis labels sit on the trailing (right) edge, as in Health and Stocks; time runs along the bottom with sparse labels (first, middle, last, or each period start).
 - Axis text is Caption in `secondary-label`. Remove axis titles that repeat the subtitle.
 - Bars: rounded data end (4px radius, or half the bar width when narrower), square at the baseline; gaps about 30–50% of bar width. Lines: 2px, 2.5px for the highlighted series. Points only where values are read.
@@ -133,28 +137,31 @@ Model interactive charts on Health, Fitness, Stocks, and Screen Time.
 - Pick the date range for the question, not for the trend. If a longer range changes the story, show it.
 - Use per capita, percent, or indexed values when groups differ in size. Raw counts only when the total itself is the point.
 - Ink matches value: no area or bubble scaling for one-dimensional data, no cropped bar baselines.
-- Every chart has a source line: "Source: [org], [dataset], [period]".
+- Reports, decks, and published analysis carry a source line: "Source: [org], [dataset], [period]". Product charts of a person's own data carry none, as in Apple's apps.
 - Normalized or indexed data says so in the subtitle ("Index, Jan 2025 = 100").
 
 ## Series colors
 
-Status colors (`success`, `destructive`, `warning`, `info`) mean status only. Charts get their own tokens, used in this order.
+Charts get their own tokens, used in this order for categories with no inherent color.
 
 | Token | Light | Dark |
 |---|---|---|
-| `chart-1` | #1e6ef4 | #0091ff |
-| `chart-2` | #c55300 | #ff9230 |
-| `chart-3` | #008198 | #00d2e0 |
-| `chart-4` | #b02fc2 | #db34f2 |
-| `chart-5` | #e7124d | #ff375f |
-| `chart-6` | #a16a00 | #ffd600 |
+| `chart-1` | #0088ff | #0091ff |
+| `chart-2` | #ff8d28 | #ff9230 |
+| `chart-3` | #00c3d0 | #00d2e0 |
+| `chart-4` | #cb30e0 | #db34f2 |
+| `chart-5` | #ff2d55 | #ff375f |
+| `chart-6` | #ffcc00 | #ffd600 |
 | `chart-muted` | #8e8e93 | #8e8e93 |
 
-- Values are Apple system colors in this order: blue, orange, teal, purple, pink, yellow. Light mode uses Apple's increased-contrast variants because the defaults (orange, teal, yellow) fall under 3:1 on white; dark mode uses the defaults.
-- All series colors reach 3:1 against `surface` in their mode.
-- One series: `chart-1` only. More than 6 series: group the tail into "Other" or use small multiples.
+- Values are Apple's 2025 system colors in their default appearance, in this order: blue, orange, teal, purple, pink, yellow.
+- Apple also colors by meaning, and those uses come first when they apply:
+  - **Direction:** green up, red down (Stocks), flipped for locales where red means up.
+  - **Domain:** a category with a fixed color keeps it everywhere (each Health category, the Activity rings).
+  - **Intensity:** a multi-hue scale when it communicates purpose, such as cold blue to hot red for temperature.
+- One series: `chart-1` only. More than 6 series: group the tail into "Other", use small multiples, or color the top 3 and gray the rest (Screen Time).
 - A category keeps its color across every chart on the page.
-- Sequential data (heatmaps, choropleths): one hue from a light tint to `chart-1`. Diverging data: `chart-2` and `chart-1` through a neutral gray midpoint, centered on a meaningful value (zero, target, average).
+- Sequential data (heatmaps, choropleths): one hue from a light tint to `chart-1`, unless a semantic multi-hue scale fits. Diverging data: `chart-2` and `chart-1` through a neutral gray midpoint, centered on a meaningful value (zero, target, average).
 - Brand colors replace these values, never the roles or the rules.
 - Never rely on color alone: pair it with direct labels, position, or pattern.
 
@@ -164,7 +171,7 @@ Status colors (`success`, `destructive`, `warning`, `info`) mean status only. Ch
 - When brand colors fail that test, fall back to the Okabe-Ito palette.
 - Every chart has a text alternative that states the takeaway and key values. Dashboards offer "view as table".
 - Data points and legends are reachable by keyboard and show the same content as the hover tooltip.
-- Non-text marks (lines, bars, focus rings) reach 3:1 against their background (WCAG 1.4.11).
+- Series that are hard to tell apart by color also differ by point shape (circle, diamond, square) or get direct labels.
 
 ## Tables
 
@@ -215,8 +222,14 @@ Never call a chart done from the code. Open it in the browser (or render the fra
 
 ## Motion
 
-- Charts draw in once on load (600–900ms), and animate between states when filters change so people track what moved.
-- No looping, counting-up numbers, or animation on scroll. Reduced motion shows the final chart.
+- Charts draw in once on load with the smooth spring (0.5s, no bounce), and animate between states when filters change so people track what moved. Pair every animated change with a non-animated signal, such as a live-region announcement.
+- No looping or animation on scroll. Reduced motion cross-fades to the final chart.
+- Numbers may count up or roll to a new value (the `number-ticker` registry item):
+  - Count up once on load with the smooth spring, landing exactly on the sourced value with its final formatting. Never overshoot or loop.
+  - Use it only on the one or two hero numbers in a view; every other number is static.
+  - When a value changes (a filter or live update), roll to the new value instead of counting from zero.
+  - Reserve the final width with `tabular-nums` so nothing shifts, and keep the real value available to screen readers.
+  - Reduced motion shows the final value immediately.
 
 ## Charts in video
 
@@ -231,4 +244,4 @@ Same rules as above, adapted to a timeline the viewer can't pause or hover. Vide
 - Bars grow from the baseline; lines draw left to right. Don't fly, spin, or bounce elements in, and keep the camera locked while the chart builds.
 - Size for the smallest screen it plays on: on a 1080px-wide vertical frame, axis text at least 28px, value labels at least 36px, title at least 56px. Keep everything inside the platform safe zone.
 - Show at most 8 bars or 3 lines. Round values to what is spoken ("about 40%" on screen reads 40%, not 39.7%).
-- Values that count up must stop exactly on the verified number, on its word. Otherwise no count-ups (Motion rule above).
+- Values that count up must stop exactly on the verified number, on its word (Motion rule above).

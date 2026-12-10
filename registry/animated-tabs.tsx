@@ -1,6 +1,5 @@
 "use client";
 
-// Inspired by https://beui.dev/components/motion/tabs
 import { LayoutGroup, motion, useReducedMotion } from "motion/react";
 import { useId, useState, type KeyboardEvent, type ReactNode } from "react";
 import { twMerge } from "tailwind-merge";

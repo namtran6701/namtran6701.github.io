@@ -1,5 +1,4 @@
 "use client";
-// beui.dev/components/blocks/feedback-widget
 
 import { AlertCircle, MessageSquare, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";

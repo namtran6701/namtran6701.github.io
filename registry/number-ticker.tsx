@@ -1,6 +1,5 @@
 "use client";
 
-// Inspired by https://beui.dev/components/motion/number
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { twMerge } from "tailwind-merge";
 

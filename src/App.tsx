@@ -38,7 +38,7 @@ import {
 } from "./components/MotionPreviews";
 import { CopyButton } from "./components/CopyButton";
 import { CatalogBrowser } from "./components/CatalogBrowser";
-import { PublisherPreview } from "./components/PublisherPreview";
+import { CollectionPreview } from "./components/CollectionPreview";
 
 const SkillBrowser = lazy(() => import("./components/SkillBrowser"));
 import {
@@ -169,7 +169,6 @@ export default function App() {
   const [tab, setTab] = useState("Preview");
   useEffect(() => setTab("Preview"), [location.design]);
   const [guide, setGuide] = useState(false);
-  const [notice, setNotice] = useState("");
   const [dark, setDark] = useState(
     () =>
       document.documentElement.dataset.theme === "dark" ||
@@ -195,42 +194,24 @@ export default function App() {
       "number-ticker": <NumberTickerPreview />,
       "nam-button": (
         <div className="button-examples">
-          <NamButton onClick={() => setNotice("Primary button clicked")}>
-            Make it happen <ArrowUpRight size={16} aria-hidden="true" />
+          <NamButton>
+            Make It Happen <ArrowUpRight size={16} aria-hidden="true" />
           </NamButton>
           <div>
-            <NamButton
-              variant="secondary"
-              onClick={() => setNotice("Secondary button clicked")}
-            >
+            <NamButton variant="secondary">
               <Download size={16} aria-hidden="true" /> Secondary
             </NamButton>
-            <NamButton
-              variant="ghost"
-              onClick={() => setNotice("Ghost button clicked")}
-            >
-              Ghost
-            </NamButton>
-            <NamButton
-              variant="outline"
-              onClick={() => setNotice("Outline button clicked")}
-            >
-              Outline
-            </NamButton>
+            <NamButton variant="ghost">Ghost</NamButton>
+            <NamButton variant="outline">Outline</NamButton>
           </div>
           <div>
-            <NamButton
-              size="sm"
-              variant="secondary"
-              onClick={() => setNotice("Compact button clicked")}
-            >
+            <NamButton size="sm" variant="secondary">
               Compact
             </NamButton>
             <NamButton
               size="icon"
               variant="secondary"
               aria-label="Delete example"
-              onClick={() => setNotice("Icon button clicked")}
             >
               <Trash2 size={16} aria-hidden="true" />
             </NamButton>
@@ -249,13 +230,7 @@ export default function App() {
           />
         </div>
       ),
-      "empty-state": (
-        <EmptyState
-          onAction={() =>
-            setNotice("Create clicked — connect this to your own project flow.")
-          }
-        />
-      ),
+      "empty-state": <EmptyState />,
     }),
     [],
   );
@@ -370,22 +345,11 @@ export default function App() {
           </section>
         </div>
       </main>
-      {notice && (
-        <div className="toast" role="status">
-          {notice}
-          <button
-            aria-label="Dismiss notification"
-            onClick={() => setNotice("")}
-          >
-            <X size={17} />
-          </button>
-        </div>
-      )}
       {selected && (
         <Modal
           key={selected.name}
           labelledBy="design-title"
-          className={`detail-dialog${selected.publisher ? " publisher-dialog" : ""}`}
+          className={`detail-dialog${selected.collection ? " collection-dialog" : ""}`}
           onClose={closeDesign}
         >
           <div className="dialog-heading">
@@ -401,8 +365,8 @@ export default function App() {
               <X size={20} />
             </button>
           </div>
-          {selected.publisher ? (
-            <PublisherPreview item={selected} />
+          {selected.collection ? (
+            <CollectionPreview item={selected} />
           ) : (
             <>
               <p className="dialog-description">{selected.description}</p>
