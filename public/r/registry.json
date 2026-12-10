@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "nam-design-system",
-  "homepage": "https://github.com/namtran6701/Nam-Design-System",
+  "homepage": "https://github.com/namtran6701",
   "items": [
     {
       "name": "nam-theme",
