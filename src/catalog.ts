@@ -29,7 +29,7 @@ export interface CatalogItem {
 }
 
 interface PublisherDesign {
-  source: SourceId;
+  source: string;
   slug: string;
   title: string;
   url: string;
@@ -117,48 +117,6 @@ export function groupFor(item: CatalogItem) {
   );
 }
 
-export const itemTypes = [
-  { id: "all", label: "All types" },
-  { id: "components", label: "Components" },
-  { id: "blocks", label: "Blocks" },
-  { id: "charts", label: "Charts" },
-  { id: "motion", label: "Motion" },
-] as const;
-
-export const scopeOptions = [
-  { id: "all", label: "All designs" },
-  { id: "nam", label: "Nam registry" },
-  { id: "publishers", label: "Publisher designs" },
-] as const;
-
-const sourceLabels = {
-  nam: "Nam",
-  beui: "beUI",
-  "great-ui": "Great UI",
-  "react-bits": "React Bits",
-  "opensource-ui": "Opensource UI",
-  "shadcn-ui": "shadcn/ui",
-  "libraries-dev": "Libraries.dev",
-} as const;
-
-type SourceId = keyof typeof sourceLabels;
-export const sourceOptions = Object.entries(sourceLabels);
-
-export function sourceFor(item: CatalogItem): SourceId {
-  if (item.publisher) return item.publisher.source;
-  const origin =
-    item.meta?.referenceName ?? (item.meta?.referenceUrl ? "beUI" : "Nam");
-  return (
-    (Object.keys(sourceLabels) as SourceId[]).find(
-      (key) => sourceLabels[key] === origin,
-    ) ?? "nam"
-  );
-}
-
-export function sourceLabel(item: CatalogItem) {
-  return sourceLabels[sourceFor(item)];
-}
-
 export function itemType(item: CatalogItem) {
   const kind = itemKind(item);
   const labels: Record<string, string> = {
@@ -177,9 +135,6 @@ function itemKind(item: CatalogItem): string {
 const defaults = {
   q: "",
   group: "all",
-  source: "all",
-  type: "all",
-  scope: "all",
   page: "1",
   view: "grid",
   design: "",
@@ -189,26 +144,16 @@ export type CatalogLocation = typeof defaults;
 export const defaultFilters = {
   q: "",
   group: "all",
-  source: "all",
-  type: "all",
-  scope: "all",
 };
 
 function readLocation(): CatalogLocation {
   const params = new URLSearchParams(window.location.search);
   const group = params.get("group");
-  const source = params.get("source");
-  const type = params.get("type");
   const page = params.get("page") ?? defaults.page;
   return {
     q: params.get("q") ?? defaults.q,
     group:
       catalogGroups.find((entry) => entry.id === group)?.id ?? defaults.group,
-    source: sourceOptions.find(([id]) => id === source)?.[0] ?? defaults.source,
-    type: itemTypes.find((entry) => entry.id === type)?.id ?? defaults.type,
-    scope:
-      scopeOptions.find((entry) => entry.id === params.get("scope"))?.id ??
-      defaults.scope,
     page: /^\d{1,5}$/.test(page) ? page : defaults.page,
     view: params.get("view") === "list" ? "list" : defaults.view,
     design: params.get("design") ?? defaults.design,
@@ -296,14 +241,11 @@ function words(value: string) {
 export const indexCatalog = (items: CatalogItem[]) =>
   items.map((item) => ({
     item,
-    source: sourceFor(item),
-    kind: itemKind(item),
     text: words(
       [
         item.title,
         item.name,
         item.description,
-        sourceLabel(item),
         catalogGroups.find((entry) => entry.id === groupFor(item))?.label,
         item.publisher?.topic,
         item.publisher?.slug,
@@ -319,15 +261,6 @@ export function filterCatalog(
 ) {
   const terms = words(location.q);
   return searchIndex
-    .filter(({ item, source, kind, text }) => {
-      if (location.scope === "nam" && item.publisher) return false;
-      if (location.scope === "publishers" && !item.publisher) return false;
-      if (location.source !== "all" && source !== location.source) return false;
-      if (location.type === "motion") {
-        if (!item.categories?.includes("motion")) return false;
-      } else if (location.type !== "all" && location.type !== kind)
-        return false;
-      return terms.every((term) => text.includes(term));
-    })
+    .filter(({ text }) => terms.every((term) => text.includes(term)))
     .map(({ item }) => item);
 }

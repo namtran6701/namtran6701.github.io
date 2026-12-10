@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, ExternalLink, Terminal } from "lucide-react";
-import { sourceLabel, type CatalogItem } from "../catalog";
+import { Terminal } from "lucide-react";
+import type { CatalogItem } from "../catalog";
 import { CopyButton } from "./CopyButton";
 import { DirectPublisherDemo } from "./DirectPublisherDemo";
 
@@ -38,66 +38,44 @@ export function PublisherPreview({ item }: { item: CatalogItem }) {
   const publisher = item.publisher;
   if (!publisher) return null;
 
-  const { url, install, docs } = publisher;
+  const { install } = publisher;
   const command = install?.[variant];
-  const source = sourceLabel(item);
 
   return (
     <>
       <div className="publisher-preview-bar">
         <span>{publisher.topic}</span>
-        <a href={url} target="_blank" rel="noreferrer">
-          Publisher docs
-          <ExternalLink size={15} aria-hidden="true" />
-        </a>
       </div>
 
       <DirectPublisherDemo item={item} />
 
-      {(command || docs) && (
+      {command && (
         <div className="install publisher-install">
-          {command && (
-            <>
-              <h3>
-                <Terminal size={17} aria-hidden="true" /> Install from {source}
-              </h3>
-              {install && install.length > 1 && (
-                <label className="publisher-variant">
-                  Variant
-                  <select
-                    value={variant}
-                    onChange={(event) =>
-                      setVariant(Number(event.currentTarget.value))
-                    }
-                  >
-                    {install.map((value, index) => (
-                      <option key={value} value={index}>
-                        {value
-                          .split("/")
-                          .at(-1)
-                          ?.split("-")
-                          .slice(1)
-                          .join(" / ") || value}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              )}
-              <div className="command">
-                <code>{command}</code>
-                <CopyButton label="Copy install command" text={command} />
-              </div>
-            </>
+          <h3>
+            <Terminal size={17} aria-hidden="true" /> Take it to your app
+          </h3>
+          {install && install.length > 1 && (
+            <label className="publisher-variant">
+              Variant
+              <select
+                value={variant}
+                onChange={(event) =>
+                  setVariant(Number(event.currentTarget.value))
+                }
+              >
+                {install.map((value, index) => (
+                  <option key={value} value={index}>
+                    {value.split("/").at(-1)?.split("-").slice(1).join(" / ") ||
+                      value}
+                  </option>
+                ))}
+              </select>
+            </label>
           )}
-          {docs && (
-            <div className="publisher-links">
-              {Object.entries(docs).map(([label, href]) => (
-                <a key={label} href={href} target="_blank" rel="noreferrer">
-                  {label} <ArrowUpRight size={15} aria-hidden="true" />
-                </a>
-              ))}
-            </div>
-          )}
+          <div className="command">
+            <code>{command}</code>
+            <CopyButton label="Copy install command" text={command} />
+          </div>
         </div>
       )}
     </>

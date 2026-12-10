@@ -43,7 +43,7 @@ import { PublisherPreview } from "./components/PublisherPreview";
 
 const SkillBrowser = lazy(() => import("./components/SkillBrowser"));
 import {
-  sourceLabel,
+  itemType,
   useCatalogItems,
   useCatalogLocation,
   type CatalogItem,
@@ -354,8 +354,7 @@ export default function App() {
               <div>
                 <h1 id="collection-title">Component library</h1>
                 <p>
-                  Browse and preview components, dashboard layouts, and motion
-                  from the Nam registry and six public catalogs.
+                  Browse and preview components, dashboard layouts, and motion.
                 </p>
               </div>
             </header>
@@ -401,9 +400,7 @@ export default function App() {
         >
           <div className="dialog-heading">
             <div>
-              <span className="eyebrow">
-                {selected.publisher ? sourceLabel(selected) : "Nam registry"}
-              </span>
+              <span className="eyebrow">{itemType(selected)}</span>
               <h2 id="design-title">{selected.title}</h2>
             </div>
             <button
@@ -491,17 +488,6 @@ export default function App() {
                   No source found for this design. Registry files must live
                   directly in <code>registry/</code> to appear here.
                 </p>
-              )}
-              {selected.meta?.referenceUrl && (
-                <a
-                  href={selected.meta.referenceUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-lg text-sm/5 text-secondary-label underline underline-offset-4 hover:text-label"
-                >
-                  View on {selected.meta.referenceName ?? "beUI"}{" "}
-                  <ArrowUpRight size={16} aria-hidden="true" />
-                </a>
               )}
               <div className="install">
                 <h3>

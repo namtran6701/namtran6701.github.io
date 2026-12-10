@@ -8,6 +8,7 @@ import {
 import {
   ArrowDown,
   ArrowUpRight,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Grid2X2,
@@ -22,10 +23,6 @@ import {
   groupFor,
   indexCatalog,
   itemType,
-  itemTypes,
-  scopeOptions,
-  sourceLabel,
-  sourceOptions,
   type CatalogItem,
   type CatalogLocation,
 } from "../catalog";
@@ -60,11 +57,7 @@ export function CatalogBrowser({
       ? filtered
       : filtered.filter((item) => groupFor(item) === location.group);
   const count = matching.length;
-  const overview =
-    location.group === "all" &&
-    location.source === "all" &&
-    location.type === "all" &&
-    !location.q.trim();
+  const overview = location.group === "all" && !location.q.trim();
   const lastPage = Math.max(1, Math.ceil(count / pageSize));
   const page = Math.max(1, Math.min(lastPage, Number(location.page)));
   const start = (page - 1) * pageSize;
@@ -76,12 +69,7 @@ export function CatalogBrowser({
     count: filtered.filter((item) => groupFor(item) === group.id).length,
     items: displayed.filter((item) => groupFor(item) === group.id),
   }));
-  const hasFilters =
-    !!location.q ||
-    location.group !== "all" ||
-    location.source !== "all" ||
-    location.type !== "all" ||
-    location.scope !== "all";
+  const hasFilters = !!location.q || location.group !== "all";
   const grid = location.view === "grid";
 
   function showResults(patch: Partial<CatalogLocation>) {
@@ -202,67 +190,24 @@ export function CatalogBrowser({
             ))}
           </div>
           <div className="catalog-selects">
-            <label className="catalog-mobile-case">
+            <label>
               Use case
-              <select
-                value={location.group}
-                onChange={(event) =>
-                  change({ group: event.currentTarget.value })
-                }
-              >
-                <option value="all">All use cases ({filtered.length})</option>
-                {groups.map((group) => (
-                  <option key={group.id} value={group.id}>
-                    {group.label} ({group.count})
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Type
-              <select
-                value={location.type}
-                onChange={(event) =>
-                  change({ type: event.currentTarget.value })
-                }
-              >
-                {itemTypes.map((type) => (
-                  <option key={type.id} value={type.id}>
-                    {type.label}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Source
-              <select
-                value={location.source}
-                onChange={(event) =>
-                  change({ source: event.currentTarget.value })
-                }
-              >
-                <option value="all">All sources</option>
-                {sourceOptions.map(([id, label]) => (
-                  <option key={id} value={id}>
-                    {label}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Collection
-              <select
-                value={location.scope}
-                onChange={(event) =>
-                  change({ scope: event.currentTarget.value })
-                }
-              >
-                {scopeOptions.map((scope) => (
-                  <option key={scope.id} value={scope.id}>
-                    {scope.label}
-                  </option>
-                ))}
-              </select>
+              <span className="select-control">
+                <select
+                  value={location.group}
+                  onChange={(event) =>
+                    change({ group: event.currentTarget.value })
+                  }
+                >
+                  <option value="all">All use cases ({filtered.length})</option>
+                  {groups.map((group) => (
+                    <option key={group.id} value={group.id}>
+                      {group.label} ({group.count})
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown size={16} aria-hidden="true" />
+              </span>
             </label>
           </div>
         </aside>
@@ -270,9 +215,7 @@ export function CatalogBrowser({
           <div className="catalog-result-bar">
             <p role="status" className="catalog-result-count">
               {count.toLocaleString()} {count === 1 ? "result" : "results"}
-              {catalog.status === "loading" &&
-                location.scope !== "nam" &&
-                " · Loading publisher catalogs…"}
+              {catalog.status === "loading" && " · Loading more designs…"}
               {!overview &&
                 lastPage > 1 &&
                 ` · ${start + 1}–${Math.min(start + pageSize, count)}`}
@@ -287,9 +230,9 @@ export function CatalogBrowser({
               </button>
             )}
           </div>
-          {catalog.status === "failed" && location.scope !== "nam" && (
+          {catalog.status === "failed" && (
             <div className="catalog-result-bar">
-              <p role="status">Publisher catalogs are unavailable.</p>
+              <p role="status">Some designs could not load.</p>
               <button
                 className="catalog-reset"
                 type="button"
@@ -336,8 +279,7 @@ export function CatalogBrowser({
                             )}
                             <div className="card-info">
                               <span className="catalog-meta">
-                                {itemType(item)} · {sourceLabel(item)}
-                                {!item.publisher && " · Nam registry"}
+                                {itemType(item)}
                               </span>
                               <h3>
                                 <a
@@ -375,7 +317,7 @@ export function CatalogBrowser({
                                 </p>
                               </div>
                               <span className="catalog-meta">
-                                {itemType(item)} · {sourceLabel(item)}
+                                {itemType(item)}
                               </span>
                               <ArrowUpRight
                                 size={16}
