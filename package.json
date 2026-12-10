@@ -6,8 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "npm run sync-skill && npm run registry:build && tsc --noEmit && vite build",
-    "sync-skill": "if [ -d \"$HOME/.claude/skills/nam-design-principle\" ]; then rsync -a --delete \"$HOME/.claude/skills/nam-design-principle/\" skills/nam-design-principle/; fi",
+    "build": "npm run registry:build && tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "registry:build": "shadcn build",
     "format": "prettier --write .",

@@ -6,7 +6,7 @@ React + Tailwind v4 gallery and shadcn registry. Toolchain: npm, Vite, TypeScrip
 
 `skills/nam-design-principle/` is the source of truth for every design decision in this repo. Start at its `SKILL.md`, read the files it points to before designing or changing any UI, and follow them, including the Do/Don't lines and the checklist. Don't duplicate its rules elsewhere; edit those files when a principle changes.
 
-It is a copy of the `nam-design-principle` skill (`~/.claude/skills/nam-design-principle/`). When one changes, copy the change to the other. The landing page renders every file in that folder and zips it for download, so a new file there shows up without code changes. Prettier ignores the folder so the copies stay byte-identical.
+This folder is the `nam-design-principle` skill itself: `~/.claude/skills/nam-design-principle` is a symlink to it, so edit it here. The landing page renders every file in that folder and zips it for download, so a new file there shows up without code changes.
 
 ## Adding or changing a component
 
