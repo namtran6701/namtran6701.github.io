@@ -1,0 +1,339 @@
+/* Design tokens shared by the gallery and every exported component. */
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+@theme inline {
+  --color-label: var(--label);
+  --color-secondary-label: var(--secondary-label);
+  --color-separator: var(--separator);
+  --color-fill: var(--fill);
+  --color-surface: var(--surface);
+  --color-canvas: var(--canvas);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-link: var(--link);
+  --color-switch-on: var(--switch-on);
+  --color-tertiary-label: var(--tertiary-label);
+  --color-quaternary-label: var(--quaternary-label);
+  --color-placeholder: var(--placeholder);
+  --color-separator-opaque: var(--separator-opaque);
+  --color-fill-strong: var(--fill-strong);
+  --color-fill-medium: var(--fill-medium);
+  --color-fill-faint: var(--fill-faint);
+  --color-surface-2: var(--surface-2);
+  --color-plain: var(--plain);
+  --color-plain-2: var(--plain-2);
+  --color-plain-3: var(--plain-3);
+  --color-system-red: var(--system-red);
+  --color-system-orange: var(--system-orange);
+  --color-system-yellow: var(--system-yellow);
+  --color-system-green: var(--system-green);
+  --color-system-mint: var(--system-mint);
+  --color-system-teal: var(--system-teal);
+  --color-system-cyan: var(--system-cyan);
+  --color-system-blue: var(--system-blue);
+  --color-system-indigo: var(--system-indigo);
+  --color-system-purple: var(--system-purple);
+  --color-system-pink: var(--system-pink);
+  --color-system-brown: var(--system-brown);
+  --ease-spring-smooth: linear(
+    0,
+    0.039,
+    0.127,
+    0.236,
+    0.349,
+    0.455,
+    0.551,
+    0.634,
+    0.705,
+    0.764,
+    0.812,
+    0.852,
+    0.883,
+    0.909,
+    0.929,
+    0.945,
+    0.957,
+    0.967,
+    0.974,
+    0.98,
+    0.985,
+    0.988,
+    0.991,
+    0.993,
+    0.995,
+    0.996,
+    0.997,
+    0.998,
+    0.998,
+    0.999,
+    1
+  );
+  --ease-spring-snappy: linear(
+    0,
+    0.036,
+    0.122,
+    0.233,
+    0.352,
+    0.468,
+    0.574,
+    0.666,
+    0.745,
+    0.81,
+    0.862,
+    0.903,
+    0.935,
+    0.958,
+    0.975,
+    0.987,
+    0.996,
+    1.001,
+    1.004,
+    1.006,
+    1.006,
+    1.006,
+    1.006,
+    1.005,
+    1.004,
+    1.004,
+    1.003,
+    1.002,
+    1.002,
+    1.001,
+    1
+  );
+  --ease-spring-bouncy: linear(
+    0,
+    0.05,
+    0.169,
+    0.319,
+    0.475,
+    0.62,
+    0.745,
+    0.846,
+    0.923,
+    0.977,
+    1.013,
+    1.034,
+    1.044,
+    1.046,
+    1.043,
+    1.037,
+    1.03,
+    1.023,
+    1.016,
+    1.011,
+    1.006,
+    1.003,
+    1.001,
+    0.999,
+    0.998,
+    0.998,
+    0.998,
+    0.998,
+    0.998,
+    0.999,
+    1
+  );
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --color-chart-muted: var(--chart-muted);
+  --color-background: var(--demo-background, var(--canvas));
+  --color-foreground: var(--demo-foreground, var(--label));
+  --color-card: var(--demo-card, var(--surface));
+  --color-card-foreground: var(--demo-foreground, var(--label));
+  --color-popover: var(--demo-card, var(--surface));
+  --color-popover-foreground: var(--demo-foreground, var(--label));
+  --color-primary: var(--demo-primary, var(--label));
+  --color-primary-foreground: var(--demo-primary-foreground, var(--surface));
+  --color-secondary: var(--demo-muted, var(--fill));
+  --color-secondary-foreground: var(--demo-foreground, var(--label));
+  --color-muted: var(--demo-muted, var(--fill));
+  --color-muted-foreground: var(--demo-secondary-label, var(--secondary-label));
+  --color-accent-foreground: var(--demo-foreground, var(--label));
+  --color-border: var(--demo-border, var(--separator));
+  --color-border-strong: var(--demo-strong-border, var(--separator));
+  --color-input: var(--demo-border, var(--separator));
+  --color-ring: var(--info);
+  --color-sidebar: var(--demo-card, var(--surface));
+  --color-sidebar-foreground: var(--demo-foreground, var(--label));
+  --color-sidebar-primary: var(--demo-primary, var(--label));
+  --color-sidebar-primary-foreground: var(
+    --demo-primary-foreground,
+    var(--surface)
+  );
+  --color-sidebar-accent: var(--demo-muted, var(--fill));
+  --color-sidebar-accent-foreground: var(--demo-foreground, var(--label));
+  --color-sidebar-border: var(--demo-border, var(--separator));
+  --color-sidebar-ring: var(--info);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+:root {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  color: var(--label);
+  background: var(--canvas);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+:root {
+  color-scheme: light;
+  --label: #000000;
+  --secondary-label: rgb(60 60 67 / 0.6);
+  --separator: rgb(60 60 67 / 0.29);
+  --fill: rgb(118 118 128 / 0.12);
+  --surface: #ffffff;
+  --canvas: #f2f2f7;
+  --accent: #0088ff;
+  --on-accent: #ffffff;
+  --link: #0088ff;
+  --switch-on: #34c759;
+  --destructive: #ff383c;
+  --success: #34c759;
+  --warning: #ff8d28;
+  --info: #0088ff;
+  --chart-1: #0088ff;
+  --chart-2: #ff8d28;
+  --chart-3: #00c3d0;
+  --chart-4: #cb30e0;
+  --chart-5: #ff2d55;
+  --chart-6: #ffcc00;
+  --chart-muted: #8e8e93;
+  --tertiary-label: rgb(60 60 67 / 0.3);
+  --quaternary-label: rgb(60 60 67 / 0.18);
+  --placeholder: rgb(60 60 67 / 0.3);
+  --separator-opaque: #c6c6c8;
+  --fill-strong: rgb(120 120 128 / 0.2);
+  --fill-medium: rgb(120 120 128 / 0.16);
+  --fill-faint: rgb(116 116 128 / 0.08);
+  --surface-2: #f2f2f7;
+  --plain: #ffffff;
+  --plain-2: #f2f2f7;
+  --plain-3: #ffffff;
+  --system-red: #ff383c;
+  --system-orange: #ff8d28;
+  --system-yellow: #ffcc00;
+  --system-green: #34c759;
+  --system-mint: #00c8b3;
+  --system-teal: #00c3d0;
+  --system-cyan: #00c0e8;
+  --system-blue: #0088ff;
+  --system-indigo: #6155f5;
+  --system-purple: #cb30e0;
+  --system-pink: #ff2d55;
+  --system-brown: #ac7f5e;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --label: #ffffff;
+    --secondary-label: rgb(235 235 245 / 0.6);
+    --separator: rgb(84 84 88 / 0.6);
+    --fill: rgb(118 118 128 / 0.24);
+    --surface: #1c1c1e;
+    --canvas: #000000;
+    --accent: #0091ff;
+    --on-accent: #ffffff;
+    --link: #0091ff;
+    --switch-on: #30d158;
+    --destructive: #ff4245;
+    --success: #30d158;
+    --warning: #ff9230;
+    --info: #0091ff;
+    --chart-1: #0091ff;
+    --chart-2: #ff9230;
+    --chart-3: #00d2e0;
+    --chart-4: #db34f2;
+    --chart-5: #ff375f;
+    --chart-6: #ffd600;
+    --chart-muted: #8e8e93;
+    --tertiary-label: rgb(235 235 245 / 0.3);
+    --quaternary-label: rgb(235 235 245 / 0.16);
+    --placeholder: rgb(235 235 245 / 0.3);
+    --separator-opaque: #38383a;
+    --fill-strong: rgb(120 120 128 / 0.36);
+    --fill-medium: rgb(120 120 128 / 0.32);
+    --fill-faint: rgb(118 118 128 / 0.18);
+    --surface-2: #2c2c2e;
+    --plain: #000000;
+    --plain-2: #1c1c1e;
+    --plain-3: #2c2c2e;
+    --system-red: #ff4245;
+    --system-orange: #ff9230;
+    --system-yellow: #ffd600;
+    --system-green: #30d158;
+    --system-mint: #00dac3;
+    --system-teal: #00d2e0;
+    --system-cyan: #3cd3fe;
+    --system-blue: #0091ff;
+    --system-indigo: #6d7cff;
+    --system-purple: #db34f2;
+    --system-pink: #ff375f;
+    --system-brown: #b78a66;
+    --logo-filter: invert(1);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --label: #ffffff;
+  --secondary-label: rgb(235 235 245 / 0.6);
+  --separator: rgb(84 84 88 / 0.6);
+  --fill: rgb(118 118 128 / 0.24);
+  --surface: #1c1c1e;
+  --canvas: #000000;
+  --accent: #0091ff;
+  --on-accent: #ffffff;
+  --link: #0091ff;
+  --switch-on: #30d158;
+  --destructive: #ff4245;
+  --success: #30d158;
+  --warning: #ff9230;
+  --info: #0091ff;
+  --chart-1: #0091ff;
+  --chart-2: #ff9230;
+  --chart-3: #00d2e0;
+  --chart-4: #db34f2;
+  --chart-5: #ff375f;
+  --chart-6: #ffd600;
+  --chart-muted: #8e8e93;
+  --tertiary-label: rgb(235 235 245 / 0.3);
+  --quaternary-label: rgb(235 235 245 / 0.16);
+  --placeholder: rgb(235 235 245 / 0.3);
+  --separator-opaque: #38383a;
+  --fill-strong: rgb(120 120 128 / 0.36);
+  --fill-medium: rgb(120 120 128 / 0.32);
+  --fill-faint: rgb(118 118 128 / 0.18);
+  --surface-2: #2c2c2e;
+  --plain: #000000;
+  --plain-2: #1c1c1e;
+  --plain-3: #2c2c2e;
+  --system-red: #ff4245;
+  --system-orange: #ff9230;
+  --system-yellow: #ffd600;
+  --system-green: #30d158;
+  --system-mint: #00dac3;
+  --system-teal: #00d2e0;
+  --system-cyan: #3cd3fe;
+  --system-blue: #0091ff;
+  --system-indigo: #6d7cff;
+  --system-purple: #db34f2;
+  --system-pink: #ff375f;
+  --system-brown: #b78a66;
+  --logo-filter: invert(1);
+}
+
+:root {
+  --gradient-bg: linear-gradient(135deg, var(--surface), var(--canvas));
+  --glass-bg: color-mix(in srgb, var(--surface) 70%, transparent);
+  --glass-border: var(--separator);
+  --glass-strong-bg: color-mix(in srgb, var(--surface) 85%, transparent);
+  --glass-thin-bg: color-mix(in srgb, var(--surface) 50%, transparent);
+}
