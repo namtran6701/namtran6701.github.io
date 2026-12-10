@@ -77,8 +77,8 @@
     {
       "name": "nam-button",
       "type": "registry:ui",
-      "title": "Everyday button",
-      "description": "Three considered variants for everyday actions.",
+      "title": "Button",
+      "description": "Four variants, compact and icon sizes, a link version, and a loading state.",
       "dependencies": ["tailwind-merge"],
       "files": [
         {
@@ -90,24 +90,6 @@
         "https://namtran6701.github.io/r/nam-theme.json"
       ],
       "categories": ["forms"]
-    },
-    {
-      "name": "motion-button",
-      "type": "registry:ui",
-      "title": "Motion buttons",
-      "description": "Pill buttons with spring feedback, four variants, and an optional ripple.",
-      "categories": ["motion", "forms"],
-      "meta": {
-        "referenceUrl": "https://beui.dev/components/motion/button"
-      },
-      "dependencies": ["motion", "tailwind-merge"],
-      "files": [
-        {
-          "path": "registry/motion-button.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "empty-state",
@@ -142,9 +124,9 @@
           "target": "components/feedback-widget/feedback-widget.tsx"
         },
         {
-          "path": "registry/motion-button.tsx",
+          "path": "registry/nam-button.tsx",
           "type": "registry:component",
-          "target": "components/feedback-widget/motion-button.tsx"
+          "target": "components/feedback-widget/nam-button.tsx"
         }
       ],
       "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]

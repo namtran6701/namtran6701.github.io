@@ -11,7 +11,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { Button } from "./motion-button";
+import { NamButton as Button } from "./nam-button";
 import { twMerge as cn } from "tailwind-merge";
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;

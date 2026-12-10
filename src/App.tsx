@@ -9,7 +9,6 @@ import {
   type ReactNode,
 } from "react";
 import {
-  ArrowRight,
   Download,
   Trash2,
   ArrowUpRight,
@@ -49,7 +48,6 @@ import {
   type CatalogItem,
 } from "./catalog";
 import { guidelines } from "./guidelines";
-import { Button as MotionButton } from "../registry/motion-button";
 import { NamButton } from "../registry/nam-button";
 import { FeedbackWidget } from "../registry/feedback-widget";
 import { EmptyState } from "../registry/empty-state";
@@ -205,7 +203,13 @@ export default function App() {
               variant="secondary"
               onClick={() => setNotice("Secondary button clicked")}
             >
-              Secondary
+              <Download size={16} aria-hidden="true" /> Secondary
+            </NamButton>
+            <NamButton
+              variant="ghost"
+              onClick={() => setNotice("Ghost button clicked")}
+            >
+              Ghost
             </NamButton>
             <NamButton
               variant="outline"
@@ -214,37 +218,23 @@ export default function App() {
               Outline
             </NamButton>
           </div>
-        </div>
-      ),
-      "motion-button": (
-        <div className="motion-button-examples">
           <div>
-            <MotionButton>
-              Continue <ArrowRight size={16} aria-hidden="true" />
-            </MotionButton>
-            <MotionButton variant="secondary">
-              <Download size={16} aria-hidden="true" /> Download
-            </MotionButton>
-            <MotionButton variant="outline">Outline</MotionButton>
-            <MotionButton variant="ghost">Ghost</MotionButton>
-          </div>
-          <div>
-            <MotionButton size="sm">Small</MotionButton>
-            <MotionButton>Medium</MotionButton>
-            <MotionButton size="lg">Large</MotionButton>
-            <MotionButton
+            <NamButton
+              size="sm"
               variant="secondary"
+              onClick={() => setNotice("Compact button clicked")}
+            >
+              Compact
+            </NamButton>
+            <NamButton
               size="icon"
+              variant="secondary"
               aria-label="Delete example"
+              onClick={() => setNotice("Icon button clicked")}
             >
               <Trash2 size={16} aria-hidden="true" />
-            </MotionButton>
-          </div>
-          <div>
-            <MotionButton ripple>Ripple</MotionButton>
-            <MotionButton variant="outline" pressScale={0.85}>
-              Tap me
-            </MotionButton>
+            </NamButton>
+            <NamButton loading>Saving</NamButton>
           </div>
         </div>
       ),

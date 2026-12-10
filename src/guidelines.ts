@@ -500,36 +500,22 @@ export const guidelines: Record<string, Guideline> = {
     use: [
       "Primary for the single most important action in a view.",
       "Secondary for supporting actions next to a primary.",
-      "Outline for low-emphasis actions like Cancel or Back.",
+      "Ghost or outline for low-emphasis actions like Cancel or Back.",
+      "Compact and icon sizes for toolbars and tight rows.",
+      "NamButtonLink when the action goes to another page.",
     ],
     avoid: [
       "More than one primary button in the same section.",
-      "Navigating to another page. Use a link styled as a button.",
+      "A NamButton that navigates. Use NamButtonLink.",
       "Vague labels like OK or Submit when a verb fits.",
     ],
     states: ["Default", "Hover", "Pressed", "Focus", "Disabled", "Loading"],
     a11y: [
-      "Minimum 44 × 44px target.",
+      "Every size has at least a 44 × 44px target; compact buttons extend it with an invisible hit area.",
       "Icon-only buttons need aria-label.",
+      "Loading sets aria-busy, disables the button, and keeps the label in place so the width stays the same.",
+      "The press scale and spinner stop under reduced motion.",
       "Prefer explaining why an action is unavailable over disabling it silently.",
-    ],
-  },
-  "motion-button": {
-    use: [
-      "Expressive surfaces where tactile feedback adds delight: onboarding, marketing, hero CTAs.",
-      "Ripple for touch-first contexts where press feedback is otherwise weak.",
-      "Icon size for compact toolbars with a clear accessible name.",
-    ],
-    avoid: [
-      "Dense data tables or forms with many buttons. The motion becomes noise.",
-      "Mixing with Everyday buttons in the same group.",
-      "Large press scales on destructive actions.",
-    ],
-    states: ["Default", "Hover", "Pressed (spring)", "Focus", "Disabled"],
-    a11y: [
-      "Springs collapse to instant changes under reduced motion.",
-      "Ripple is decorative and never the only press feedback.",
-      "Keep variant contrast at 4.5:1 or higher on its background.",
     ],
   },
   "empty-state": {
