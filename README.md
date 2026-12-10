@@ -25,17 +25,19 @@ Open the URL printed in the terminal. `npm run build` generates the installable 
 ### Browse publisher designs
 
 The collection also indexes the public web catalogs from beUI, React Bits,
-Opensource UI, Great UI, shadcn/ui, and Libraries.dev. The gallery excludes
-beUI's casino games and React Bits' video-production sounds. Choose **Nam
+Opensource UI, Great UI, shadcn/ui, and Libraries.dev. It lists only designs
+that run live in the gallery, and no sounds or beUI casino games. Choose **Nam
 registry** in the Collection filter to browse the designs maintained here.
-Choose **Preview → Live in this gallery** for designs you can try directly in
-the grid. Publisher details include upstream documentation and install commands
-where available. Entries without a local demo show a publisher thumbnail or
-link to the original.
+Publisher details include upstream documentation and install commands where
+available.
 
 Run `python3 scripts/refresh-source-catalog.py` to update the committed snapshot
-from the public catalogs. Building and serving the gallery uses that snapshot
-without requesting publisher catalogs at runtime.
+from the public catalogs, then `node scripts/import-publisher-demos.mjs` to
+rebuild the vendored demos. The refresh drops Great UI, React Bits, and
+Libraries.dev designs without a hand-written demo under
+`publisher-demos/original/`; the import drops beUI, Opensource UI, and shadcn/ui
+designs whose demo could not be built. Building and serving the gallery uses
+that snapshot without requesting publisher catalogs at runtime.
 
 The live publisher previews build from the React source under
 `publisher-demos/`. The beUI, Opensource UI, and shadcn/ui source snapshots ship

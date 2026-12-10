@@ -29,7 +29,7 @@ import {
   type CatalogItem,
   type CatalogLocation,
 } from "../catalog";
-import { PublisherPoster } from "./PublisherPreview";
+import { LivePreviewCard } from "./PublisherPreview";
 
 const previewLimit = 3;
 const pageSize = 24;
@@ -64,7 +64,6 @@ export function CatalogBrowser({
     location.group === "all" &&
     location.source === "all" &&
     location.type === "all" &&
-    location.preview === "all" &&
     !location.q.trim();
   const lastPage = Math.max(1, Math.ceil(count / pageSize));
   const page = Math.max(1, Math.min(lastPage, Number(location.page)));
@@ -82,7 +81,6 @@ export function CatalogBrowser({
     location.group !== "all" ||
     location.source !== "all" ||
     location.type !== "all" ||
-    location.preview !== "all" ||
     location.scope !== "all";
   const grid = location.view === "grid";
 
@@ -266,18 +264,6 @@ export function CatalogBrowser({
                 ))}
               </select>
             </label>
-            <label>
-              Preview
-              <select
-                value={location.preview}
-                onChange={(event) =>
-                  change({ preview: event.currentTarget.value })
-                }
-              >
-                <option value="all">All previews</option>
-                <option value="live">Live in this gallery</option>
-              </select>
-            </label>
           </div>
         </aside>
         <div className="catalog-results" ref={results} tabIndex={-1}>
@@ -336,11 +322,7 @@ export function CatalogBrowser({
                         {items.map((item) => (
                           <article key={item.name} className="design-card">
                             {item.publisher ? (
-                              <PublisherPoster
-                                item={item}
-                                href={designHref(item.name)}
-                                onClick={(event) => open(event, item)}
-                              />
+                              <LivePreviewCard item={item} />
                             ) : (
                               <div
                                 className={"card-preview " + item.name}

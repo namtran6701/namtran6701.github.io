@@ -11,7 +11,6 @@ import {
 import manifest from "../registry.json";
 import sourceCatalogUrl from "./source-catalog.json?url";
 import type { WorkbenchGroup } from "./components/WorkbenchPreview";
-import { hasDirectDemo } from "./components/DirectPublisherDemo";
 
 export interface CatalogItem {
   name: string;
@@ -87,8 +86,6 @@ export function useCatalogItems() {
     return [...registryItems, ...publisherItems].sort(
       (a, b) =>
         Number(!!a.publisher) - Number(!!b.publisher) ||
-        Number(a.publisher?.kind === "sounds") -
-          Number(b.publisher?.kind === "sounds") ||
         a.title.localeCompare(b.title),
     );
   }, [entries]);
@@ -126,8 +123,6 @@ export const itemTypes = [
   { id: "blocks", label: "Blocks" },
   { id: "charts", label: "Charts" },
   { id: "motion", label: "Motion" },
-  { id: "sounds", label: "Sounds" },
-  { id: "models", label: "Models" },
 ] as const;
 
 export const scopeOptions = [
@@ -169,8 +164,6 @@ export function itemType(item: CatalogItem) {
   const labels: Record<string, string> = {
     blocks: "Block",
     charts: "Chart",
-    sounds: "Sound",
-    models: "Model",
   };
   return labels[kind] ?? "Component";
 }
@@ -187,7 +180,6 @@ const defaults = {
   source: "all",
   type: "all",
   scope: "all",
-  preview: "all",
   page: "1",
   view: "grid",
   design: "",
@@ -200,7 +192,6 @@ export const defaultFilters = {
   source: "all",
   type: "all",
   scope: "all",
-  preview: "all",
 };
 
 function readLocation(): CatalogLocation {
@@ -218,7 +209,6 @@ function readLocation(): CatalogLocation {
     scope:
       scopeOptions.find((entry) => entry.id === params.get("scope"))?.id ??
       defaults.scope,
-    preview: params.get("preview") === "live" ? "live" : defaults.preview,
     page: /^\d{1,5}$/.test(page) ? page : defaults.page,
     view: params.get("view") === "list" ? "list" : defaults.view,
     design: params.get("design") ?? defaults.design,
@@ -332,12 +322,9 @@ export function filterCatalog(
     .filter(({ item, source, kind, text }) => {
       if (location.scope === "nam" && item.publisher) return false;
       if (location.scope === "publishers" && !item.publisher) return false;
-      if (location.preview === "live" && item.publisher && !hasDirectDemo(item))
-        return false;
       if (location.source !== "all" && source !== location.source) return false;
       if (location.type === "motion") {
-        if (kind === "sounds" || !item.categories?.includes("motion"))
-          return false;
+        if (!item.categories?.includes("motion")) return false;
       } else if (location.type !== "all" && location.type !== kind)
         return false;
       return terms.every((term) => text.includes(term));

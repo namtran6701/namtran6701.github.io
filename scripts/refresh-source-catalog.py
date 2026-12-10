@@ -23,7 +23,11 @@ OPEN = "https://opensourceui.in"
 GREAT = "https://www.great-ui.com"
 SHADCN = "https://ui.shadcn.com"
 LIBRARIES = "https://libraries.dev"
-OUTPUT = Path(__file__).resolve().parents[1] / "src" / "source-catalog.json"
+ROOT = Path(__file__).resolve().parents[1]
+OUTPUT = ROOT / "src" / "source-catalog.json"
+# Demos for these sources are written by hand; vendored sources are pruned by
+# scripts/import-publisher-demos.mjs instead.
+ORIGINAL_DEMOS = ROOT / "publisher-demos" / "original"
 
 
 def fetch(url):
@@ -405,6 +409,14 @@ def refresh():
         for command in item.get("install", []):
             if not re.fullmatch(r"(npx shadcn@latest add |npm install )[-:/@.\w]+", command, re.ASCII):
                 raise ValueError(f'Invalid install target for {item["slug"]}')
+    # The gallery lists only designs that run live in it, and no sounds.
+    entries = [
+        item for item in entries
+        if item["kind"] != "sounds"
+        and (not (ORIGINAL_DEMOS / item["source"]).is_dir()
+             or (ORIGINAL_DEMOS / item["source"] / "entries" / f'{item["slug"]}.tsx').is_file())
+    ]
+    counts = Counter(item["source"] for item in entries)
     entries.sort(key=lambda item: (item["source"], item["title"].casefold(), item["slug"]))
     snapshot = ",\n".join("  " + json.dumps(item, ensure_ascii=False) for item in entries)
     OUTPUT.write_text(f"[\n{snapshot}\n]\n", encoding="utf-8")

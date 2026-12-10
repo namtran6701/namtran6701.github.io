@@ -342,6 +342,24 @@ for (const [source, { root }] of Object.entries(presets)) {
   fs.mkdirSync("public/licenses", { recursive: true });
   fs.copyFileSync(path.join(root, "LICENSE"), `public/licenses/${source}.txt`);
 }
+// The gallery lists only designs that run live in it.
+// Keeps the snapshot's one-entry-per-line format from refresh-source-catalog.py.
+const lines = fs
+  .readFileSync("src/source-catalog.json", "utf8")
+  .trim()
+  .split("\n")
+  .slice(1, -1);
+const live = lines.filter(
+  (_, index) =>
+    !(entries[index].source in presets) ||
+    generated.has(
+      `${entries[index].source}/entries/${entries[index].slug}.tsx`,
+    ),
+);
+fs.writeFileSync(
+  "src/source-catalog.json",
+  `[\n${live.map((line) => line.replace(/,$/, "")).join(",\n")}\n]\n`,
+);
 console.log(
   "Imported",
   [...generated.keys()].filter((file) => file.includes("/entries/")).length,
