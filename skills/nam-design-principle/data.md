@@ -100,13 +100,22 @@ Apple prefers common chart types: a bar, line, point, or range chart styled well
 
 ## Apple-style chart anatomy
 
-Model interactive charts on Health, Fitness, Stocks, and Screen Time.
+Model interactive charts on Health, Fitness, Stocks, and Screen Time. [charts.md](charts.md) catalogs which form each Apple app uses for which question.
+
+- **Three size tiers:**
+  - **Preview:** a static chart in a card or widget, with no axes, gridlines, labels, or interaction; the whole card links to the detail.
+  - **Interactive:** full view width, light axes, scrubbing, and a time range control.
+  - **Expanded:** the detail view with every control. Each tier keeps the previous one's shape, colors, and numbers, so the chart reads as the same object growing.
 
 - **Summary header above the plot:** label in Footnote `secondary-label` ("Daily average"), the value in Large Title with its unit smaller in `secondary-label` ("7,432 steps"), and the range in Footnote ("Nov 1–7, 2026"). The header replaces a chart title on dashboards; the takeaway goes in the header label or a line below.
 - **Scrubbing:** the whole plot area is the hit target. Dragging or hovering shows a thin vertical rule at the nearest value and swaps the header to that value and date. Leaving restores the summary.
 - **Average and target:** a rule with a short label at its end ("Avg"), not a second series. Health and Screen Time appear to draw it as a 1px dashed line in `secondary-label` (observed, verify on device); Apple's only documented example is a solid 3px rule with a headline label.
 - **Time range control:** a segmented control above the header (D, W, M, 6M, Y) when the range is the main way people explore.
 - **Highlighted bar:** the selected or current bar in the series color, the others in the same hue at about 30% opacity.
+- **Selection:** a gray rule at about 30% opacity behind the marks; an annotation fitted to the chart width, sitting above the plot rather than over the data; the header swaps to the selected value.
+- **Range selection:** as in Stocks, choosing two points shades the span between them and shows its change, colored by that span's own direction. On the web: shift-drag, or a two-finger touch.
+- **Scrollable time windows:** a fixed visible span (a week, a month) that pages by swiping or arrow buttons and snaps to whole days; the header totals whatever is visible.
+- **Consistent scales:** keep the same Y scale across states when people compare them; when the metric changes, change the color too so the switch is noticed.
 - **Screen readers:** each chart has a title and a short summary of its trend and extremes, and each mark (or group) has an accessible label with value, unit, and period.
 
 ## Annotations
@@ -131,6 +140,12 @@ Model interactive charts on Health, Fitness, Stocks, and Screen Time.
 - Bars: rounded data end (4px radius, or half the bar width when narrower), square at the baseline; gaps about 30–50% of bar width. Lines: 2px, 2.5px for the highlighted series. Points only where values are read.
 - Tooltips on hover and focus show the exact value, unit, and period. The chart must still make sense without them.
 - Sort categories by value unless the order is inherent (time, age bands, steps).
+- Interpolation: linear by default; monotone when smoothing, because Catmull-Rom overshoots real values; step lines for states.
+- Test with real data early. Lines mislead across gaps and zeros; switch to bars when the data has them.
+- Contiguous colored areas (stacked segments, pie slices) get a thin gap in the background color between them.
+- Equal-status series get colors of even saturation and lightness that people can name. To highlight, remove color from the context or give the focus color more weight (Fitness tints recent data stronger).
+- Compact charts: maximize plot width, keep Y labels short, move units into the title, and put long category labels inside the plot.
+- Heat maps are a grid of rectangles on a sequential scale with a legend.
 
 ## Honesty check
 
@@ -172,6 +187,12 @@ Charts get their own tokens, used in this order for categories with no inherent 
 - Every chart has a text alternative that states the takeaway and key values. Dashboards offer "view as table".
 - Data points and legends are reachable by keyboard and show the same content as the hover tooltip.
 - Series that are hard to tell apart by color also differ by point shape (circle, diamond, square) or get direct labels.
+- Apple's chart accessibility model (Audio Graphs), mapped to the web:
+  - A visually hidden overview: the chart type, what each axis measures and its bounds, the number of series, and a one- or two-sentence summary.
+  - Labels per mark or per group, chosen by the chart's purpose, context first ("June 1, 36 pancakes"). Spell out dates and units, describe meaning rather than color, and use no subjective words ("great", "only").
+  - Axis and tick text gets `aria-hidden`, since the overview covers it. A tiny chart inside a link gets one label for the whole chart.
+- Keyboard: arrow keys move along the X axis, Home and End jump to the ends; very large datasets step through summarized subsets; the focus indicator is as large as a touch target.
+- When the data changes, announce it through an `aria-live` region.
 
 ## Tables
 

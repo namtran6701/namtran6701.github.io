@@ -19,8 +19,16 @@ Recurring tasks and flows. Each builds on [foundations.md](foundations.md).
 - Reserve space so nothing shifts when content arrives.
 - Delay loading indicators about 300ms so fast responses don't flicker.
 - Use optimistic updates for low-risk actions; roll back with a clear message on failure.
+- Prefer a determinate progress bar whenever the duration is knowable, and report pace honestly. Never switch a spinner into a bar mid-task.
+- Say what's happening ("Importing 240 rows"), not "Loading". Offer Cancel on long tasks, and Pause too if canceling would lose work.
 
 ❌ Don't: block the whole page for a partial update.
+
+## Refresh and live updates
+
+- Lists that change get pull to refresh on touch, and still refresh on their own. An optional "Updated 2 min ago" line may sit under the title; never instructions like "Pull to refresh".
+- New data arriving while the view is open slots in place or bumps a badge; it doesn't trigger a notification or a toast.
+- Badges mark only items that need attention, never totals or decoration.
 
 ## Forms and input
 
@@ -68,9 +76,13 @@ Interrupt only when the person must decide before continuing. Choose the lightes
 |---|---|
 | Passive status ("Saved") | Status shown in place, near the content |
 | Issue tied to one place | Inline message |
-| Focused subtask without leaving context | Sheet or popover |
+| A few options tied to one control, wide screens | Popover (becomes a sheet at phone width) |
+| A scoped task without leaving context | Sheet |
+| An immersive task: media, an editor | Full-screen modal |
 | Choice about an action the person just started | Confirmation dialog anchored to its trigger |
 | Unexpected problem, or an uncommon irreversible action | Alert |
+
+**Unsaved changes.** Any way of dismissing a sheet or modal (Cancel, swipe down, Escape, a backdrop click) that would lose what the person entered first shows a confirmation dialog: Save, Discard Changes, and Cancel. Popovers save on dismiss instead of asking.
 
 ❌ Don't: open more than one sheet or popover at a time, put anything but an alert on top of a modal, show two alerts, or open one on page load.
 
@@ -80,6 +92,50 @@ Interrupt only when the person must decide before continuing. Choose the lightes
 - Mark the current location with more than color: weight, an indicator, and `aria-current`.
 - Keep navigation in the same place across views; don't hide primary navigation behind a menu on desktop.
 - The back button works. Meaningful state like filters, tabs, and search lives in the URL.
+
+Apple's structure, chosen by the shape of the content:
+
+| Content | Structure |
+|---|---|
+| A few flat, top-level sections | Tab bar |
+| A hierarchy (list, then detail) | Push: each level is its own URL with a back button; rows with a chevron always push |
+| A hierarchy on a wide screen | Split view (sidebar, list, detail) that collapses to push at phone width |
+| A self-contained task | Modal sheet, per [Interruptions](#interruptions) |
+
+- Each tab keeps its own state (scroll, selection, pushed level) when people switch away and back.
+- No catch-all Home tab that repeats what the other tabs hold.
+- Layout adapts what's visible across widths, never what the app can do: every action exists at every width.
+
+## Search
+
+- Phone: the search field sits in a bottom bar, just above the keyboard when typing. Wide screens: trailing in the top bar, or at the top of a sidebar to filter it.
+- Results update as people type. Before typing, show recent searches with a Clear button, plus suggestions when useful.
+- Search the broadest useful scope by default; a scope bar narrows it, and removable token chips hold filters.
+- Announce the result count to screen readers, and keep the query in the URL.
+
+## Undo
+
+- Undo goes many levels deep and is named after what it reverses: "Undo Delete", "Undo Move".
+- Undoing scrolls to the restored item and briefly highlights it.
+- Cmd/Ctrl+Z undoes and Shift+Cmd/Ctrl+Z redoes, without overriding the text field's own undo while one is focused.
+
+## Launch and onboarding
+
+- Open straight onto the real first screen; no splash screen. Restore where people left off, scroll position included.
+- Onboarding is short, skippable, and never shown twice. Teach features in context, with a tip at the moment they're useful.
+- **Permissions:** ask at first use, in response to a tap, never at launch. The purpose text is one specific full sentence ("Location shows stores near you"). A pre-permission explainer has a single Continue button, no Cancel, and is never titled "Allow".
+- **What's New:** at most one sheet per release, shown once: a symbol, a bold title, one line per feature, and a single Continue button.
+
+## Settings
+
+- Few settings, good defaults. Options that affect one view live in that view, not in Settings.
+- Don't repeat settings the system or browser already provides (appearance, text size, notifications).
+- Changes apply immediately; no Save button (observed in Apple's apps).
+- Desktop apps open Settings with Cmd/Ctrl+Comma.
+
+## Sharing
+
+- A Share button opens the system share sheet through `navigator.share()`, with a Copy Link fallback where it isn't supported. Don't build a custom grid of social icons.
 
 ## Empty, error, and edge states
 

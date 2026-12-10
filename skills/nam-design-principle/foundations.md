@@ -10,10 +10,21 @@ Name colors by role, never by value. Components reference roles only, so theming
 |---|---|---|---|
 | `label` | #000000 | #ffffff | Primary text |
 | `secondary-label` | rgb(60 60 67 / 0.6) | rgb(235 235 245 / 0.6) | Supporting text, metadata |
-| `separator` | rgb(60 60 67 / 0.29) | rgb(84 84 88 / 0.6) | Dividers, borders |
-| `fill` | rgb(118 118 128 / 0.12) | rgb(118 118 128 / 0.24) | Secondary buttons, selected and pressed backgrounds, chips, input fields |
-| `surface` | #ffffff | #1c1c1e | Cards, grouped lists, dialogs, panels |
-| `canvas` | #f2f2f7 | #000000 | Page background |
+| `tertiary-label` | rgb(60 60 67 / 0.3) | rgb(235 235 245 / 0.3) | Inactive text only |
+| `quaternary-label` | rgb(60 60 67 / 0.18) | rgb(235 235 245 / 0.16) | Watermarks only |
+| `placeholder` | rgb(60 60 67 / 0.3) | rgb(235 235 245 / 0.3) | Placeholder text in fields |
+| `separator` | rgb(60 60 67 / 0.29) | rgb(84 84 88 / 0.6) | Dividers that may sit over color or images |
+| `separator-opaque` | #c6c6c8 | #38383a | Dividers that must hide what's behind them |
+| `fill-strong` | rgb(120 120 128 / 0.2) | rgb(120 120 128 / 0.36) | Small shapes: switch and slider tracks |
+| `fill-medium` | rgb(120 120 128 / 0.16) | rgb(120 120 128 / 0.32) | Medium shapes: a switch's off state, small chips |
+| `fill` | rgb(118 118 128 / 0.12) | rgb(118 118 128 / 0.24) | Large shapes: secondary buttons, input and search fields, selected and pressed backgrounds |
+| `fill-faint` | rgb(116 116 128 / 0.08) | rgb(118 118 128 / 0.18) | Large, complex areas: an expanded row |
+| `canvas` | #f2f2f7 | #000000 | Grouped layout: page background |
+| `surface` | #ffffff | #1c1c1e | Grouped layout: cards, grouped lists, dialogs, panels |
+| `surface-2` | #f2f2f7 | #2c2c2e | Grouped layout: content inside a `surface` block |
+| `plain` | #ffffff | #000000 | Plain layout: page background |
+| `plain-2` | #f2f2f7 | #1c1c1e | Plain layout: raised content on `plain` |
+| `plain-3` | #ffffff | #2c2c2e | Plain layout: content inside `plain-2` |
 | `accent` | #0088ff | #0091ff | Primary buttons, selected segments and tabs, focus rings |
 | `on-accent` | #ffffff | #ffffff | Text and icons on `accent` |
 | `link` | #0088ff | #0091ff | Text links |
@@ -23,10 +34,35 @@ Name colors by role, never by value. Components reference roles only, so theming
 | `warning` | #ff8d28 | #ff9230 | Caution |
 | `info` | #0088ff | #0091ff | Neutral notices |
 
-- Values are Apple's 2025 system colors and semantic colors in their default appearance. `secondary-label`, `separator` and `fill` are translucent, as in iOS, so they adapt to whatever sits behind them.
+- Values are Apple's 2025 system colors and semantic colors in their default appearance. Labels, `separator`, and the fills are translucent, as in iOS, so they adapt to whatever sits behind them.
+- Each screen uses one background set: grouped (`canvas`, `surface`, `surface-2`) for Settings-style screens, plain (`plain`, `plain-2`, `plain-3`) for everything else. Never mix the two on one screen.
+- Pick the fill by the size of the shape: the smaller the shape, the stronger the fill.
 - `accent` is the app's one tint, as in Apple's apps: the background of the primary action, the selected segment or tab, and focus rings. It never decorates, and it never replaces a status color. Switches use `switch-on` (green), links use `link`, and icons and text in bars stay monochrome `label`.
 - Use a status color only for that status, always paired with text or an icon. Apps get these tokens, and Tailwind classes like `text-label` and `bg-surface`, by installing the `nam-theme` registry item.
-- Check contrast only for custom color pairs that Apple doesn't define.
+- Check contrast only for custom color pairs that Apple doesn't define. Aim for 7:1 on small custom text, as Apple asks.
+
+### System palette
+
+For icon tiles, domain colors, and chart series. Use these names, not raw hex; each has Apple's four appearances.
+
+| Token | Light | Dark | Increased contrast light | Increased contrast dark |
+|---|---|---|---|---|
+| `system-red` | #ff383c | #ff4245 | #e9152d | #ff6165 |
+| `system-orange` | #ff8d28 | #ff9230 | #c55300 | #ffa056 |
+| `system-yellow` | #ffcc00 | #ffd600 | #a16a00 | #fedf43 |
+| `system-green` | #34c759 | #30d158 | #008932 | #4ad968 |
+| `system-mint` | #00c8b3 | #00dac3 | #008575 | #54dfcb |
+| `system-teal` | #00c3d0 | #00d2e0 | #008198 | #3bddec |
+| `system-cyan` | #00c0e8 | #3cd3fe | #007eae | #6dd9ff |
+| `system-blue` | #0088ff | #0091ff | #1e6ef4 | #5cb8ff |
+| `system-indigo` | #6155f5 | #6d7cff | #564ade | #a7aaff |
+| `system-purple` | #cb30e0 | #db34f2 | #b02fc2 | #ea8dff |
+| `system-pink` | #ff2d55 | #ff375f | #e7124d | #ff8ac4 |
+| `system-brown` | #ac7f5e | #b78a66 | #956d51 | #dba679 |
+
+### Increased contrast
+
+Under `@media (prefers-contrast: more)`, every tint and status role switches to its increased contrast column above (`accent`, `link`, and `info` to blue; `destructive` to red; `success` and `switch-on` to green; `warning` to orange; charts to their hues), glass becomes solid with a 1px contrasting border, and translucent separators become `separator-opaque`. The `nam-theme` item ships this block.
 
 ✅ Do: `color: var(--secondary-label)`; a blue Done button and gray secondary buttons.
 ❌ Don't: hardcode hex in components, use destructive red for emphasis, or fill several buttons in one view with `accent`.
@@ -38,6 +74,7 @@ Build light mode only. Do not build dark mode, a theme toggle, or `prefers-color
 Dark mode is its own palette, not an inversion.
 
 - Black canvas, #1c1c1e surfaces, and lighter grays for raised layers, as in Apple's apps. Show elevation with lighter surfaces, not shadows.
+- Dialogs, sheets, and popovers use the elevated set: add `data-elevated` to their root and the backgrounds step one gray lighter (`canvas` #1c1c1e, `surface` #2c2c2e, `surface-2` #3a3a3c). Apple doesn't publish these values; they're observed.
 - Status and chart colors switch to Apple's brighter dark variants.
 - Respect `prefers-color-scheme` and offer a manual override.
 
@@ -47,11 +84,20 @@ Dark mode is its own palette, not an inversion.
 
 Apple's Liquid Glass: translucent glass is the layer of controls and navigation that floats over content (tab bars, toolbars, sticky headers, floating buttons, sheets). Content itself is never glass.
 
-- Glass takes its color from what's behind it. Tint only the primary action with `accent`; leave the rest neutral.
-- Regular glass is the default. Apple publishes no numbers; approximate it with about 55–70% `surface`, a 16–24px backdrop blur, and a slight saturation boost. Panels with a lot of text use a thicker material (more surface, more blur).
+- Glass takes its color from what's behind it. Tint only the primary action with `accent`; bar icons and text stay monochrome `label`.
+- Apple's material ladder. Apple publishes no numbers, so the CSS values are approximations:
+
+| Material | Approximation | Use |
+|---|---|---|
+| Regular glass | 55–70% `surface`, 16–24px blur, `saturate(1.8)` | The default for bars, floating buttons, sheets at partial height |
+| Clear glass | 20–30% `surface`, 12px blur, plus a `rgb(0 0 0 / 0.35)` dim layer behind controls when the media is bright | Only over photos and video |
+| Thin material | 60% `surface`, 20px blur | Content-layer panels over busy backgrounds |
+| Thick material | 85–90% `surface`, 30px blur | Text-heavy panels |
+
+- Never mix Regular and Clear glass in one view. Controls sitting on glass use fills, not more glass.
 - Bars have no divider line. When content scrolls under a floating bar, a soft scroll edge effect (a short blur or fade strip, shown only while content is underneath) separates them, one per view.
 - Never put glass on content, behind long text, or on top of other glass.
-- Under `prefers-reduced-transparency`, replace the material with the solid surface color.
+- Accessibility: under `prefers-reduced-transparency`, glass turns frosted or solid `surface`; under `prefers-contrast: more`, it turns solid with a contrasting border; under `prefers-reduced-motion`, glass stops morphing between shapes.
 
 ✅ Do: a floating tab bar with `color-mix(in srgb, var(--surface) 65%, transparent)`, a backdrop blur, and a scroll edge fade under it.
 ❌ Don't: glass cards, glass behind body text, a hairline border on a glass bar, or every toolbar button tinted blue.
@@ -72,22 +118,26 @@ Flat canvas and surface colors stay the default because they never compete with 
 
 Font stack: `-apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif`, which renders San Francisco on Apple devices. Sizes and leading follow Apple's Dynamic Type scale (iOS points as px); Display is the one web-only addition. No trendy display serifs (Instrument Serif and its look-alikes) unless the brand requires them. Use named styles, never ad hoc sizes. Set sizes in rem so text follows the browser font-size setting; values below are px at the 16px default.
 
-| Style | Size / line height | Weight | Emphasized | Use |
-|---|---|---|---|---|
-| Display | clamp(40px, 6vw, 64px) / 1.05 | 700 | 700 | Hero headline on marketing pages, once per page |
-| Large Title | 34px / 41px | 700 | 700 | Page title in apps and dashboards |
-| Title 1 | 28px / 34px | 400 | 700 | Section title |
-| Title 2 | 22px / 28px | 400 | 700 | Subsection, dialog title |
-| Title 3 | 20px / 25px | 400 | 600 | Group title, chart title |
-| Headline | 17px / 22px | 600 | 600 | Card title, list group header |
-| Body | 17px / 22px | 400 | 600 | UI text; long reads use 17px / 24px |
-| Callout | 16px / 21px | 400 | 600 | Callouts, supporting text |
-| Subhead | 15px / 20px | 400 | 600 | Controls and tabs; buttons use the emphasized weight |
-| Footnote | 13px / 18px | 400 | 600 | Metadata, helper text |
-| Caption | 12px / 16px | 400 | 600 | Labels, chips, timestamps, axis text |
-| Caption 2 | 11px / 13px | 400 | 600 | Dense secondary labels only |
+| Style | Size / line height | Weight | Emphasized | Tracking | Use |
+|---|---|---|---|---|---|
+| Display | clamp(40px, 6vw, 64px) / 1.05 | 700 | 700 | -0.022em | Hero headline on marketing pages, once per page |
+| Large Title | 34px / 41px | 700 | 700 | 0.012em | Page title in apps and dashboards |
+| Title 1 | 28px / 34px | 400 | 700 | 0.014em | Section title |
+| Title 2 | 22px / 28px | 400 | 700 | -0.012em | Subsection, dialog title |
+| Title 3 | 20px / 25px | 400 | 600 | -0.023em | Group title, chart title |
+| Headline | 17px / 22px | 600 | 600 | -0.026em | Card title, list group header |
+| Body | 17px / 22px | 400 | 600 | -0.026em | UI text; long reads use 17px / 24px |
+| Callout | 16px / 21px | 400 | 600 | -0.020em | Callouts, supporting text |
+| Subhead | 15px / 20px | 400 | 600 | -0.016em | Controls and tabs; buttons use the emphasized weight |
+| Footnote | 13px / 18px | 400 | 600 | -0.006em | Metadata, helper text |
+| Caption | 12px / 16px | 400 | 600 | 0 | Labels, chips, timestamps, axis text |
+| Caption 2 | 11px / 13px | 400 | 600 | 0.006em | Dense secondary labels only |
 
 - Weights are Apple's: Regular by default, the Emphasized weight when a style needs more presence. Large Title ships at 700 because Apple's navigation titles render bold. Hierarchy comes from size and weight, not color alone.
+- Tracking is Apple's size-specific SF Pro table, applied as `letter-spacing`; browsers don't apply it for you. Display uses the tight setting Apple uses on its own marketing pages (observed). If a Safari version already tightens system text, drop the manual value.
+- `ui-rounded` for soft numerals (Activity-style rings and counters), `ui-monospace` for code, and `tabular-nums` for any number that changes.
+- Text scales to 200% without breaking the layout. Nothing smaller than 11px.
+- A dense desktop app may use Apple's macOS scale instead (Body 13px/16px, Headline bold 13px/16px). Pick one scale per app.
 - Capitalization follows Apple: title case for button labels, menu items, segment labels, column headings, alert buttons, and list section headers; sentence case for headings that read as sentences, body text, alert messages, and helper text. Let text wrap; never truncate content people need.
 - The headline opens the section. No eyebrow labels above titles by default (one per page at most, and only when it adds information), and no pills or badges stacked above the headline.
 - Don't number sections ("01", "02") unless the content is a real sequence of steps.
@@ -110,6 +160,7 @@ In high-impact copy (hero headline and subhead, section titles, key stats), emph
 ## Layout and spacing
 
 - Spacing scale: 4, 8, 12, 16, 24, 32, 48, 64px. Nothing off the scale.
+- Apple's spacing rule: about 12px around bezeled elements (buttons with a background, fields) and about 24px around unbezeled ones (plain text buttons, icons), so loose elements don't read as crowded.
 - Reading width around 60–70 characters.
 - Prefer whitespace to decorative containers. Use subtle dividers and restrained shadows. Not everything goes in a card: text, lists, and sections sit on the canvas.
 - Avoid the default row of three icon cards. Lay features out from their content: a list, a table, a comparison, or one feature with an image.
@@ -118,6 +169,7 @@ In high-impact copy (hero headline and subhead, section titles, key stats), emph
   - **Concentric** for anything nested: inner radius = outer radius minus the padding between them (`max(calc(var(--r-outer) - var(--pad)), 4px)`), so curves stay parallel.
   - **Fixed** only for standalone containers: 26px for cards and sheets; children derive from it concentrically.
 - Where supported, add `corner-shape: squircle` inside `@supports` for Apple's continuous curve; `border-radius` stays the baseline.
+- Capsules near the edge of a phone screen get extra margin so they don't fight the screen's own rounded corners.
 - Mobile gutters are 16px. Stack cramped columns, keep controls reachable, never scroll horizontally.
 
 ## Whitespace
@@ -147,12 +199,12 @@ All motion uses springs, as in Apple's apps: defined by a perceived duration and
 - Keep ambient animation away from reading areas.
 - Under `prefers-reduced-motion`, springs lose their bounce and movement on x, y, or z becomes a cross-fade; no blur or depth animation. Feedback must still be understandable without animation.
 
-CSS approximations of the three springs, for transitions that don't need to keep velocity:
+CSS approximations of the three springs, for transitions that don't need to keep velocity. `nam-theme` ships them as `ease-spring-smooth`, `ease-spring-snappy`, and `ease-spring-bouncy`; pair each with its duration (735ms, 697ms, 819ms):
 
 ```css
---spring-smooth: 0.735s linear(0,0.039,0.127,0.236,0.349,0.455,0.551,0.634,0.705,0.764,0.812,0.852,0.883,0.909,0.929,0.945,0.957,0.967,0.974,0.98,0.985,0.988,0.991,0.993,0.995,0.996,0.997,0.998,0.998,0.999,1);
---spring-snappy: 0.697s linear(0,0.036,0.122,0.233,0.352,0.468,0.574,0.666,0.745,0.81,0.862,0.903,0.935,0.958,0.975,0.987,0.996,1.001,1.004,1.006,1.006,1.006,1.006,1.005,1.004,1.004,1.003,1.002,1.002,1.001,1);
---spring-bouncy: 0.819s linear(0,0.05,0.169,0.319,0.475,0.62,0.745,0.846,0.923,0.977,1.013,1.034,1.044,1.046,1.043,1.037,1.03,1.023,1.016,1.011,1.006,1.003,1.001,0.999,0.998,0.998,0.998,0.998,0.998,0.999,1);
+--ease-spring-smooth: linear(0,0.039,0.127,0.236,0.349,0.455,0.551,0.634,0.705,0.764,0.812,0.852,0.883,0.909,0.929,0.945,0.957,0.967,0.974,0.98,0.985,0.988,0.991,0.993,0.995,0.996,0.997,0.998,0.998,0.999,1);
+--ease-spring-snappy: linear(0,0.036,0.122,0.233,0.352,0.468,0.574,0.666,0.745,0.81,0.862,0.903,0.935,0.958,0.975,0.987,0.996,1.001,1.004,1.006,1.006,1.006,1.006,1.005,1.004,1.004,1.003,1.002,1.002,1.001,1);
+--ease-spring-bouncy: linear(0,0.05,0.169,0.319,0.475,0.62,0.745,0.846,0.923,0.977,1.013,1.034,1.044,1.046,1.043,1.037,1.03,1.023,1.016,1.011,1.006,1.003,1.001,0.999,0.998,0.998,0.998,0.998,0.998,0.999,1);
 ```
 
 Tooling, one per element, never two animating the same one:
@@ -172,6 +224,8 @@ Tooling, one per element, never two animating the same one:
 - Icon-only controls need an accessible name and a tooltip. Decorative icons are hidden from assistive technology.
 
 - The container decides filled or outlined, as in Apple's apps: filled in tab bars and selected states, outlined in toolbars and lists.
+- Rendering modes, as with SF Symbols: monochrome by default; hierarchical (a secondary layer at about 50% opacity) when an icon has a primary and a secondary part; multicolor only when the colors are intrinsic (a weather sun, a battery level). A changing value may fill the icon progressively (signal bars), never to show depth.
+- Settings-style rows may lead with an icon tile: a white glyph on a rounded square in a `system-*` color, one color per kind of setting. Apple publishes no size; observed is 29px with 7px corners.
 
 ❌ Don't: invent metaphors, mix filled and outlined styles within one container, or use sparkle icons to signal AI or "magic".
 

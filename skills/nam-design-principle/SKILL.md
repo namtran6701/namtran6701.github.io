@@ -23,7 +23,7 @@ Underneath all three: clarity without clutter. Never add text to explain what th
 2. Read [foundations.md](foundations.md) for tokens: color roles, type styles, spacing, motion.
 3. Read [patterns.md](patterns.md) for the flows involved: forms, loading, feedback, destructive actions, navigation.
 4. Read [components.md](components.md) for each component you build or use.
-5. Read [data.md](data.md) for any chart, KPI tile, data table, or dashboard.
+5. Read [data.md](data.md) for any chart, KPI tile, data table, or dashboard, and [charts.md](charts.md) to pick the chart form.
 6. Run the checklist below before calling it done.
 
 **Reviewing UI**
@@ -34,10 +34,11 @@ Underneath all three: clarity without clutter. Never add text to explain what th
 
 | File | Covers |
 |---|---|
-| [foundations.md](foundations.md) | Color, typography, layout, whitespace, motion, icons, accessibility, writing, dark mode, materials |
-| [patterns.md](patterns.md) | Feedback, loading, forms, actions, destructive actions, interruptions, navigation, edge states |
-| [components.md](components.md) | Buttons, text fields, dialogs, sheets, toasts, menus, navigation bars, grouped lists, cards, empty states |
+| [foundations.md](foundations.md) | Color roles, system palette, increased contrast, typography and tracking, layout, whitespace, motion, icons, accessibility, writing, dark mode, materials |
+| [patterns.md](patterns.md) | Feedback, loading, refresh, forms, actions, destructive actions, interruptions and unsaved changes, navigation structure, search, undo, launch and onboarding, permissions, settings, sharing, edge states |
+| [components.md](components.md) | Buttons, text and search fields, alerts, confirmation dialogs, sheets, popovers, toasts, tooltips, menus, context menus, swipe actions, switches, checkboxes and radios, segmented controls, steppers, sliders, pickers, progress, badges, top bars, tab bars and sidebars, grouped lists, cards, empty states |
 | [data.md](data.md) | Dashboard hierarchy, KPI tiles, chart choice, creative forms and polish, Apple-style chart anatomy, annotations, chart marks, honesty check, series colors, accessibility, tables, number formatting, uncertainty and sample size, render check, data states, charts in video |
+| [charts.md](charts.md) | Apple chart catalog: which form each Apple app uses for which question, gauges, pies |
 
 ## AI slop tells
 
