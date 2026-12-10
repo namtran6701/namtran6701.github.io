@@ -4,7 +4,7 @@
   "title": "Date range field",
   "description": "Set start and end dates for reporting, exports, or scheduling.",
   "registryDependencies": [
-    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+    "https://namtran6701.github.io/r/nam-theme.json"
   ],
   "files": [
     {

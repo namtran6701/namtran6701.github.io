@@ -67,9 +67,7 @@ npm run build
   "type": "registry:block",
   "title": "My card",
   "description": "Describe when you would use it.",
-  "registryDependencies": [
-    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-  ],
+  "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"],
   "files": [{ "path": "registry/my-card.tsx", "type": "registry:component" }]
 }
 ```
@@ -91,7 +89,7 @@ Use props for app-specific text, data, and callbacks. Components read their colo
 Use a React + TypeScript + Tailwind project with shadcn initialized. Follow https://ui.shadcn.com/docs/installation for your framework. Then use the gallery's **Open a design → Copy install command** button, or:
 
 ```bash
-npx shadcn@latest add https://namtran6701.github.io/Nam-Design-System/r/metric-card.json
+npx shadcn@latest add https://namtran6701.github.io/r/metric-card.json
 ```
 
 Import `MetricCard` from the installed location printed by the CLI (normally your configured components directory):
@@ -112,7 +110,7 @@ Installation copies source into your app. Updates are intentional, not automatic
 
 In repository **Settings → Pages → Build and deployment**, choose **GitHub Actions** as the source. The included workflow builds on every push to `main`, then publishes `dist/`. Pull requests only run the build.
 
-Gallery: https://namtran6701.github.io/Nam-Design-System/
+Gallery: https://namtran6701.github.io/
 
 The site and component source served by Pages are public. No paid Figma plan, database, or API key is needed. The relative Vite base also supports other static hosts: build with `npm run build` and publish `dist`.
 

@@ -4,7 +4,7 @@
   "title": "Metric sparkline",
   "description": "Show the direction of a metric over time in a small dashboard footprint.",
   "registryDependencies": [
-    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+    "https://namtran6701.github.io/r/nam-theme.json"
   ],
   "files": [
     {

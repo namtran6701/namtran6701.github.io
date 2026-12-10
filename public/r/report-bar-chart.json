@@ -4,7 +4,7 @@
   "title": "Report bar chart",
   "description": "Compare category totals with horizontal bars and exact values.",
   "registryDependencies": [
-    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+    "https://namtran6701.github.io/r/nam-theme.json"
   ],
   "files": [
     {

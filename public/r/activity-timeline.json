@@ -4,7 +4,7 @@
   "title": "Activity timeline",
   "description": "List dated changes, approvals, and handoffs in chronological order.",
   "registryDependencies": [
-    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+    "https://namtran6701.github.io/r/nam-theme.json"
   ],
   "files": [
     {

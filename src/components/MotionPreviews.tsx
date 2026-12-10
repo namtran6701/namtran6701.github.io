@@ -10,7 +10,7 @@ import { NumberTicker } from "../../registry/number-ticker";
 import { PreviewRail } from "../../registry/preview-rail";
 import { SpringAccordion } from "../../registry/spring-accordion";
 
-const repository = "https://github.com/namtran6701/Nam-Design-System";
+const repository = "https://github.com/namtran6701/namtran6701.github.io";
 
 const destinations = [
   {

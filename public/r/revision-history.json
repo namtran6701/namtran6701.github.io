@@ -4,7 +4,7 @@
   "title": "Revision history",
   "description": "Inspect earlier record versions, who changed them, and the previous and new values.",
   "registryDependencies": [
-    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+    "https://namtran6701.github.io/r/nam-theme.json"
   ],
   "files": [
     {

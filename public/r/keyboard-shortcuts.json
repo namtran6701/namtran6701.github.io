@@ -4,7 +4,7 @@
   "title": "Keyboard shortcuts",
   "description": "Show the keyboard commands that apply in a workspace.",
   "registryDependencies": [
-    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+    "https://namtran6701.github.io/r/nam-theme.json"
   ],
   "files": [
     {

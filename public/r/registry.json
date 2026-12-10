@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "nam-design-system",
-  "homepage": "https://github.com/namtran6701/Nam-Design-System",
+  "homepage": "https://github.com/namtran6701",
   "items": [
     {
       "name": "nam-theme",
@@ -87,7 +87,7 @@
         }
       ],
       "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+        "https://namtran6701.github.io/r/nam-theme.json"
       ],
       "categories": ["forms"]
     },
@@ -107,9 +107,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "empty-state",
@@ -123,7 +121,7 @@
         }
       ],
       "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+        "https://namtran6701.github.io/r/nam-theme.json"
       ],
       "categories": ["feedback"]
     },
@@ -149,9 +147,7 @@
           "target": "components/feedback-widget/motion-button.tsx"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "hook-sidebar",
@@ -166,9 +162,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "expandable-tabs",
@@ -186,9 +180,7 @@
           "type": "registry:component"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "preview-rail",
@@ -206,9 +198,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "spring-accordion",
@@ -226,9 +216,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "number-ticker",
@@ -246,9 +234,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "scroll-progress",
@@ -263,9 +249,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "animated-switch",
@@ -283,9 +267,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "animated-checkbox",
@@ -303,9 +285,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "range-slider",
@@ -323,9 +303,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "adaptive-stepper",
@@ -343,9 +321,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "color-selector",
@@ -363,9 +339,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "animated-tabs",
@@ -383,9 +357,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "animated-pagination",
@@ -403,9 +375,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "animated-breadcrumb",
@@ -423,9 +393,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "animated-badge",
@@ -443,9 +411,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "animated-alert",
@@ -463,9 +429,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "animated-avatar-group",
@@ -483,9 +447,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "loading-indicator",
@@ -503,9 +465,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "validated-input",
@@ -529,9 +489,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "select-field",
@@ -555,9 +513,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "searchable-combobox",
@@ -585,9 +541,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "multi-select",
@@ -615,9 +569,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "animated-radio-group",
@@ -636,9 +588,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "date-range-field",
@@ -661,9 +611,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "file-upload",
@@ -683,9 +631,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "sortable-data-table",
@@ -705,9 +651,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "metric-card",
@@ -726,9 +670,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "metric-sparkline",
@@ -747,9 +689,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "report-bar-chart",
@@ -768,9 +708,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "distribution-chart",
@@ -789,9 +727,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "file-tree",
@@ -811,9 +747,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "activity-timeline",
@@ -832,9 +766,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "reorder-list",
@@ -854,9 +786,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "action-menu",
@@ -880,9 +810,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "filter-popover",
@@ -906,9 +834,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "help-tooltip",
@@ -932,9 +858,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "command-palette",
@@ -958,9 +882,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "record-drawer",
@@ -984,9 +906,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "confirmation-dialog",
@@ -1010,9 +930,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "workspace-sidebar",
@@ -1036,9 +954,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "bulk-action-bar",
@@ -1062,9 +978,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "app-theme-toggle",
@@ -1088,9 +1002,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "toast-stack",
@@ -1114,9 +1026,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "notification-inbox",
@@ -1140,9 +1050,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "workflow-stepper",
@@ -1166,9 +1074,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "animated-work-queue",
@@ -1188,9 +1094,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "copy-field",
@@ -1214,9 +1118,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "keyboard-shortcuts",
@@ -1235,9 +1137,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "password-field",
@@ -1261,9 +1161,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "deployment-checklist",
@@ -1290,7 +1188,7 @@
         }
       ],
       "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+        "https://namtran6701.github.io/r/nam-theme.json"
       ],
       "dependencies": ["lucide-react"]
     },
@@ -1317,9 +1215,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "skeleton",
@@ -1340,9 +1236,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "progress",
@@ -1368,9 +1262,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "resizable-panels",
@@ -1400,9 +1292,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "toggle-group",
@@ -1423,9 +1313,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     },
     {
       "name": "agent-status",
@@ -1456,9 +1344,7 @@
           "type": "registry:ui"
         }
       ],
-      "registryDependencies": [
-        "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
-      ]
+      "registryDependencies": ["https://namtran6701.github.io/r/nam-theme.json"]
     }
   ]
 }

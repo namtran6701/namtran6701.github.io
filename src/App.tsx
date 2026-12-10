@@ -56,7 +56,8 @@ const sources = import.meta.glob<string>("../registry/*.tsx", {
   import: "default",
 });
 
-const repo = "https://github.com/namtran6701/Nam-Design-System";
+const repo = "https://github.com/namtran6701/namtran6701.github.io";
+const profile = "https://github.com/namtran6701";
 
 function command(item: CatalogItem) {
   return `npx shadcn@latest add ${new URL(`r/${item.name}.json`, new URL(".", window.location.href)).href}`;
@@ -328,8 +329,13 @@ export default function App() {
               <Moon size={18} aria-hidden="true" />
             )}
           </button>
-          <a className="repo-link" href={repo} target="_blank" rel="noreferrer">
-            <Code2 size={17} aria-hidden="true" /> GitHub repository{" "}
+          <a
+            className="repo-link"
+            href={profile}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <Code2 size={17} aria-hidden="true" /> GitHub{" "}
             <ArrowUpRight size={15} aria-hidden="true" />
           </a>
         </div>

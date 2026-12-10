@@ -4,7 +4,7 @@
   "title": "Radio group",
   "description": "Choose one of several named options and see their tradeoffs side by side.",
   "registryDependencies": [
-    "https://namtran6701.github.io/Nam-Design-System/r/nam-theme.json"
+    "https://namtran6701.github.io/r/nam-theme.json"
   ],
   "files": [
     {
