@@ -37,7 +37,7 @@ Underneath all three: clarity without clutter. Never add text to explain what th
 | [foundations.md](foundations.md) | Color roles, system palette, increased contrast, typography and tracking, layout, whitespace, motion, icons, accessibility, writing, dark mode, materials |
 | [patterns.md](patterns.md) | Feedback, loading, refresh, forms, actions, destructive actions, interruptions and unsaved changes, navigation structure, search, undo, launch and onboarding, permissions, settings, sharing, edge states |
 | [components.md](components.md) | Buttons, text and search fields, alerts, confirmation dialogs, sheets, popovers, toasts, tooltips, menus, context menus, swipe actions, switches, checkboxes and radios, segmented controls, steppers, sliders, pickers, progress, badges, top bars, tab bars and sidebars, grouped lists, cards, empty states |
-| [data.md](data.md) | Dashboard hierarchy, KPI tiles, chart choice, creative forms and polish, Apple-style chart anatomy, annotations, chart marks, honesty check, series colors, accessibility, tables, number formatting, uncertainty and sample size, render check, data states, charts in video |
+| [data.md](data.md) | Dashboard hierarchy, KPI tiles, message-first chart choice and chart sequences, chart choice, creative forms and polish, Apple-style chart anatomy, annotations, chart marks, honesty check, series colors, accessibility, tables, number formatting, uncertainty and sample size, render check, data states, charts in video |
 | [charts.md](charts.md) | Apple chart catalog: which form each Apple app uses for which question, gauges, pies |
 
 ## AI slop tells
@@ -72,6 +72,7 @@ Patterns that make a design read as AI-generated. Each rule lives in the section
 - Sheets guard unsaved changes on every way of dismissing them.
 - No colored accent stripes (thick left or top borders) on cards, banners, or tiles. For segment or persona identity, tint the whole card (soft color wash plus same-hue hairline border).
 - Dashboards: the key number is top-left and largest, every KPI has context (vs period or target), chart titles state the takeaway, numbers are right-aligned with tabular figures.
+- Charts in reports and decks: the takeaway sentence was written first, the form proves it, and a sequence's titles alone tell the story.
 - Charts: a common form (bar, line, point, range) unless a novel one is central to the view and taught; base size shown; a source line on reports and published analysis; palette tested for color blindness; text alternative states the takeaway.
 - Charts were opened in the browser (or rendered as stills, for video) and screenshotted at desktop and phone width: the takeaway reads in five seconds, no labels collide or clip, and values match the source.
 - None of the [AI slop tells](#ai-slop-tells).
@@ -80,5 +81,5 @@ Patterns that make a design read as AI-generated. Each rule lives in the section
 ## Apple references
 
 - HIG: [Color](https://developer.apple.com/design/human-interface-guidelines/color), [Typography](https://developer.apple.com/design/human-interface-guidelines/typography), [Materials](https://developer.apple.com/design/human-interface-guidelines/materials), [Charts](https://developer.apple.com/design/human-interface-guidelines/charts), [Charting data](https://developer.apple.com/design/human-interface-guidelines/charting-data)
-- WWDC22: [Design an effective chart](https://developer.apple.com/videos/play/wwdc2022/110340/), [Design app experiences with charts](https://developer.apple.com/videos/play/wwdc2022/110342/)
+- WWDC22: [Design an effective chart](https://developer.apple.com/videos/play/wwdc2022/110340/), [Design app experiences with charts](https://developer.apple.com/videos/play/wwdc2022/110342/); WWDC23: [Explore pie charts and interactivity in Swift Charts](https://developer.apple.com/videos/play/wwdc2023/10037/)
 - [Apple Design Resources](https://developer.apple.com/design/resources/) for exact color values and UI kits.

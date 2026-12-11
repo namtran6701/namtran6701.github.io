@@ -24,6 +24,39 @@ Charts, KPI tiles, tables, and dashboards. Builds on [foundations.md](foundation
 
 ❌ Don't: a gauge or donut for an unbounded number, or a colored delta pill on every tile.
 
+## Start from the message
+
+Apple starts here too: decide what people should learn before choosing a chart ([Design an effective chart](https://developer.apple.com/videos/play/wwdc2022/110340/)). Product charts of a person's own data answer a question; take their form from [charts.md](charts.md). Reports, decks, client readouts, and published analysis make a point:
+
+1. Write the takeaway as one sentence with a number before choosing a form ("Pros trust us twice as much as the category leader"). It becomes the title.
+2. Pick the form that proves that sentence, from the table below. The same data gets a different chart for a different message.
+3. Choose the one comparison that gives the number meaning: vs target, last period, competitors, or the average. Other comparisons go in a tooltip, table, or appendix.
+4. Fit the audience: executives get the answer and one chart; analysts get the same chart plus filters, the breakdown, and "view as table".
+
+| The message | Form | Emphasis |
+|---|---|---|
+| We lead, or X is biggest | Sorted horizontal bar | The hero bar in `chart-1`, the rest `chart-muted` |
+| The gap closed or widened | Dumbbell; slope chart for 2–10 items | The gap labeled with its value |
+| It changed when something happened | Line or columns | The event as an annotated rule |
+| On or off track | Line or bar against a target rule; capacity bar for one value | The shortfall or surplus labeled |
+| A few things make up most of it | Sorted bar, top 3 colored and the rest gray | The share the top items account for |
+| What drove the change | Waterfall from start to end value, sorted by size | The biggest driver |
+| X moves with Y | Scatter with a trend line | The points the message is about, labeled |
+| This is unusual | Dot or strip plot, or points against a typical-range band | The outlier labeled |
+| Groups disagree | Diverging bar or dot plot, centered on the average or zero | The group the message is about |
+| N in 10 do this | Waffle, or a big number with one line of context | The share |
+| Ranks shifted | Bump chart | The mover |
+| People move between stages | Sankey, or slope for two stages | The biggest flow or leak |
+
+**Several charts in a row** (decks, reports, long pages)
+- One chart, one idea. A title that needs "and" is two charts.
+- Order them as an argument: where we stand, what changed or what's wrong, why, what to do. Read in order, the titles alone tell the story.
+- Keep an entity's color and a shared metric's scale the same across every chart.
+- Build up instead of revealing everything at once: the context first, then the same chart with the hero added.
+- The last chart's title says what to do, not just what happened.
+
+❌ Don't: choose a chart before writing the takeaway, show every comparison the data allows, or title a sequence of charts with metric names.
+
 ## Choosing a chart
 
 Pick by the relationship you're showing, not by variety.
@@ -89,6 +122,7 @@ Apple prefers common chart types: a bar, line, point, or range chart styled well
 - Pick by data shape: [From Data to Viz](https://www.data-to-viz.com/), [Data Viz Project](https://datavizproject.com/), [Data Visualisation Catalogue](https://datavizcatalogue.com/), [FT Visual Vocabulary](https://github.com/Financial-Times/chart-doctor/tree/main/visual-vocabulary).
 - Inspiration: [Information is Beautiful Awards](https://www.informationisbeautifulawards.com/showcase), [The Pudding](https://pudding.cool/), [Visual Cinnamon](https://www.visualcinnamon.com/portfolio/), [Dear Data](https://www.dear-data.com/), [Flourish gallery](https://public.flourish.studio/).
 - Try unusual forms fast: [RAWGraphs](https://www.rawgraphs.io/).
+- Story and message-first choice: [Storytelling with Data](https://www.storytellingwithdata.com/) (Cole Nussbaumer Knaflic); the FT Visual Vocabulary above, which groups forms by message.
 
 ## Telling the story on the chart
 
