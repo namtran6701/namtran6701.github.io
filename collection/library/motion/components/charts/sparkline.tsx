@@ -136,7 +136,10 @@ export function Sparkline({
     baseline ? areaPath(read(c), c[0], curve) : "",
   );
 
-  const lastIndex = values.findLastIndex((value) => value !== null);
+  const lastIndex = values.reduce<number>(
+    (found, value, index) => (value !== null ? index : found),
+    -1,
+  );
   const firstIndex = values.findIndex((value) => value !== null);
   const last = lastIndex >= 0 ? (values[lastIndex] as number) : null;
   const first = firstIndex >= 0 ? (values[firstIndex] as number) : null;

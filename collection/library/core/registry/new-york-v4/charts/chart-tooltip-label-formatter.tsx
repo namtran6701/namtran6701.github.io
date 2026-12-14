@@ -76,7 +76,7 @@ export function ChartTooltipLabelFormatter() {
               content={
                 <ChartTooltipContent
                   labelFormatter={(value) => {
-                    return new Date(value).toLocaleDateString("en-US", {
+                    return new Date(value as string).toLocaleDateString("en-US", {
                       day: "numeric",
                       month: "long",
                       year: "numeric",

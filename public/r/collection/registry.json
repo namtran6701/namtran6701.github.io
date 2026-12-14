@@ -261,6 +261,11 @@
           "target": "components/nam/agent-activity/components/agents/agent-activity/messages.ts"
         },
         {
+          "path": "registry-collection/agent-activity/components/agents/agent-activity/types.ts",
+          "type": "registry:component",
+          "target": "components/nam/agent-activity/components/agents/agent-activity/types.ts"
+        },
+        {
           "path": "registry-collection/agent-activity/components/motion/text-shimmer.tsx",
           "type": "registry:component",
           "target": "components/nam/agent-activity/components/motion/text-shimmer.tsx"
@@ -468,6 +473,11 @@
           "path": "registry-collection/ai-sidebar/components/agents/ai-sidebar/tree.ts",
           "type": "registry:component",
           "target": "components/nam/ai-sidebar/components/agents/ai-sidebar/tree.ts"
+        },
+        {
+          "path": "registry-collection/ai-sidebar/components/agents/ai-sidebar/types.ts",
+          "type": "registry:component",
+          "target": "components/nam/ai-sidebar/components/agents/ai-sidebar/types.ts"
         },
         {
           "path": "registry-collection/ai-sidebar/lib/hooks/use-focus-trap.ts",
@@ -1519,6 +1529,11 @@
           "target": "components/nam/animated-toast-stack/components/motion/animated-toast-stack/toast-body.tsx"
         },
         {
+          "path": "registry-collection/animated-toast-stack/components/motion/animated-toast-stack/types.ts",
+          "type": "registry:component",
+          "target": "components/nam/animated-toast-stack/components/motion/animated-toast-stack/types.ts"
+        },
+        {
           "path": "registry-collection/animated-toast-stack/components/motion/animated-toast-stack/use-content-size.ts",
           "type": "registry:component",
           "target": "components/nam/animated-toast-stack/components/motion/animated-toast-stack/use-content-size.ts"
@@ -1703,6 +1718,11 @@
           "path": "registry-collection/approval-card/components/agents/approval-card/messages.ts",
           "type": "registry:component",
           "target": "components/nam/approval-card/components/agents/approval-card/messages.ts"
+        },
+        {
+          "path": "registry-collection/approval-card/components/agents/approval-card/types.ts",
+          "type": "registry:component",
+          "target": "components/nam/approval-card/components/agents/approval-card/types.ts"
         },
         {
           "path": "registry-collection/approval-card/components/motion/action-swap.tsx",
@@ -2106,6 +2126,11 @@
           "target": "components/nam/table-async/components/motion/table/table-header.tsx"
         },
         {
+          "path": "registry-collection/table-async/components/motion/table/types.ts",
+          "type": "registry:component",
+          "target": "components/nam/table-async/components/motion/table/types.ts"
+        },
+        {
           "path": "registry-collection/table-async/components/motion/table/use-column-reorder.ts",
           "type": "registry:component",
           "target": "components/nam/table-async/components/motion/table/use-column-reorder.ts"
@@ -2235,6 +2260,11 @@
           "path": "registry-collection/attachment-upload/components/motion/attachment-upload/messages.ts",
           "type": "registry:component",
           "target": "components/nam/attachment-upload/components/motion/attachment-upload/messages.ts"
+        },
+        {
+          "path": "registry-collection/attachment-upload/components/motion/attachment-upload/types.ts",
+          "type": "registry:component",
+          "target": "components/nam/attachment-upload/components/motion/attachment-upload/types.ts"
         },
         {
           "path": "registry-collection/attachment-upload/components/motion/attachment-upload/use-controllable-list.ts",
@@ -4893,6 +4923,11 @@
           "target": "components/nam/chat-app/components/agents/agent-activity/messages.ts"
         },
         {
+          "path": "registry-collection/chat-app/components/agents/agent-activity/types.ts",
+          "type": "registry:component",
+          "target": "components/nam/chat-app/components/agents/agent-activity/types.ts"
+        },
+        {
           "path": "registry-collection/chat-app/components/agents/ai-sidebar/messages.ts",
           "type": "registry:component",
           "target": "components/nam/chat-app/components/agents/ai-sidebar/messages.ts"
@@ -4906,6 +4941,11 @@
           "path": "registry-collection/chat-app/components/agents/ai-sidebar/tree.ts",
           "type": "registry:component",
           "target": "components/nam/chat-app/components/agents/ai-sidebar/tree.ts"
+        },
+        {
+          "path": "registry-collection/chat-app/components/agents/ai-sidebar/types.ts",
+          "type": "registry:component",
+          "target": "components/nam/chat-app/components/agents/ai-sidebar/types.ts"
         },
         {
           "path": "registry-collection/chat-app/components/agents/clip-resize-frame.tsx",
@@ -4946,6 +4986,11 @@
           "path": "registry-collection/chat-app/components/agents/approval-card/messages.ts",
           "type": "registry:component",
           "target": "components/nam/chat-app/components/agents/approval-card/messages.ts"
+        },
+        {
+          "path": "registry-collection/chat-app/components/agents/approval-card/types.ts",
+          "type": "registry:component",
+          "target": "components/nam/chat-app/components/agents/approval-card/types.ts"
         },
         {
           "path": "registry-collection/chat-app/components/agents/agent-code.tsx",
@@ -6818,6 +6863,11 @@
           "target": "components/nam/table/components/motion/table/table-header.tsx"
         },
         {
+          "path": "registry-collection/table/components/motion/table/types.ts",
+          "type": "registry:component",
+          "target": "components/nam/table/components/motion/table/types.ts"
+        },
+        {
           "path": "registry-collection/table/components/motion/table/use-column-reorder.ts",
           "type": "registry:component",
           "target": "components/nam/table/components/motion/table/use-column-reorder.ts"
@@ -6987,6 +7037,11 @@
           "path": "registry-collection/date-range-picker/components/motion/date-range-picker/messages.ts",
           "type": "registry:component",
           "target": "components/nam/date-range-picker/components/motion/date-range-picker/messages.ts"
+        },
+        {
+          "path": "registry-collection/date-range-picker/components/motion/date-range-picker/types.ts",
+          "type": "registry:component",
+          "target": "components/nam/date-range-picker/components/motion/date-range-picker/types.ts"
         },
         {
           "path": "registry-collection/date-range-picker/components/motion/date-range-picker/use-date-range-picker.ts",
@@ -8010,6 +8065,11 @@
           "target": "components/nam/table-editable/components/motion/table/table-header.tsx"
         },
         {
+          "path": "registry-collection/table-editable/components/motion/table/types.ts",
+          "type": "registry:component",
+          "target": "components/nam/table-editable/components/motion/table/types.ts"
+        },
+        {
           "path": "registry-collection/table-editable/components/motion/table/use-column-reorder.ts",
           "type": "registry:component",
           "target": "components/nam/table-editable/components/motion/table/use-column-reorder.ts"
@@ -8555,6 +8615,11 @@
           "target": "components/nam/file-diff/lib/utils.ts"
         },
         {
+          "path": "registry-collection/file-diff/components/agents/tool-result.tsx",
+          "type": "registry:component",
+          "target": "components/nam/file-diff/components/agents/tool-result.tsx"
+        },
+        {
           "path": "registry-collection/file-diff/components/motion/tooltip-surface.tsx",
           "type": "registry:component",
           "target": "components/nam/file-diff/components/motion/tooltip-surface.tsx"
@@ -8600,6 +8665,11 @@
           "target": "components/nam/file-diff/lib/hooks/use-controllable.ts"
         },
         {
+          "path": "registry-collection/file-diff/components/motion/action-swap-roll.tsx",
+          "type": "registry:component",
+          "target": "components/nam/file-diff/components/motion/action-swap-roll.tsx"
+        },
+        {
           "path": "registry-collection/file-diff/lib/layers.ts",
           "type": "registry:component",
           "target": "components/nam/file-diff/lib/layers.ts"
@@ -8608,6 +8678,11 @@
           "path": "registry-collection/file-diff/lib/touch.ts",
           "type": "registry:component",
           "target": "components/nam/file-diff/lib/touch.ts"
+        },
+        {
+          "path": "registry-collection/file-diff/components/motion/action-swap.tsx",
+          "type": "registry:component",
+          "target": "components/nam/file-diff/components/motion/action-swap.tsx"
         },
         {
           "path": "registry-collection/file-diff/THIRD_PARTY_NOTICE.txt",
@@ -9494,6 +9569,11 @@
           "path": "registry-collection/heat-calendar/components/charts/heat-calendar/tooltip.tsx",
           "type": "registry:component",
           "target": "components/nam/heat-calendar/components/charts/heat-calendar/tooltip.tsx"
+        },
+        {
+          "path": "registry-collection/heat-calendar/components/charts/heat-calendar/types.ts",
+          "type": "registry:component",
+          "target": "components/nam/heat-calendar/components/charts/heat-calendar/types.ts"
         },
         {
           "path": "registry-collection/heat-calendar/components/charts/heat-calendar/messages.ts",
@@ -13106,6 +13186,11 @@
           "target": "components/nam/swap/components/motion/swap/token-picker.tsx"
         },
         {
+          "path": "registry-collection/swap/components/motion/swap/types.ts",
+          "type": "registry:component",
+          "target": "components/nam/swap/components/motion/swap/types.ts"
+        },
+        {
           "path": "registry-collection/swap/components/motion/swap/utils.ts",
           "type": "registry:component",
           "target": "components/nam/swap/components/motion/swap/utils.ts"
@@ -14371,6 +14456,11 @@
           "target": "components/nam/price-target-fan/components/charts/price-target-fan/plot.tsx"
         },
         {
+          "path": "registry-collection/price-target-fan/components/charts/price-target-fan/types.ts",
+          "type": "registry:component",
+          "target": "components/nam/price-target-fan/components/charts/price-target-fan/types.ts"
+        },
+        {
           "path": "registry-collection/price-target-fan/components/charts/price-target-fan/messages.ts",
           "type": "registry:component",
           "target": "components/nam/price-target-fan/components/charts/price-target-fan/messages.ts"
@@ -15607,6 +15697,11 @@
           "path": "registry-collection/returns-calendar/components/charts/returns-calendar/tooltip.tsx",
           "type": "registry:component",
           "target": "components/nam/returns-calendar/components/charts/returns-calendar/tooltip.tsx"
+        },
+        {
+          "path": "registry-collection/returns-calendar/components/charts/returns-calendar/types.ts",
+          "type": "registry:component",
+          "target": "components/nam/returns-calendar/components/charts/returns-calendar/types.ts"
         },
         {
           "path": "registry-collection/returns-calendar/components/charts/returns-calendar/messages.ts",
@@ -17774,6 +17869,11 @@
           "target": "components/nam/streaming-response/components/previews/agents/streaming-response.preview.tsx"
         },
         {
+          "path": "registry-collection/streaming-response/components/agents/citations.tsx",
+          "type": "registry:component",
+          "target": "components/nam/streaming-response/components/agents/citations.tsx"
+        },
+        {
           "path": "registry-collection/streaming-response/components/agents/streaming-response.tsx",
           "type": "registry:component",
           "target": "components/nam/streaming-response/components/agents/streaming-response.tsx"
@@ -17784,9 +17884,24 @@
           "target": "components/nam/streaming-response/components/agents/agent-disclosure.tsx"
         },
         {
-          "path": "registry-collection/streaming-response/components/agents/citations.tsx",
+          "path": "registry-collection/streaming-response/lib/ease.ts",
           "type": "registry:component",
-          "target": "components/nam/streaming-response/components/agents/citations.tsx"
+          "target": "components/nam/streaming-response/lib/ease.ts"
+        },
+        {
+          "path": "registry-collection/streaming-response/lib/hooks/use-favicon.ts",
+          "type": "registry:component",
+          "target": "components/nam/streaming-response/lib/hooks/use-favicon.ts"
+        },
+        {
+          "path": "registry-collection/streaming-response/lib/i18n.tsx",
+          "type": "registry:component",
+          "target": "components/nam/streaming-response/lib/i18n.tsx"
+        },
+        {
+          "path": "registry-collection/streaming-response/lib/utils.ts",
+          "type": "registry:component",
+          "target": "components/nam/streaming-response/lib/utils.ts"
         },
         {
           "path": "registry-collection/streaming-response/components/agents/icon-swap.tsx",
@@ -17804,29 +17919,14 @@
           "target": "components/nam/streaming-response/components/motion/tooltip.tsx"
         },
         {
-          "path": "registry-collection/streaming-response/lib/ease.ts",
-          "type": "registry:component",
-          "target": "components/nam/streaming-response/lib/ease.ts"
-        },
-        {
           "path": "registry-collection/streaming-response/lib/hooks/use-copy.ts",
           "type": "registry:component",
           "target": "components/nam/streaming-response/lib/hooks/use-copy.ts"
         },
         {
-          "path": "registry-collection/streaming-response/lib/i18n.tsx",
+          "path": "registry-collection/streaming-response/lib/favicon.ts",
           "type": "registry:component",
-          "target": "components/nam/streaming-response/lib/i18n.tsx"
-        },
-        {
-          "path": "registry-collection/streaming-response/lib/utils.ts",
-          "type": "registry:component",
-          "target": "components/nam/streaming-response/lib/utils.ts"
-        },
-        {
-          "path": "registry-collection/streaming-response/lib/hooks/use-favicon.ts",
-          "type": "registry:component",
-          "target": "components/nam/streaming-response/lib/hooks/use-favicon.ts"
+          "target": "components/nam/streaming-response/lib/favicon.ts"
         },
         {
           "path": "registry-collection/streaming-response/components/motion/tooltip-surface.tsx",
@@ -17867,11 +17967,6 @@
           "path": "registry-collection/streaming-response/components/motion/tooltip/use-position.ts",
           "type": "registry:component",
           "target": "components/nam/streaming-response/components/motion/tooltip/use-position.ts"
-        },
-        {
-          "path": "registry-collection/streaming-response/lib/favicon.ts",
-          "type": "registry:component",
-          "target": "components/nam/streaming-response/lib/favicon.ts"
         },
         {
           "path": "registry-collection/streaming-response/lib/layers.ts",
@@ -20385,6 +20480,11 @@
           "path": "registry-collection/wallet-card/components/motion/wallet-card/search-bar.tsx",
           "type": "registry:component",
           "target": "components/nam/wallet-card/components/motion/wallet-card/search-bar.tsx"
+        },
+        {
+          "path": "registry-collection/wallet-card/components/motion/wallet-card/types.ts",
+          "type": "registry:component",
+          "target": "components/nam/wallet-card/components/motion/wallet-card/types.ts"
         },
         {
           "path": "registry-collection/wallet-card/components/motion/button/base.tsx",

@@ -29,6 +29,9 @@ import {
   type SankeyNode,
 } from "./model.ts";
 
+// Bundlers replace process.env.NODE_ENV; declared here so no Node types are needed.
+declare const process: { env: { NODE_ENV?: string } };
+
 export interface SankeyChartProps extends ComponentProps<"section"> {
   /** The nodes, each with an id and label. Columns come from the links. */
   nodes: readonly SankeyNode[];

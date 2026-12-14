@@ -71,7 +71,7 @@
     },
     {
       "path": "registry-collection/ai-chat/lib/icon-placeholder.tsx",
-      "content": "import {\n  ArrowDownIcon,\n  CheckIcon,\n  ChevronRightIcon,\n  CopyIcon,\n  Loader2Icon,\n  PanelLeftIcon,\n  SquareIcon,\n  XIcon,\n} from \"lucide-react\";\nimport type { ComponentProps } from \"react\";\n\nconst icons = {\n  ArrowDownIcon,\n  CheckIcon,\n  ChevronRightIcon,\n  CopyIcon,\n  Loader2Icon,\n  PanelLeftIcon,\n  XIcon,\n};\n\nexport function IconPlaceholder({\n  lucide,\n  className,\n}: ComponentProps<typeof SquareIcon> & { lucide: string }) {\n  const Icon = icons[lucide as keyof typeof icons] ?? SquareIcon;\n  return <Icon aria-hidden=\"true\" className={className} />;\n}\n",
+      "content": "import {\n  ArrowDownIcon,\n  CheckIcon,\n  ChevronRightIcon,\n  CopyIcon,\n  Loader2Icon,\n  PanelLeftIcon,\n  SquareIcon,\n  XIcon,\n} from \"lucide-react\";\nimport type { ComponentProps } from \"react\";\n\nconst icons = {\n  ArrowDownIcon,\n  CheckIcon,\n  ChevronRightIcon,\n  CopyIcon,\n  Loader2Icon,\n  PanelLeftIcon,\n  XIcon,\n};\n\nexport function IconPlaceholder({\n  lucide,\n  className,\n}: ComponentProps<typeof SquareIcon> & {\n  lucide: string;\n  tabler?: string;\n  hugeicons?: string;\n  phosphor?: string;\n  remixicon?: string;\n}) {\n  const Icon = icons[lucide as keyof typeof icons] ?? SquareIcon;\n  return <Icon aria-hidden=\"true\" className={className} />;\n}\n",
       "type": "registry:component",
       "target": "components/nam/ai-chat/lib/icon-placeholder.tsx"
     },

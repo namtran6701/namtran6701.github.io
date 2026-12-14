@@ -38,6 +38,9 @@ import {
   useTooltipPointer,
 } from "./tooltip/use-position.ts";
 
+// Bundlers replace process.env.NODE_ENV; declared here so no Node types are needed.
+declare const process: { env: { NODE_ENV?: string } };
+
 export type { TooltipAlign, TooltipSide };
 
 /* -------------------------------------------------------------------------- */

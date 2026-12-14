@@ -330,8 +330,8 @@ export function InlineSlider({
           const next = {
             ArrowRight: stops.find((stop) => stop.value > current)?.value ?? max,
             ArrowUp: stops.find((stop) => stop.value > current)?.value ?? max,
-            ArrowLeft: stops.findLast((stop) => stop.value < current)?.value ?? min,
-            ArrowDown: stops.findLast((stop) => stop.value < current)?.value ?? min,
+            ArrowLeft: [...stops].reverse().find((stop) => stop.value < current)?.value ?? min,
+            ArrowDown: [...stops].reverse().find((stop) => stop.value < current)?.value ?? min,
             Home: min,
             End: max,
             PageUp: max,

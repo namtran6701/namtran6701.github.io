@@ -246,6 +246,20 @@ function exportCollection(slug, entry) {
     const edits = [];
     for (const node of specifiers(source)) {
       const spec = node.value;
+      // "@/" points at the pack root; ship the file and import it relatively.
+      const alias =
+        spec.startsWith("@/") &&
+        resolveLocal(path.join(packRoot, "index"), `./${spec.slice(2)}`);
+      if (alias) {
+        let relative = path.posix.relative(
+          path.posix.dirname(out(file)),
+          out(alias).replace(/\.tsx?$/, ""),
+        );
+        if (!relative.startsWith(".")) relative = `./${relative}`;
+        edits.push([node.start, node.end, JSON.stringify(relative)]);
+        queue.push(alias);
+        continue;
+      }
       // A type-only import is erased at build time, so a missing one is harmless.
       if (!spec.startsWith(".")) {
         if (!spec.startsWith("@/")) deps.add(packageName(spec));

@@ -57,7 +57,7 @@
     },
     {
       "path": "registry-collection/multi-select-2/components/motion/multi-select/messages.ts",
-      "content": "// @ts-nocheck\nimport type { useMessages } from \"@/lib/i18n\";\n\n/** English defaults. Override per instance with `labels`, or app-wide with `LocaleProvider`. */\nexport const multiSelectMessages = {\n  valuePlaceholder: \"Select options\",\n  removeValue: \"Remove {label}\",\n  inputLabel: \"Search options\",\n  inputPlaceholder: \"Search…\",\n  listLabel: \"Options\",\n  empty: \"No options found.\",\n};\n\nexport type MultiSelectMessages = typeof multiSelectMessages;\n\n/** The resolved translator the root hands to its parts. */\nexport type MultiSelectTranslate = ReturnType<\n  typeof useMessages<MultiSelectMessages>\n>;\n",
+      "content": "// @ts-nocheck\nimport type { useMessages } from \"../../../lib/i18n\";\n\n/** English defaults. Override per instance with `labels`, or app-wide with `LocaleProvider`. */\nexport const multiSelectMessages = {\n  valuePlaceholder: \"Select options\",\n  removeValue: \"Remove {label}\",\n  inputLabel: \"Search options\",\n  inputPlaceholder: \"Search…\",\n  listLabel: \"Options\",\n  empty: \"No options found.\",\n};\n\nexport type MultiSelectMessages = typeof multiSelectMessages;\n\n/** The resolved translator the root hands to its parts. */\nexport type MultiSelectTranslate = ReturnType<\n  typeof useMessages<MultiSelectMessages>\n>;\n",
       "type": "registry:component",
       "target": "components/nam/multi-select-2/components/motion/multi-select/messages.ts"
     },
