@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "payment-notification",
+  "title": "Payment Notification",
+  "description": "Payment Notification from the Notifications collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.45.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/payment-notification/entries/payment-notification.tsx",
+      "content": "export { default } from \"../demo/payment-notification.tsx\";\n",
+      "type": "registry:component",
+      "target": "components/nam/payment-notification/entries/payment-notification.tsx"
+    },
+    {
+      "path": "registry-collection/payment-notification/demo/payment-notification.tsx",
+      "content": "// @ts-nocheck\nimport { PaymentNotificationBanner } from \"../components/notifications/payment-notification-banner.tsx\";\nexport default function Demo() { return (<PaymentNotificationBanner />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/payment-notification/demo/payment-notification.tsx"
+    },
+    {
+      "path": "registry-collection/payment-notification/components/notifications/payment-notification-banner.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport {\n  forwardRef,\n  useEffect,\n  useState,\n  type ComponentPropsWithoutRef,\n} from \"react\";\n\nimport { cn } from \"../../lib/cn.ts\";\nimport { Banknote, X } from \"lucide-react\";\n\nconst EXIT_MS = 260;\n\nexport type PaymentNotificationBannerProps = Readonly<\n  {\n    appName?: string;\n    amount?: string;\n    from?: string;\n    time?: string;\n    showTriggerLabel?: string;\n    onDismiss?: () => void;\n    onShow?: () => void;\n  } & ComponentPropsWithoutRef<\"output\">\n>;\n\n// Payment received — iOS grid, emerald tile, amount in body.\nexport const PaymentNotificationBanner = forwardRef<\n  HTMLOutputElement,\n  PaymentNotificationBannerProps\n>(\n  (\n    {\n      className,\n      appName = \"Stripe\",\n      amount = \"$128.00\",\n      from = \"Acme Corp\",\n      time = \"now\",\n      showTriggerLabel = \"Show payment alert\",\n      onDismiss,\n      onShow,\n      ...props\n    },\n    ref,\n  ) => {\n    const [phase, setPhase] = useState<\"open\" | \"closing\" | \"closed\">(\"open\");\n\n    useEffect(() => {\n      if (phase !== \"closing\") return;\n      const timer = globalThis.setTimeout(() => setPhase(\"closed\"), EXIT_MS);\n      return () => globalThis.clearTimeout(timer);\n    }, [phase]);\n\n    const handleDismiss = () => {\n      if (phase !== \"open\") return;\n      setPhase(\"closing\");\n      onDismiss?.();\n    };\n\n    const handleShow = () => {\n      setPhase(\"open\");\n      onShow?.();\n    };\n\n    if (phase === \"closed\") {\n      return (\n        <button\n          type=\"button\"\n          onClick={handleShow}\n          className={cn(\n            \"cursor-pointer rounded-xl bg-[#f2f2f7] px-4 py-2 text-xs font-medium text-neutral-700\",\n            \"opacity-100 starting:opacity-0\",\n            \"transition-opacity duration-280 ease-out hover:bg-[#e8e8ed]\",\n            className,\n          )}\n        >\n          {showTriggerLabel}\n        </button>\n      );\n    }\n\n    return (\n      <output\n        ref={ref}\n        data-slot=\"payment-notification-banner\"\n        data-phase={phase}\n        className={cn(\n          \"relative block w-80 overflow-hidden rounded-[1.25rem] border border-white/70 bg-white/90 p-0 font-sans\",\n          \"shadow-[0_8px_32px_-4px_rgba(0,0,0,0.10)] backdrop-blur-xl\",\n          \"translate-y-0 opacity-100 starting:-translate-y-2.5 starting:opacity-0\",\n          \"transition-all duration-340 ease-[cubic-bezier(0.25,0.46,0.45,0.94)]\",\n          \"data-[phase=closing]:-translate-y-2 data-[phase=closing]:opacity-0\",\n          \"data-[phase=closing]:duration-260 data-[phase=closing]:ease-[cubic-bezier(0.4,0,0.6,1)]\",\n          className,\n        )}\n        {...props}\n      >\n        <button\n          type=\"button\"\n          onClick={handleDismiss}\n          aria-label=\"Dismiss notification\"\n          className=\"absolute top-2 right-2 z-10 flex size-6 cursor-pointer items-center justify-center rounded-full text-neutral-400 transition-colors duration-150 hover:bg-black/5 hover:text-neutral-600\"\n        >\n          <X size={10} />\n        </button>\n\n        <div className=\"grid grid-cols-[2.375rem_minmax(0,1fr)] items-start gap-x-3 gap-y-1 px-3.5 py-3 pr-9\">\n          <div className=\"row-span-2 mt-0.5 flex size-9.5 shrink-0 items-center justify-center rounded-[0.625rem] bg-emerald-500 shadow-sm ring-1 ring-black/2\">\n            <Banknote\n              size={18}\n              strokeWidth={2}\n              className=\"text-white\"\n              aria-hidden\n            />\n          </div>\n\n          <div className=\"col-start-2 flex min-w-0 items-center justify-between gap-2\">\n            <p className=\"truncate text-[13px] leading-tight font-semibold text-neutral-900\">\n              {appName}\n            </p>\n            <span className=\"shrink-0 text-[11px] leading-none tracking-tight text-neutral-400 capitalize\">\n              {time}\n            </span>\n          </div>\n\n          <p className=\"col-start-2 line-clamp-2 text-[13px] leading-[1.38] text-neutral-700\">\n            <span className=\"font-semibold text-neutral-900\">{amount}</span>\n            <span className=\"text-neutral-500\"> received from </span>\n            {from}\n          </p>\n        </div>\n      </output>\n    );\n  },\n);\n\nPaymentNotificationBanner.displayName = \"PaymentNotificationBanner\";\n",
+      "type": "registry:component",
+      "target": "components/nam/payment-notification/components/notifications/payment-notification-banner.tsx"
+    },
+    {
+      "path": "registry-collection/payment-notification/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/payment-notification/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/payment-notification/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/payment-notification/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "feedback"
+  ],
+  "type": "registry:component"
+}

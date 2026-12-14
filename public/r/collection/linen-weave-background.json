@@ -1,0 +1,49 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "linen-weave-background",
+  "title": "Linen Weave",
+  "description": "Linen Weave from the Gradient backgrounds collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/linen-weave-background/entries/linen-weave-background.tsx",
+      "content": "export { default } from \"../demo/linen-weave-background.tsx\";\n",
+      "type": "registry:component",
+      "target": "components/nam/linen-weave-background/entries/linen-weave-background.tsx"
+    },
+    {
+      "path": "registry-collection/linen-weave-background/demo/linen-weave-background.tsx",
+      "content": "// @ts-nocheck\nimport { LinenWeaveBackground } from \"../components/background-gradient/linen-weave-background.tsx\";\nexport default function Demo() { return (<LinenWeaveBackground className=\"flex h-full min-h-96 w-full items-center justify-center md:min-h-120\">\n        <p className=\"font-serif text-2xl text-neutral-900\">Your content</p>\n      </LinenWeaveBackground>); }\n",
+      "type": "registry:component",
+      "target": "components/nam/linen-weave-background/demo/linen-weave-background.tsx"
+    },
+    {
+      "path": "registry-collection/linen-weave-background/components/background-gradient/linen-weave-background.tsx",
+      "content": "// @ts-nocheck\nimport { forwardRef, type HTMLAttributes, type ReactNode } from \"react\";\n\nimport { cn } from \"../../lib/cn.ts\";\n\nexport interface LinenWeaveBackgroundProps extends HTMLAttributes<HTMLDivElement> {\n  children?: ReactNode;\n}\n\nconst LinenWeaveBackground = forwardRef<\n  HTMLDivElement,\n  LinenWeaveBackgroundProps\n>(({ children, className, ...props }, ref) => {\n  return (\n    <div\n      ref={ref}\n      data-slot=\"linen-weave-background\"\n      className={cn(\"relative isolate overflow-hidden bg-[#F7F3ED]\", className)}\n      {...props}\n    >\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,#FAF6F0_0%,#F3EDE4_48%,#EFE8DE_100%)]\"\n      />\n\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0 -z-10 [background-image:repeating-linear-gradient(45deg,rgba(120,98,72,0.08)_0px,rgba(120,98,72,0.08)_1px,transparent_1px,transparent_6px),repeating-linear-gradient(-45deg,rgba(120,98,72,0.06)_0px,rgba(120,98,72,0.06)_1px,transparent_1px,transparent_6px)] opacity-60\"\n      />\n\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0 -z-10 [background-image:linear-gradient(to_right,rgba(255,255,255,0.45)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.35)_1px,transparent_1px)] [background-size:24px_24px] opacity-40\"\n      />\n\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0 -z-10 [background-image:radial-gradient(circle_at_center,transparent_58%,rgba(120,98,72,0.08)_100%)]\"\n      />\n\n      {children}\n    </div>\n  );\n});\n\nLinenWeaveBackground.displayName = \"LinenWeaveBackground\";\n\nexport { LinenWeaveBackground };\n",
+      "type": "registry:component",
+      "target": "components/nam/linen-weave-background/components/background-gradient/linen-weave-background.tsx"
+    },
+    {
+      "path": "registry-collection/linen-weave-background/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/linen-weave-background/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/linen-weave-background/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/linen-weave-background/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

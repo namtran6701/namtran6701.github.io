@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "voice",
+  "title": "Voice Glow",
+  "description": "Voice Glow from the AI & voice collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "voice-glow@^0.5.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/voice/entries/voice.tsx",
+      "content": "import { useState } from \"react\";\nimport { VoiceBeam } from \"voice-glow\";\nimport { Action, voiceSample } from \"../EffectControls\";\n\nexport default function VoiceGlowDemo() {\n  const [speaking, setSpeaking] = useState(false);\n  return (\n    <VoiceBeam level={speaking ? voiceSample : 0}>\n      <div className=\"grid w-[min(16rem,65vw)] gap-3 rounded-2xl bg-neutral-900 px-4 py-4 text-center text-white\">\n        <span className=\"text-sm font-semibold\">Voice response</span>\n        <Action onClick={() => setSpeaking(!speaking)}>\n          {speaking ? \"Stop sample\" : \"Play sample\"}\n        </Action>\n      </div>\n    </VoiceBeam>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/voice/entries/voice.tsx"
+    },
+    {
+      "path": "registry-collection/voice/EffectControls.tsx",
+      "content": "import type { ComponentProps } from \"react\";\n\nexport function Action(props: ComponentProps<\"button\">) {\n  return (\n    <button\n      type=\"button\"\n      className=\"min-h-11 rounded-xl border border-separator bg-surface px-4 text-sm font-semibold text-label\"\n      {...props}\n    />\n  );\n}\n\nexport function voiceSample() {\n  return 0.52 + Math.sin(performance.now() / 250) * 0.23;\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/voice/EffectControls.tsx"
+    }
+  ],
+  "categories": [
+    "ai"
+  ],
+  "type": "registry:component"
+}

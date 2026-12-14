@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "copy-button-2",
+  "title": "Copy to Clipboard",
+  "description": "Copy to Clipboard from the Buttons collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.45.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/copy-button-2/entries/copy-button-2.tsx",
+      "content": "export { default } from \"../demo/copy-button.tsx\";\n",
+      "type": "registry:component",
+      "target": "components/nam/copy-button-2/entries/copy-button-2.tsx"
+    },
+    {
+      "path": "registry-collection/copy-button-2/demo/copy-button.tsx",
+      "content": "// @ts-nocheck\nimport { CopyButton } from \"../components/buttons/copy-button.tsx\";\nexport default function Demo() { return (<CopyButton />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/copy-button-2/demo/copy-button.tsx"
+    },
+    {
+      "path": "registry-collection/copy-button-2/components/buttons/copy-button.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport {\n  forwardRef,\n  useEffect,\n  useRef,\n  useState,\n  type ComponentPropsWithoutRef,\n} from \"react\";\n\nimport { cn } from \"../../lib/cn.ts\";\nimport { Check, Copy } from \"lucide-react\";\n\nexport type CopyButtonProps = Readonly<\n  {\n    value?: string;\n    label?: string;\n    copiedLabel?: string;\n    resetMs?: number;\n  } & ComponentPropsWithoutRef<\"button\">\n>;\n\n// Icons stack in one fixed slot and fade with the same rhythm as the labels.\nconst ICON_LAYER =\n  \"absolute inset-0 grid place-items-center transition-opacity ease-out motion-reduce:transition-none\";\n\n// Labels stack in one grid cell; outgoing fades out, incoming fades in after.\nconst LABEL_LAYER =\n  \"col-start-1 row-start-1 text-left transition-opacity ease-out motion-reduce:transition-none\";\n\n// Soft cast shadow under the glyph — 3D lift, no hard outline rim.\nconst ICON_SHADOW =\n  \"filter-[drop-shadow(0_1px_1px_rgba(0,0,0,0.22))_drop-shadow(0_2px_3px_rgba(0,0,0,0.12))]\";\nconst ICON_SHADOW_COPIED =\n  \"filter-[drop-shadow(0_1px_1px_rgba(4,120,87,0.3))_drop-shadow(0_2px_3px_rgba(4,120,87,0.15))]\";\n\n// Copy — writes to clipboard and fades the icon and label to a confirmation.\nexport const CopyButton = forwardRef<HTMLButtonElement, CopyButtonProps>(\n  (\n    {\n      className,\n      value = \"npm i @appui/components\",\n      label = \"Copy\",\n      copiedLabel = \"Copied\",\n      resetMs = 1600,\n      onClick,\n      ...props\n    },\n    ref,\n  ) => {\n    const [copied, setCopied] = useState(false);\n    const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);\n\n    useEffect(() => {\n      return () => {\n        if (timerRef.current !== null) {\n          globalThis.clearTimeout(timerRef.current);\n        }\n      };\n    }, []);\n\n    const handleClick = async (event: React.MouseEvent<HTMLButtonElement>) => {\n      onClick?.(event);\n      try {\n        await navigator.clipboard.writeText(value);\n      } catch {\n        // Clipboard may be unavailable; still show the confirmation state.\n      }\n      setCopied(true);\n      if (timerRef.current !== null) globalThis.clearTimeout(timerRef.current);\n      timerRef.current = globalThis.setTimeout(() => setCopied(false), resetMs);\n    };\n\n    return (\n      <button\n        ref={ref}\n        type=\"button\"\n        data-slot=\"copy-button\"\n        data-copied={copied}\n        onClick={handleClick}\n        className={cn(\n          \"inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg bg-neutral-50 px-3.5 font-sans text-sm font-medium outline-none select-none\",\n          \"transition-[background-color,box-shadow,color] duration-200 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none\",\n          \"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900\",\n          // Raised keycap: hairline outline, downward shadows, bottom shade.\n          \"shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_1px_1px_rgba(0,0,0,0.12),0_2px_3px_rgba(0,0,0,0.12),inset_0_-2px_3px_rgba(0,0,0,0.08)]\",\n          // Pressing sinks the key with the balanced inset recipe.\n          \"active:bg-neutral-100 active:shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_1px_1px_rgba(0,0,0,0.06),inset_0_1px_1px_rgba(0,0,0,0.06),inset_0_2px_3px_rgba(0,0,0,0.03),inset_0_-2px_3px_rgba(0,0,0,0.05)]\",\n          copied\n            ? \"text-emerald-700\"\n            : \"text-neutral-700 hover:text-neutral-900\",\n          className,\n        )}\n        {...props}\n      >\n        {/* Bare icon in a fixed slot — no chip background. */}\n        <span className=\"relative size-4 shrink-0\">\n          <span\n            aria-hidden\n            className={cn(\n              ICON_LAYER,\n              copied\n                ? \"opacity-0 duration-200\"\n                : \"opacity-100 delay-200 duration-300\",\n            )}\n          >\n            <Copy size={12} strokeWidth={2} className={ICON_SHADOW} />\n          </span>\n          <span\n            aria-hidden\n            className={cn(\n              ICON_LAYER,\n              copied\n                ? \"opacity-100 delay-200 duration-300\"\n                : \"opacity-0 duration-200\",\n            )}\n          >\n            <Check size={14} strokeWidth={2.5} className={ICON_SHADOW_COPIED} />\n          </span>\n        </span>\n\n        <span className=\"grid [text-shadow:0_1px_0_rgba(255,255,255,0.8)]\">\n          <span\n            aria-hidden={copied}\n            className={cn(\n              LABEL_LAYER,\n              copied\n                ? \"opacity-0 duration-200\"\n                : \"opacity-100 delay-200 duration-300\",\n            )}\n          >\n            {label}\n          </span>\n          <span\n            aria-hidden={!copied}\n            className={cn(\n              LABEL_LAYER,\n              copied\n                ? \"opacity-100 delay-200 duration-300\"\n                : \"opacity-0 duration-200\",\n            )}\n          >\n            {copiedLabel}\n          </span>\n        </span>\n\n        <span className=\"sr-only\" aria-live=\"polite\">\n          {copied ? copiedLabel : \"\"}\n        </span>\n      </button>\n    );\n  },\n);\n\nCopyButton.displayName = \"CopyButton\";\n",
+      "type": "registry:component",
+      "target": "components/nam/copy-button-2/components/buttons/copy-button.tsx"
+    },
+    {
+      "path": "registry-collection/copy-button-2/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/copy-button-2/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/copy-button-2/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/copy-button-2/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

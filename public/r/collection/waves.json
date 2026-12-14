@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "waves",
+  "title": "Distortion Waves",
+  "description": "Distortion Waves from the Visual effects collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "distortion-waves@^0.1.0",
+    "lucide-react@^1.45.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/waves/entries/waves.tsx",
+      "content": "import { useRef, useState } from \"react\";\nimport { Check } from \"lucide-react\";\nimport { DistortionWave } from \"distortion-waves\";\n\nexport default function DistortionDemo() {\n  const [confirmed, setConfirmed] = useState(false);\n  const button = useRef<HTMLButtonElement>(null);\n  return (\n    <DistortionWave\n      revealed={confirmed}\n      source={button}\n      className=\"w-full max-w-xs overflow-hidden rounded-2xl border border-separator\"\n      revealedContent={\n        <div className=\"grid min-h-40 justify-items-center gap-2 bg-surface p-4 pt-8 text-sm font-semibold\">\n          <Check size={21} aria-hidden=\"true\" /> Export ready\n        </div>\n      }\n      overlay={\n        <div className=\"absolute inset-x-0 bottom-3 grid place-items-center\">\n          <button\n            ref={button}\n            type=\"button\"\n            className=\"min-h-11 rounded-xl bg-label px-4 text-sm font-medium text-surface\"\n            onClick={() => setConfirmed(!confirmed)}\n          >\n            {confirmed ? \"Reset demo\" : \"Export report\"}\n          </button>\n        </div>\n      }\n    >\n      <div className=\"grid min-h-40 justify-items-center bg-surface p-6 text-sm font-semibold\">\n        Weekly metrics\n      </div>\n    </DistortionWave>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/waves/entries/waves.tsx"
+    }
+  ],
+  "categories": [
+    "motion"
+  ],
+  "type": "registry:component"
+}

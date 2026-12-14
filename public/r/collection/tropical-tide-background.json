@@ -1,0 +1,49 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tropical-tide-background",
+  "title": "Tropical Tide",
+  "description": "Tropical Tide from the Gradient backgrounds collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/tropical-tide-background/entries/tropical-tide-background.tsx",
+      "content": "export { default } from \"../demo/tropical-tide-background.tsx\";\n",
+      "type": "registry:component",
+      "target": "components/nam/tropical-tide-background/entries/tropical-tide-background.tsx"
+    },
+    {
+      "path": "registry-collection/tropical-tide-background/demo/tropical-tide-background.tsx",
+      "content": "// @ts-nocheck\nimport { TropicalTideBackground } from \"../components/background-gradient/tropical-tide-background.tsx\";\nexport default function Demo() { return (<TropicalTideBackground className=\"flex h-full min-h-96 w-full items-center justify-center md:min-h-120\">\n        <p className=\"font-serif text-2xl text-neutral-900\">Your content</p>\n      </TropicalTideBackground>); }\n",
+      "type": "registry:component",
+      "target": "components/nam/tropical-tide-background/demo/tropical-tide-background.tsx"
+    },
+    {
+      "path": "registry-collection/tropical-tide-background/components/background-gradient/tropical-tide-background.tsx",
+      "content": "// @ts-nocheck\nimport { forwardRef, type HTMLAttributes, type ReactNode } from \"react\";\n\nimport { cn } from \"../../lib/cn.ts\";\n\nexport interface TropicalTideBackgroundProps extends HTMLAttributes<HTMLDivElement> {\n  children?: ReactNode;\n}\n\nconst TropicalTideBackground = forwardRef<\n  HTMLDivElement,\n  TropicalTideBackgroundProps\n>(({ children, className, ...props }, ref) => {\n  return (\n    <div\n      ref={ref}\n      data-slot=\"tropical-tide-background\"\n      className={cn(\"relative isolate overflow-hidden bg-[#FEFFFE]\", className)}\n      {...props}\n    >\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute -inset-6 -z-10 blur-xl\"\n      >\n        <div className=\"absolute inset-0 bg-[#FEFFFE]\" />\n\n        <div className=\"absolute bottom-[10%] -left-[16%] h-[74%] w-[74%] rounded-full bg-[#2DD4BF] opacity-72 blur-3xl\" />\n\n        <div className=\"absolute top-[-10%] left-[32%] h-[60%] w-[60%] rounded-full bg-[#BEF264] opacity-75 blur-3xl\" />\n\n        <div className=\"absolute top-[22%] -right-[14%] h-[68%] w-[68%] rounded-full bg-[#38BDF8] opacity-65 blur-3xl\" />\n\n        <div className=\"absolute right-[6%] bottom-[-26%] h-[62%] w-[62%] rounded-full bg-[#34D399] opacity-60 blur-3xl\" />\n      </div>\n\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0 -z-10 [background-image:radial-gradient(circle_at_center,#000_1px,transparent_1px)] [background-size:4px_4px] opacity-[0.03]\"\n      />\n\n      {children}\n    </div>\n  );\n});\n\nTropicalTideBackground.displayName = \"TropicalTideBackground\";\n\nexport { TropicalTideBackground };\n",
+      "type": "registry:component",
+      "target": "components/nam/tropical-tide-background/components/background-gradient/tropical-tide-background.tsx"
+    },
+    {
+      "path": "registry-collection/tropical-tide-background/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/tropical-tide-background/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/tropical-tide-background/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/tropical-tide-background/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

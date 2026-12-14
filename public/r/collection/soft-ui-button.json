@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "soft-ui-button",
+  "title": "Neumorphic Soft UI",
+  "description": "Neumorphic Soft UI from the Buttons collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.45.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/soft-ui-button/entries/soft-ui-button.tsx",
+      "content": "export { default } from \"../demo/soft-ui-button.tsx\";\n",
+      "type": "registry:component",
+      "target": "components/nam/soft-ui-button/entries/soft-ui-button.tsx"
+    },
+    {
+      "path": "registry-collection/soft-ui-button/demo/soft-ui-button.tsx",
+      "content": "// @ts-nocheck\nimport { ArrowRight } from \"lucide-react\";\nimport { SoftUiButton } from \"../components/buttons/soft-ui-button.tsx\";\nexport default function Demo() { return (<div className=\"flex flex-wrap items-center justify-center gap-3 rounded-2xl bg-neutral-100 p-4\">\n        <SoftUiButton>\n          Get started\n          <ArrowRight size={15} strokeWidth={2} aria-hidden />\n        </SoftUiButton>\n        <SoftUiButton size=\"sm\">Cancel</SoftUiButton>\n      </div>); }\n",
+      "type": "registry:component",
+      "target": "components/nam/soft-ui-button/demo/soft-ui-button.tsx"
+    },
+    {
+      "path": "registry-collection/soft-ui-button/components/buttons/soft-ui-button.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport {\n  forwardRef,\n  type ComponentPropsWithoutRef,\n  type ReactNode,\n} from \"react\";\n\nimport { cn } from \"../../lib/cn.ts\";\n\nexport type SoftUiButtonSize = \"sm\" | \"md\" | \"lg\";\n\nexport type SoftUiButtonProps = Readonly<\n  {\n    children: ReactNode;\n    size?: SoftUiButtonSize;\n  } & ComponentPropsWithoutRef<\"button\">\n>;\n\nconst SIZE: Record<SoftUiButtonSize, string> = {\n  sm: \"h-9 gap-1.5 rounded-xl px-3.5 text-xs\",\n  md: \"h-10 gap-2 rounded-xl px-4 text-sm\",\n  lg: \"h-12 gap-2 rounded-2xl px-5 text-sm\",\n};\n\n// Soft UI / neumorphic — even light + dark shadows, no hard bevel rim.\n// SoftUiButton — universal soft-UI button; pass any children.\nexport const SoftUiButton = forwardRef<HTMLButtonElement, SoftUiButtonProps>(\n  (\n    { className, children, size = \"md\", type = \"button\", disabled, ...props },\n    ref,\n  ) => {\n    return (\n      <button\n        ref={ref}\n        type={type}\n        disabled={disabled}\n        data-slot=\"soft-ui-button\"\n        data-size={size}\n        className={cn(\n          \"inline-flex cursor-pointer items-center justify-center bg-neutral-100 font-sans font-semibold text-neutral-800 outline-none select-none\",\n          \"shadow-[6px_6px_14px_rgba(0,0,0,0.08),-6px_-6px_14px_rgba(255,255,255,0.9)]\",\n          \"transition-[box-shadow,background-color,color] duration-200 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none\",\n          \"hover:text-neutral-900\",\n          \"active:shadow-[inset_4px_4px_10px_rgba(0,0,0,0.08),inset_-4px_-4px_10px_rgba(255,255,255,0.85)]\",\n          \"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900\",\n          \"disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-40\",\n          SIZE[size],\n          className,\n        )}\n        {...props}\n      >\n        {children}\n      </button>\n    );\n  },\n);\n\nSoftUiButton.displayName = \"SoftUiButton\";\n",
+      "type": "registry:component",
+      "target": "components/nam/soft-ui-button/components/buttons/soft-ui-button.tsx"
+    },
+    {
+      "path": "registry-collection/soft-ui-button/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/soft-ui-button/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/soft-ui-button/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/soft-ui-button/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "follow-button-2",
+  "title": "Follow Toggle",
+  "description": "Follow Toggle from the Buttons collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.45.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/follow-button-2/entries/follow-button-2.tsx",
+      "content": "export { default } from \"../demo/follow-button.tsx\";\n",
+      "type": "registry:component",
+      "target": "components/nam/follow-button-2/entries/follow-button-2.tsx"
+    },
+    {
+      "path": "registry-collection/follow-button-2/demo/follow-button.tsx",
+      "content": "// @ts-nocheck\nimport { FollowButton } from \"../components/buttons/follow-button.tsx\";\nexport default function Demo() { return (<FollowButton />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/follow-button-2/demo/follow-button.tsx"
+    },
+    {
+      "path": "registry-collection/follow-button-2/components/buttons/follow-button.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport { forwardRef, useState, type ComponentPropsWithoutRef } from \"react\";\n\nimport { cn } from \"../../lib/cn.ts\";\nimport { UserCheck, UserPlus } from \"lucide-react\";\n\nexport type FollowButtonProps = Readonly<\n  {\n    label?: string;\n    followingLabel?: string;\n    defaultFollowing?: boolean;\n  } & ComponentPropsWithoutRef<\"button\">\n>;\n\n// Both labels stack in the same grid cell so the button width never jumps.\n// The outgoing label fades out first; the incoming one fades in after a\n// short delay, so the swap reads as fade-out, then fade-in.\nconst LABEL_LAYER =\n  \"col-start-1 row-start-1 flex items-center justify-center gap-2 transition-opacity ease-out motion-reduce:transition-none\";\n\n// Follow toggle — raised dark key becomes a quiet light \"Following\" key.\nexport const FollowButton = forwardRef<HTMLButtonElement, FollowButtonProps>(\n  (\n    {\n      className,\n      label = \"Follow\",\n      followingLabel = \"Following\",\n      defaultFollowing = false,\n      onClick,\n      ...props\n    },\n    ref,\n  ) => {\n    const [following, setFollowing] = useState(defaultFollowing);\n\n    return (\n      <button\n        ref={ref}\n        type=\"button\"\n        aria-pressed={following}\n        data-slot=\"follow-button\"\n        onClick={(event) => {\n          setFollowing((prev) => !prev);\n          onClick?.(event);\n        }}\n        className={cn(\n          \"grid h-10 cursor-pointer place-items-stretch rounded-full px-4 font-sans text-sm font-semibold outline-none select-none\",\n          \"transition-[background-color,box-shadow,color] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none\",\n          \"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900\",\n          following\n            ? cn(\n                // Light raised keycap — soft blurred highlight, not a hard rim.\n                \"bg-neutral-50 text-neutral-600\",\n                \"shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_1px_1px_rgba(0,0,0,0.1),0_2px_4px_rgba(0,0,0,0.08),inset_0_1px_2px_rgba(255,255,255,0.4),inset_0_-2px_4px_rgba(0,0,0,0.08)]\",\n                \"active:bg-neutral-100 active:shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_1px_1px_rgba(0,0,0,0.06),inset_0_1px_2px_rgba(0,0,0,0.08),inset_0_2px_4px_rgba(0,0,0,0.04),inset_0_-1px_2px_rgba(0,0,0,0.05)]\",\n              )\n            : cn(\n                // Dark 3D key: soft top sheen + deep lift + bottom recess.\n                \"bg-neutral-900 text-white hover:bg-neutral-800\",\n                \"shadow-[0_1px_1px_rgba(0,0,0,0.35),0_3px_6px_rgba(0,0,0,0.28),0_8px_16px_rgba(0,0,0,0.22),inset_0_1px_2px_rgba(255,255,255,0.14),inset_0_-3px_6px_rgba(0,0,0,0.55)]\",\n                \"active:bg-neutral-950 active:shadow-[0_1px_2px_rgba(0,0,0,0.25),inset_0_2px_6px_rgba(0,0,0,0.55),inset_0_-1px_1px_rgba(255,255,255,0.06)]\",\n              ),\n          className,\n        )}\n        {...props}\n      >\n        <span\n          aria-hidden={following}\n          className={cn(\n            LABEL_LAYER,\n            following\n              ? \"opacity-0 duration-200\"\n              : \"opacity-100 delay-200 duration-300\",\n          )}\n        >\n          <UserPlus size={15} strokeWidth={2} aria-hidden />\n          {label}\n        </span>\n\n        <span\n          aria-hidden={!following}\n          className={cn(\n            LABEL_LAYER,\n            following\n              ? \"opacity-100 delay-200 duration-300\"\n              : \"opacity-0 duration-200\",\n          )}\n        >\n          <UserCheck size={15} strokeWidth={2} aria-hidden />\n          {followingLabel}\n        </span>\n      </button>\n    );\n  },\n);\n\nFollowButton.displayName = \"FollowButton\";\n",
+      "type": "registry:component",
+      "target": "components/nam/follow-button-2/components/buttons/follow-button.tsx"
+    },
+    {
+      "path": "registry-collection/follow-button-2/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/follow-button-2/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/follow-button-2/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/follow-button-2/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

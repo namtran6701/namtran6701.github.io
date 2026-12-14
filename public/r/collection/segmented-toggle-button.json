@@ -1,0 +1,49 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "segmented-toggle-button",
+  "title": "Segmented Control",
+  "description": "Segmented Control from the Buttons collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/segmented-toggle-button/entries/segmented-toggle-button.tsx",
+      "content": "export { default } from \"../demo/segmented-toggle-button.tsx\";\n",
+      "type": "registry:component",
+      "target": "components/nam/segmented-toggle-button/entries/segmented-toggle-button.tsx"
+    },
+    {
+      "path": "registry-collection/segmented-toggle-button/demo/segmented-toggle-button.tsx",
+      "content": "// @ts-nocheck\nimport { SegmentedToggleButton } from \"../components/buttons/segmented-toggle-button.tsx\";\nexport default function Demo() { return (<SegmentedToggleButton />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/segmented-toggle-button/demo/segmented-toggle-button.tsx"
+    },
+    {
+      "path": "registry-collection/segmented-toggle-button/components/buttons/segmented-toggle-button.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport { forwardRef, useState, type ComponentPropsWithoutRef } from \"react\";\n\nimport { cn } from \"../../lib/cn.ts\";\n\nexport type SegmentedToggleButtonProps = Readonly<\n  {\n    options?: readonly string[];\n    defaultIndex?: number;\n    onChange?: (index: number, value: string) => void;\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\nconst SEGMENT_MOTION =\n  \"transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none\";\n\nconst LABEL_MOTION =\n  \"transition-[color,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none\";\n\nfunction segmentGridClass(count: number): string {\n  if (count <= 2) return \"grid-cols-2\";\n  if (count === 3) return \"grid-cols-3\";\n  if (count === 4) return \"grid-cols-4\";\n  return \"grid-cols-5\";\n}\n\nfunction indicatorWidthClass(count: number): string {\n  // Subtract horizontal padding (0.5rem) plus inter-segment gaps (gap-1 each).\n  if (count <= 2) return \"w-[calc((100%-0.75rem)/2)]\";\n  if (count === 3) return \"w-[calc((100%-1rem)/3)]\";\n  if (count === 4) return \"w-[calc((100%-1.25rem)/4)]\";\n  return \"w-[calc((100%-1.5rem)/5)]\";\n}\n\nfunction indicatorOffsetClass(count: number, active: number): string {\n  if (active <= 0) return \"translate-x-0\";\n\n  const offsets: Record<number, Record<number, string>> = {\n    2: { 1: \"translate-x-[calc(100%+0.25rem)]\" },\n    3: {\n      1: \"translate-x-[calc(100%+0.25rem)]\",\n      2: \"translate-x-[calc(200%+0.5rem)]\",\n    },\n    4: {\n      1: \"translate-x-[calc(100%+0.25rem)]\",\n      2: \"translate-x-[calc(200%+0.5rem)]\",\n      3: \"translate-x-[calc(300%+0.75rem)]\",\n    },\n    5: {\n      1: \"translate-x-[calc(100%+0.25rem)]\",\n      2: \"translate-x-[calc(200%+0.5rem)]\",\n      3: \"translate-x-[calc(300%+0.75rem)]\",\n      4: \"translate-x-[calc(400%+1rem)]\",\n    },\n  };\n\n  const capped = Math.min(count, 5);\n  return offsets[capped]?.[active] ?? \"translate-x-0\";\n}\n\n// Segmented toggle — iOS-style sliding pill with smooth eased motion.\nexport const SegmentedToggleButton = forwardRef<\n  HTMLDivElement,\n  SegmentedToggleButtonProps\n>(\n  (\n    {\n      className,\n      options = [\"Day\", \"Week\", \"Month\"],\n      defaultIndex = 0,\n      onChange,\n      ...props\n    },\n    ref,\n  ) => {\n    const [active, setActive] = useState(defaultIndex);\n    const count = options.length;\n    const safeActive = Math.min(Math.max(active, 0), Math.max(count - 1, 0));\n\n    const select = (index: number) => {\n      setActive(index);\n      onChange?.(index, options[index] ?? \"\");\n    };\n\n    return (\n      <div\n        ref={ref}\n        role=\"tablist\"\n        data-slot=\"segmented-toggle-button\"\n        className={cn(\n          \"relative inline-grid w-fit gap-1 rounded-xl bg-neutral-100 p-1 font-sans text-sm font-medium select-none\",\n          \"shadow-[inset_0_1px_2px_rgba(0,0,0,0.08),inset_0_2px_4px_rgba(0,0,0,0.05),inset_0_-2px_3px_rgba(0,0,0,0.06),0_1px_0_rgba(255,255,255,0.9)]\",\n          segmentGridClass(count),\n          className,\n        )}\n        {...props}\n      >\n        <span\n          aria-hidden\n          className={cn(\n            \"pointer-events-none absolute top-1 bottom-1 left-1 rounded-lg bg-white\",\n            \"shadow-[0_2px_4px_rgba(0,0,0,0.15),0_1px_1px_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.95),inset_0_-2px_3px_rgba(0,0,0,0.06)]\",\n            SEGMENT_MOTION,\n            indicatorWidthClass(count),\n            indicatorOffsetClass(count, safeActive),\n          )}\n        />\n\n        {options.map((option, index) => (\n          <button\n            key={option}\n            type=\"button\"\n            role=\"tab\"\n            aria-selected={safeActive === index}\n            tabIndex={safeActive === index ? 0 : -1}\n            onClick={() => select(index)}\n            className={cn(\n              \"relative z-10 min-w-18 cursor-pointer rounded-lg px-4 py-2 text-center whitespace-nowrap outline-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-neutral-900\",\n              LABEL_MOTION,\n              safeActive === index\n                ? \"text-neutral-900\"\n                : \"text-neutral-500 hover:text-neutral-700\",\n            )}\n          >\n            {option}\n          </button>\n        ))}\n      </div>\n    );\n  },\n);\n\nSegmentedToggleButton.displayName = \"SegmentedToggleButton\";\n",
+      "type": "registry:component",
+      "target": "components/nam/segmented-toggle-button/components/buttons/segmented-toggle-button.tsx"
+    },
+    {
+      "path": "registry-collection/segmented-toggle-button/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/segmented-toggle-button/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/segmented-toggle-button/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/segmented-toggle-button/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

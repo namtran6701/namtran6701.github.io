@@ -1,0 +1,56 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch-2",
+  "title": "Switch",
+  "description": "Switch from the Components collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "radix-ui@^1.8.4",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/switch-2/entries/switch-2.tsx",
+      "content": "import { Tooltip } from \"radix-ui\";\nimport Demo from \"../registry/new-york-v4/examples/switch-demo.tsx\";\n\nexport default function Preview() {\n  return <Tooltip.Provider><Demo /></Tooltip.Provider>;\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/switch-2/entries/switch-2.tsx"
+    },
+    {
+      "path": "registry-collection/switch-2/registry/new-york-v4/examples/switch-demo.tsx",
+      "content": "// @ts-nocheck\nimport { Label } from \"../ui/label.tsx\"\nimport { Switch } from \"../ui/switch.tsx\"\n\nexport default function SwitchDemo() {\n  return (\n    <div className=\"flex items-center space-x-2\">\n      <Switch id=\"airplane-mode\" />\n      <Label htmlFor=\"airplane-mode\">Airplane Mode</Label>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/switch-2/registry/new-york-v4/examples/switch-demo.tsx"
+    },
+    {
+      "path": "registry-collection/switch-2/lib/nam-utils.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { clsx, type ClassValue } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport { createPortal } from \"react-dom\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n\ntype ImageProps = Omit<ComponentProps<\"img\">, \"src\"> & {\n  src?: string | { src: string };\n  fill?: boolean;\n  priority?: boolean;\n  preload?: boolean;\n  unoptimized?: boolean;\n  quality?: number;\n};\n\n// Plain <img> with the next/image props these components pass.\nexport function PreviewImage({\n  src,\n  fill,\n  style,\n  priority,\n  preload,\n  unoptimized: _unoptimized,\n  quality: _quality,\n  alt = \"\",\n  ...props\n}: ImageProps) {\n  return (\n    <img\n      {...props}\n      alt={alt}\n      src={typeof src === \"object\" ? src.src : src}\n      loading={priority || preload ? \"eager\" : (props.loading ?? \"lazy\")}\n      style={\n        fill\n          ? { position: \"absolute\", inset: 0, width: \"100%\", height: \"100%\", ...style }\n          : style\n      }\n    />\n  );\n}\n\nexport function PreviewLink(props: ComponentProps<\"a\">) {\n  return <a {...props} />;\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/switch-2/lib/nam-utils.tsx"
+    },
+    {
+      "path": "registry-collection/switch-2/registry/new-york-v4/ui/label.tsx",
+      "content": "// @ts-nocheck\n\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"../../../lib/nam-utils\"\nimport { Label as LabelPrimitive } from \"radix-ui\"\n\nfunction Label({\n  className,\n  ...props\n}: React.ComponentProps<typeof LabelPrimitive.Root>) {\n  return (\n    <LabelPrimitive.Root\n      data-slot=\"label\"\n      className={cn(\n        \"flex items-center gap-2 text-sm leading-none font-medium select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { Label }\n",
+      "type": "registry:component",
+      "target": "components/nam/switch-2/registry/new-york-v4/ui/label.tsx"
+    },
+    {
+      "path": "registry-collection/switch-2/registry/new-york-v4/ui/switch.tsx",
+      "content": "// @ts-nocheck\n\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"../../../lib/nam-utils\"\nimport { Switch as SwitchPrimitive } from \"radix-ui\"\n\nfunction Switch({\n  className,\n  size = \"default\",\n  ...props\n}: React.ComponentProps<typeof SwitchPrimitive.Root> & {\n  size?: \"sm\" | \"default\"\n}) {\n  return (\n    <SwitchPrimitive.Root\n      data-slot=\"switch\"\n      data-size={size}\n      className={cn(\n        \"peer group/switch inline-flex shrink-0 items-center rounded-full border border-transparent shadow-xs transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 data-[size=default]:h-[1.15rem] data-[size=default]:w-8 data-[size=sm]:h-3.5 data-[size=sm]:w-6 data-[state=checked]:bg-primary data-[state=unchecked]:bg-input dark:data-[state=unchecked]:bg-input/80\",\n        className\n      )}\n      {...props}\n    >\n      <SwitchPrimitive.Thumb\n        data-slot=\"switch-thumb\"\n        className={cn(\n          \"pointer-events-none block rounded-full bg-background ring-0 transition-transform group-data-[size=default]/switch:size-4 group-data-[size=sm]/switch:size-3 data-[state=checked]:translate-x-[calc(100%-2px)] data-[state=unchecked]:translate-x-0 dark:data-[state=checked]:bg-primary-foreground dark:data-[state=unchecked]:bg-foreground\"\n        )}\n      />\n    </SwitchPrimitive.Root>\n  )\n}\n\nexport { Switch }\n",
+      "type": "registry:component",
+      "target": "components/nam/switch-2/registry/new-york-v4/ui/switch.tsx"
+    },
+    {
+      "path": "registry-collection/switch-2/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/core/\n\nMIT License\n\nCopyright (c) 2023 shadcn\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/switch-2/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "forms"
+  ],
+  "type": "registry:component"
+}

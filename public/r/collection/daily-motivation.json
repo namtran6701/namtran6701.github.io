@@ -1,0 +1,56 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "daily-motivation",
+  "title": "Daily Motivation",
+  "description": "Daily Motivation from the Text collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.45.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/daily-motivation/entries/daily-motivation.tsx",
+      "content": "export { default } from \"../demo/daily-motivation.tsx\";\n",
+      "type": "registry:component",
+      "target": "components/nam/daily-motivation/entries/daily-motivation.tsx"
+    },
+    {
+      "path": "registry-collection/daily-motivation/demo/daily-motivation.tsx",
+      "content": "// @ts-nocheck\nimport { DailyMotivationCard } from \"../components/text/daily-motivation-card.tsx\";\nexport default function Demo() { return (<DailyMotivationCard />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/daily-motivation/demo/daily-motivation.tsx"
+    },
+    {
+      "path": "registry-collection/daily-motivation/lib/nam-utils.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { clsx, type ClassValue } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport { createPortal } from \"react-dom\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n\ntype ImageProps = Omit<ComponentProps<\"img\">, \"src\"> & {\n  src?: string | { src: string };\n  fill?: boolean;\n  priority?: boolean;\n  preload?: boolean;\n  unoptimized?: boolean;\n  quality?: number;\n};\n\n// Plain <img> with the next/image props these components pass.\nexport function PreviewImage({\n  src,\n  fill,\n  style,\n  priority,\n  preload,\n  unoptimized: _unoptimized,\n  quality: _quality,\n  alt = \"\",\n  ...props\n}: ImageProps) {\n  return (\n    <img\n      {...props}\n      alt={alt}\n      src={typeof src === \"object\" ? src.src : src}\n      loading={priority || preload ? \"eager\" : (props.loading ?? \"lazy\")}\n      style={\n        fill\n          ? { position: \"absolute\", inset: 0, width: \"100%\", height: \"100%\", ...style }\n          : style\n      }\n    />\n  );\n}\n\nexport function PreviewLink(props: ComponentProps<\"a\">) {\n  return <a {...props} />;\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/daily-motivation/lib/nam-utils.tsx"
+    },
+    {
+      "path": "registry-collection/daily-motivation/components/text/daily-motivation-card.tsx",
+      "content": "// @ts-nocheck\nimport { forwardRef, type ComponentPropsWithoutRef } from \"react\";\nimport { PreviewImage as Image } from \"../../lib/nam-utils\";\n\nimport { cn } from \"../../lib/cn.ts\";\nimport { Flower } from \"lucide-react\";\n\ntype DailyMotivationCardOwnProps = {\n  image?: string;\n  imageAlt?: string;\n  lineOne?: string;\n  lineTwo?: string;\n  lineThree?: string;\n  lineFour?: string;\n  stickerText?: string;\n};\n\nexport type DailyMotivationCardProps = Readonly<DailyMotivationCardOwnProps> &\n  ComponentPropsWithoutRef<\"div\">;\n\n// Production-ready Daily Motivation component — styled with Tailwind CSS.\nexport const DailyMotivationCard = forwardRef<\n  HTMLDivElement,\n  DailyMotivationCardProps\n>(\n  (\n    {\n      className,\n      image = \"https://opensourceui.in/background5.webp\",\n      imageAlt = \"Woman holding flowers\",\n      lineOne = \"Your daily\",\n      lineTwo = \"motivation\",\n      lineThree = \"for this Week\",\n      stickerText = \"GOOD DAY!\",\n      ...props\n    },\n    ref,\n  ) => (\n    <div\n      ref={ref}\n      data-slot=\"daily-motivation-card\"\n      className={cn(\n        \"relative h-100 w-96 overflow-hidden bg-[#f4f4ea] px-6 pt-6 pb-5 font-sans\",\n        className,\n      )}\n      {...props}\n    >\n      <div className=\"relative z-10 max-w-44 space-y-1 font-serif text-[1.85rem] leading-[0.92] tracking-tight text-[#2d3e40]\">\n        <p>{lineOne}</p>\n        <p>{lineTwo}</p>\n        <p>{lineThree}</p>\n      </div>\n\n      <div className=\"absolute top-6 right-7 z-20 overflow-visible p-1\">\n        <Flower size={58} color=\"#2d3e40\" />\n      </div>\n\n      <div className=\"absolute right-3 bottom-4 z-10 w-37 rotate-12\">\n        <div className=\"bg-white p-2 pb-7 shadow-[0_12px_28px_rgba(45,62,64,0.14)]\">\n          <div className=\"relative aspect-4/5 w-full overflow-hidden bg-neutral-100\">\n            <Image\n              src={image}\n              alt={imageAlt}\n              fill\n              sizes=\"148px\"\n              className=\"object-cover\"\n            />\n          </div>\n        </div>\n\n        <div className=\"absolute -bottom-1 -left-5 z-20 -rotate-6 rounded-full border-4 border-[#9f93b8] bg-[#e2d9f3] px-3.5 py-1.5\">\n          <p className=\"font-sans text-[10px] font-bold tracking-wide text-[#474253]\">\n            {stickerText}\n          </p>\n        </div>\n      </div>\n    </div>\n  ),\n);\n\nDailyMotivationCard.displayName = \"DailyMotivationCard\";\n",
+      "type": "registry:component",
+      "target": "components/nam/daily-motivation/components/text/daily-motivation-card.tsx"
+    },
+    {
+      "path": "registry-collection/daily-motivation/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/daily-motivation/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/daily-motivation/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/daily-motivation/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

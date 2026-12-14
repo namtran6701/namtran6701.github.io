@@ -1,0 +1,64 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marker",
+  "title": "Marker",
+  "description": "Marker from the Components collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "class-variance-authority@^0.7.1",
+    "clsx@^2.1.1",
+    "lucide-react@^1.45.0",
+    "radix-ui@^1.8.4",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/marker/entries/marker.tsx",
+      "content": "import { Tooltip } from \"radix-ui\";\nimport { MarkerDemo as Demo } from \"../faithful/marker.tsx\";\n\nexport default function Preview() {\n  return <Tooltip.Provider><Demo /></Tooltip.Provider>;\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/marker/entries/marker.tsx"
+    },
+    {
+      "path": "registry-collection/marker/faithful/marker.tsx",
+      "content": "// @ts-nocheck\nimport { GitBranchIcon, SearchIcon } from \"lucide-react\"\n\nimport {\n  Marker,\n  MarkerContent,\n  MarkerIcon,\n} from \"../styles/radix-rhea/ui/marker.tsx\"\nimport { Spinner } from \"../styles/radix-rhea/ui/spinner.tsx\"\n\nexport function MarkerDemo() {\n  return (\n    <div className=\"flex w-full max-w-sm flex-col gap-8 py-12\">\n      <Marker>\n        <MarkerIcon>\n          <GitBranchIcon />\n        </MarkerIcon>\n        <MarkerContent>Switched to a new branch</MarkerContent>\n      </Marker>\n      <Marker role=\"status\">\n        <MarkerIcon>\n          <Spinner />\n        </MarkerIcon>\n        <MarkerContent className=\"shimmer\">Thinking...</MarkerContent>\n      </Marker>\n      <Marker variant=\"separator\">\n        <MarkerContent>Conversation compacted</MarkerContent>\n      </Marker>\n      <Marker>\n        <MarkerIcon>\n          <SearchIcon />\n        </MarkerIcon>\n        <MarkerContent>Explored 4 files</MarkerContent>\n      </Marker>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/marker/faithful/marker.tsx"
+    },
+    {
+      "path": "registry-collection/marker/lib/nam-utils.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { clsx, type ClassValue } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport { createPortal } from \"react-dom\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n\ntype ImageProps = Omit<ComponentProps<\"img\">, \"src\"> & {\n  src?: string | { src: string };\n  fill?: boolean;\n  priority?: boolean;\n  preload?: boolean;\n  unoptimized?: boolean;\n  quality?: number;\n};\n\n// Plain <img> with the next/image props these components pass.\nexport function PreviewImage({\n  src,\n  fill,\n  style,\n  priority,\n  preload,\n  unoptimized: _unoptimized,\n  quality: _quality,\n  alt = \"\",\n  ...props\n}: ImageProps) {\n  return (\n    <img\n      {...props}\n      alt={alt}\n      src={typeof src === \"object\" ? src.src : src}\n      loading={priority || preload ? \"eager\" : (props.loading ?? \"lazy\")}\n      style={\n        fill\n          ? { position: \"absolute\", inset: 0, width: \"100%\", height: \"100%\", ...style }\n          : style\n      }\n    />\n  );\n}\n\nexport function PreviewLink(props: ComponentProps<\"a\">) {\n  return <a {...props} />;\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/marker/lib/nam-utils.tsx"
+    },
+    {
+      "path": "registry-collection/marker/styles/radix-rhea/ui/marker.tsx",
+      "content": "// @ts-nocheck\nimport * as React from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { cn } from \"../../../lib/nam-utils\"\nimport { Slot } from \"radix-ui\"\n\nconst markerVariants = cva(\n  \"nam-marker group/marker relative flex w-full items-center\",\n  {\n    variants: {\n      variant: {\n        default: \"nam-marker-variant-default\",\n        separator: \"nam-marker-variant-separator\",\n        border: \"nam-marker-variant-border\",\n      },\n    },\n  }\n)\n\nfunction Marker({\n  className,\n  variant = \"default\",\n  asChild = false,\n  ...props\n}: React.ComponentProps<\"div\"> &\n  VariantProps<typeof markerVariants> & {\n    asChild?: boolean\n  }) {\n  const Comp = asChild ? Slot.Root : \"div\"\n\n  return (\n    <Comp\n      data-slot=\"marker\"\n      data-variant={variant}\n      className={cn(markerVariants({ variant, className }))}\n      {...props}\n    />\n  )\n}\n\nfunction MarkerIcon({ className, ...props }: React.ComponentProps<\"span\">) {\n  return (\n    <span\n      data-slot=\"marker-icon\"\n      aria-hidden=\"true\"\n      className={cn(\"nam-marker-icon shrink-0\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction MarkerContent({ className, ...props }: React.ComponentProps<\"span\">) {\n  return (\n    <span\n      data-slot=\"marker-content\"\n      className={cn(\"nam-marker-content min-w-0 wrap-break-word\", className)}\n      {...props}\n    />\n  )\n}\n\nexport { Marker, MarkerIcon, MarkerContent, markerVariants }\n",
+      "type": "registry:component",
+      "target": "components/nam/marker/styles/radix-rhea/ui/marker.tsx"
+    },
+    {
+      "path": "registry-collection/marker/lib/icon-placeholder.tsx",
+      "content": "import {\n  ArrowDownIcon,\n  CheckIcon,\n  ChevronRightIcon,\n  CopyIcon,\n  Loader2Icon,\n  PanelLeftIcon,\n  SquareIcon,\n  XIcon,\n} from \"lucide-react\";\nimport type { ComponentProps } from \"react\";\n\nconst icons = {\n  ArrowDownIcon,\n  CheckIcon,\n  ChevronRightIcon,\n  CopyIcon,\n  Loader2Icon,\n  PanelLeftIcon,\n  XIcon,\n};\n\nexport function IconPlaceholder({\n  lucide,\n  className,\n}: ComponentProps<typeof SquareIcon> & { lucide: string }) {\n  const Icon = icons[lucide as keyof typeof icons] ?? SquareIcon;\n  return <Icon aria-hidden=\"true\" className={className} />;\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/marker/lib/icon-placeholder.tsx"
+    },
+    {
+      "path": "registry-collection/marker/styles/radix-rhea/ui/spinner.tsx",
+      "content": "// @ts-nocheck\nimport { cn } from \"../../../lib/nam-utils\"\n\nimport { IconPlaceholder } from \"../../../lib/icon-placeholder\"\n\nfunction Spinner({ className, ...props }: React.ComponentProps<\"svg\">) {\n  return (\n    <IconPlaceholder\n      lucide=\"Loader2Icon\"\n      tabler=\"IconLoader\"\n      hugeicons=\"Loading03Icon\"\n      phosphor=\"SpinnerIcon\"\n      remixicon=\"RiLoaderLine\"\n      data-slot=\"spinner\"\n      role=\"status\"\n      aria-label=\"Loading\"\n      className={cn(\"size-4 animate-spin\", className)}\n      {...props}\n    />\n  )\n}\n\nexport { Spinner }\n",
+      "type": "registry:component",
+      "target": "components/nam/marker/styles/radix-rhea/ui/spinner.tsx"
+    },
+    {
+      "path": "registry-collection/marker/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/core/\n\nMIT License\n\nCopyright (c) 2023 shadcn\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/marker/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

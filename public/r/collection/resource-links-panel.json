@@ -1,0 +1,67 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "resource-links-panel",
+  "title": "Resource Links Panel",
+  "description": "Resource Links Panel from the Resources collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/resource-links-panel/entries/resource-links-panel.tsx",
+      "content": "export { default } from \"../demo/resource-links-panel.tsx\";\n",
+      "type": "registry:component",
+      "target": "components/nam/resource-links-panel/entries/resource-links-panel.tsx"
+    },
+    {
+      "path": "registry-collection/resource-links-panel/demo/resource-links-panel.tsx",
+      "content": "// @ts-nocheck\nimport { ResourceLinksPanel } from \"../components/resources/resource-links-panel.tsx\";\nexport default function Demo() { return (<ResourceLinksPanel className=\"mt-0\" />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/resource-links-panel/demo/resource-links-panel.tsx"
+    },
+    {
+      "path": "registry-collection/resource-links-panel/lib/nam-utils.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { clsx, type ClassValue } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport { createPortal } from \"react-dom\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n\ntype ImageProps = Omit<ComponentProps<\"img\">, \"src\"> & {\n  src?: string | { src: string };\n  fill?: boolean;\n  priority?: boolean;\n  preload?: boolean;\n  unoptimized?: boolean;\n  quality?: number;\n};\n\n// Plain <img> with the next/image props these components pass.\nexport function PreviewImage({\n  src,\n  fill,\n  style,\n  priority,\n  preload,\n  unoptimized: _unoptimized,\n  quality: _quality,\n  alt = \"\",\n  ...props\n}: ImageProps) {\n  return (\n    <img\n      {...props}\n      alt={alt}\n      src={typeof src === \"object\" ? src.src : src}\n      loading={priority || preload ? \"eager\" : (props.loading ?? \"lazy\")}\n      style={\n        fill\n          ? { position: \"absolute\", inset: 0, width: \"100%\", height: \"100%\", ...style }\n          : style\n      }\n    />\n  );\n}\n\nexport function PreviewLink(props: ComponentProps<\"a\">) {\n  return <a {...props} />;\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/resource-links-panel/lib/nam-utils.tsx"
+    },
+    {
+      "path": "registry-collection/resource-links-panel/components/resources/resource-links-panel.tsx",
+      "content": "// @ts-nocheck\nimport { PreviewImage as Image } from \"../../lib/nam-utils\";\nimport {\n  forwardRef,\n  type ComponentPropsWithoutRef,\n  type ComponentType,\n  type SVGProps,\n} from \"react\";\n\nimport { cn } from \"../../lib/cn.ts\";\nimport { ProductHunt } from \"../../icons/brands/producthunt.tsx\";\n\nexport type ResourceLinkItem = Readonly<{\n  name: string;\n  description: string;\n  shortDescription?: string;\n  href: string;\n  domain?: string;\n  color?: string;\n  Icon?: ComponentType<SVGProps<SVGSVGElement> & { size?: number | string }>;\n  imageSrc?: string;\n  letter?: string;\n}>;\n\nconst DEMO_ITEMS: ResourceLinkItem[] = [\n  {\n    name: \"Cursor\",\n    description: \"For Editor\",\n    href: \"https://cursor.com\",\n    imageSrc: \"https://opensourceui.in/cursor.webp\",\n  },\n  {\n    name: \"Dither.it\",\n    description: \"For making images better\",\n    href: \"https://ditherit.com\",\n    letter: \"D\",\n    color: \"text-rose-400\",\n  },\n  {\n    name: \"Lucide\",\n    description: \"For icons\",\n    href: \"https://lucide.dev\",\n    imageSrc: \"https://opensourceui.in/lucide-logo.svg\",\n  },\n  {\n    name: \"Product Hunt\",\n    description: \"For new products\",\n    href: \"https://www.producthunt.com\",\n    Icon: ProductHunt,\n    color: \"text-red-400\",\n  },\n];\n\nexport type ResourceLinksPanelProps = Readonly<\n  {\n    title?: string;\n    items?: readonly ResourceLinkItem[];\n    sortItems?: boolean;\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\nfunction getDomain(href: string) {\n  try {\n    return new URL(href).hostname.replace(/^www\\./, \"\");\n  } catch {\n    return href;\n  }\n}\n\nfunction ListIcon({ item }: { item: ResourceLinkItem }) {\n  const { Icon, imageSrc, letter, color } = item;\n  const iconColor = color ?? \"text-neutral-800\";\n  const letterColor = color ?? \"text-neutral-600\";\n\n  return (\n    <div className=\"flex h-5 w-5 shrink-0 items-center justify-center overflow-hidden\">\n      {imageSrc ? (\n        <Image\n          src={imageSrc}\n          alt=\"\"\n          width={20}\n          height={20}\n          className=\"h-5 w-5 rounded object-contain\"\n        />\n      ) : Icon ? (\n        <Icon size={16} className={iconColor} />\n      ) : (\n        <span className={`font-sans text-[16px] font-semibold ${letterColor}`}>\n          {letter}\n        </span>\n      )}\n    </div>\n  );\n}\n\nfunction ListRow({ item }: { item: ResourceLinkItem }) {\n  const domain = item.domain ?? getDomain(item.href);\n  const mobileDescription = item.shortDescription ?? item.description;\n\n  return (\n    <li className=\"min-w-0\">\n      <a\n        href={item.href}\n        target=\"_blank\"\n        rel=\"noopener noreferrer\"\n        className=\"group flex min-w-0 items-center gap-2.5 py-0.5 max-[499px]:gap-2\"\n      >\n        <ListIcon item={item} />\n        <div className=\"flex min-w-0 flex-1 items-center gap-3 max-[499px]:gap-2\">\n          <p className=\"hidden min-w-0 flex-1 truncate font-sans text-sm leading-snug min-[500px]:block\">\n            <span className=\"font-semibold text-neutral-900 group-hover:text-neutral-700\">\n              {item.name}\n            </span>\n            <span className=\"text-neutral-300\"> / </span>\n            <span className=\"text-neutral-500\">{item.description}</span>\n          </p>\n\n          <div className=\"flex min-w-0 flex-1 items-baseline overflow-hidden min-[500px]:hidden\">\n            <span className=\"shrink-0 font-sans text-xs leading-snug font-semibold text-neutral-900 group-hover:text-neutral-700\">\n              {item.name}\n            </span>\n            <span className=\"shrink-0 px-1 font-sans text-xs text-neutral-300\">\n              /\n            </span>\n            <span className=\"min-w-0 truncate font-sans text-xs leading-snug text-neutral-500\">\n              {mobileDescription}\n            </span>\n          </div>\n\n          <span className=\"shrink-0 font-mono text-sm text-neutral-400 group-hover:text-neutral-500 max-[499px]:text-[11px]\">\n            {domain}\n          </span>\n        </div>\n      </a>\n    </li>\n  );\n}\n\n// Resource link list — same row layout as the homepage Resources section. Copy, pass title + items.\nexport const ResourceLinksPanel = forwardRef<\n  HTMLDivElement,\n  ResourceLinksPanelProps\n>(function ResourceLinksPanel(\n  {\n    title = \"Resources\",\n    items = DEMO_ITEMS,\n    sortItems = true,\n    className,\n    ...props\n  },\n  ref,\n) {\n  const rows = sortItems\n    ? [...items].sort((a, b) => a.name.localeCompare(b.name))\n    : items;\n\n  return (\n    <div\n      ref={ref}\n      className={cn(\"min-w-0 max-[499px]:overflow-hidden\", className)}\n      {...props}\n    >\n      <section>\n        <h3 className=\"font-sans text-sm font-semibold text-neutral-900\">\n          {title}\n        </h3>\n        <ul className=\"mt-4 flex flex-col gap-2.5\">\n          {rows.map((item) => (\n            <ListRow key={item.name} item={item} />\n          ))}\n        </ul>\n      </section>\n    </div>\n  );\n});\n\nResourceLinksPanel.displayName = \"ResourceLinksPanel\";\n",
+      "type": "registry:component",
+      "target": "components/nam/resource-links-panel/components/resources/resource-links-panel.tsx"
+    },
+    {
+      "path": "registry-collection/resource-links-panel/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/resource-links-panel/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/resource-links-panel/icons/brands/producthunt.tsx",
+      "content": "// @ts-nocheck\nimport { IconProps } from \"../../types/types.tsx\";\n\nexport const ProductHunt = ({\n  size = 24,\n  color = \"currentColor\",\n  className,\n  ...props\n}: IconProps) => (\n  <svg\n    xmlns=\"http://www.w3.org/2000/svg\"\n    width={size}\n    height={size}\n    viewBox=\"0 0 24 24\"\n    fill={color}\n    className={className}\n    {...props}\n  >\n    <path d=\"M13.604 8.4h-3.405V12h3.405c.993 0 1.801-.808 1.801-1.8S14.597 8.4 13.604 8.4zM12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zm1.604 14.4h-3.405V18H7.8V6h5.804c2.319 0 4.2 1.881 4.2 4.2 0 2.319-1.881 4.2-4.2 4.2z\" />\n  </svg>\n);\n",
+      "type": "registry:component",
+      "target": "components/nam/resource-links-panel/icons/brands/producthunt.tsx"
+    },
+    {
+      "path": "registry-collection/resource-links-panel/types/types.tsx",
+      "content": "// @ts-nocheck\nexport type IconProps = {\n  size?: number | string;\n  color?: string;\n  className?: string;\n} & React.SVGProps<SVGSVGElement>;\n\nexport type RelatedIcon = { name: string; slug: string; category: string };\n\nexport type Props = { params: Promise<{ slug: string }> };\n\nexport type Row = readonly React.ReactNode[];\n",
+      "type": "registry:component",
+      "target": "components/nam/resource-links-panel/types/types.tsx"
+    },
+    {
+      "path": "registry-collection/resource-links-panel/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/resource-links-panel/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "navigation"
+  ],
+  "type": "registry:component"
+}

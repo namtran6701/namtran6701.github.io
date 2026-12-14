@@ -1,0 +1,49 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cherry-petal-background",
+  "title": "Cherry Petal",
+  "description": "Cherry Petal from the Gradient backgrounds collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/cherry-petal-background/entries/cherry-petal-background.tsx",
+      "content": "export { default } from \"../demo/cherry-petal-background.tsx\";\n",
+      "type": "registry:component",
+      "target": "components/nam/cherry-petal-background/entries/cherry-petal-background.tsx"
+    },
+    {
+      "path": "registry-collection/cherry-petal-background/demo/cherry-petal-background.tsx",
+      "content": "// @ts-nocheck\nimport { CherryPetalBackground } from \"../components/background-gradient/cherry-petal-background.tsx\";\nexport default function Demo() { return (<CherryPetalBackground className=\"flex h-full min-h-96 w-full items-center justify-center md:min-h-120\">\n        <p className=\"font-serif text-2xl text-neutral-900\">Your content</p>\n      </CherryPetalBackground>); }\n",
+      "type": "registry:component",
+      "target": "components/nam/cherry-petal-background/demo/cherry-petal-background.tsx"
+    },
+    {
+      "path": "registry-collection/cherry-petal-background/components/background-gradient/cherry-petal-background.tsx",
+      "content": "// @ts-nocheck\nimport { forwardRef, type HTMLAttributes, type ReactNode } from \"react\";\n\nimport { cn } from \"../../lib/cn.ts\";\n\nexport interface CherryPetalBackgroundProps extends HTMLAttributes<HTMLDivElement> {\n  children?: ReactNode;\n}\n\nconst CherryPetalBackground = forwardRef<\n  HTMLDivElement,\n  CherryPetalBackgroundProps\n>(({ children, className, ...props }, ref) => {\n  return (\n    <div\n      ref={ref}\n      data-slot=\"cherry-petal-background\"\n      className={cn(\"relative isolate overflow-hidden bg-[#FFF7F8]\", className)}\n      {...props}\n    >\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_0%,#FFE8EC_0%,#FFF7F8_48%,#FFF1F3_100%)]\"\n      />\n\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0 -z-10\"\n      >\n        <div className=\"absolute top-[8%] left-[10%] h-10 w-14 rotate-[-24deg] rounded-[100%_100%_20%_100%] bg-[#FDA4AF] opacity-55 blur-[0.5px]\" />\n        <div className=\"absolute top-[16%] right-[14%] h-8 w-11 rotate-[18deg] rounded-[100%_100%_20%_100%] bg-[#FB7185] opacity-45 blur-[0.5px]\" />\n        <div className=\"absolute top-[34%] left-[28%] h-9 w-12 rotate-[32deg] rounded-[100%_100%_20%_100%] bg-[#FECDD3] opacity-60 blur-[0.5px]\" />\n        <div className=\"absolute top-[28%] right-[30%] h-7 w-10 rotate-[-12deg] rounded-[100%_100%_20%_100%] bg-[#F43F5E] opacity-30 blur-[0.5px]\" />\n        <div className=\"absolute bottom-[30%] left-[16%] h-8 w-11 rotate-[8deg] rounded-[100%_100%_20%_100%] bg-[#FDA4AF] opacity-40 blur-[0.5px]\" />\n        <div className=\"absolute right-[10%] bottom-[22%] h-10 w-14 rotate-[-30deg] rounded-[100%_100%_20%_100%] bg-[#FB7185] opacity-50 blur-[0.5px]\" />\n        <div className=\"absolute bottom-[12%] left-[48%] h-7 w-9 rotate-[22deg] rounded-[100%_100%_20%_100%] bg-[#FECDD3] opacity-55 blur-[0.5px]\" />\n      </div>\n\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0 -z-10 [background-image:radial-gradient(circle_at_center,#9F1239_1px,transparent_1px)] [background-size:6px_6px] opacity-[0.03]\"\n      />\n\n      {children}\n    </div>\n  );\n});\n\nCherryPetalBackground.displayName = \"CherryPetalBackground\";\n\nexport { CherryPetalBackground };\n",
+      "type": "registry:component",
+      "target": "components/nam/cherry-petal-background/components/background-gradient/cherry-petal-background.tsx"
+    },
+    {
+      "path": "registry-collection/cherry-petal-background/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/cherry-petal-background/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/cherry-petal-background/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/cherry-petal-background/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

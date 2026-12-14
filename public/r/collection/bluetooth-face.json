@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bluetooth-face",
+  "title": "Bluetooth Face",
+  "description": "Bluetooth Face from the Widgets collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.45.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/bluetooth-face/entries/bluetooth-face.tsx",
+      "content": "export { default } from \"../demo/bluetooth-face.tsx\";\n",
+      "type": "registry:component",
+      "target": "components/nam/bluetooth-face/entries/bluetooth-face.tsx"
+    },
+    {
+      "path": "registry-collection/bluetooth-face/demo/bluetooth-face.tsx",
+      "content": "// @ts-nocheck\nimport { BluetoothFaceWidget } from \"../components/widgets/bluetooth-face-widget.tsx\";\nexport default function Demo() { return (<BluetoothFaceWidget />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/bluetooth-face/demo/bluetooth-face.tsx"
+    },
+    {
+      "path": "registry-collection/bluetooth-face/components/widgets/bluetooth-face-widget.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport { forwardRef, useState, type ComponentPropsWithoutRef } from \"react\";\n\nimport { cn } from \"../../lib/cn.ts\";\nimport { Bluetooth } from \"lucide-react\";\n\nconst MASCOT = \"#14B8A6\";\nconst ACCENT = \"#22D3EE\";\nconst DIAL = { cx: 88, cy: 84, r: 56 } as const;\n\ntype BluetoothMascotProps = Readonly<{\n  on: boolean;\n}>;\n\nfunction BluetoothMascot({ on }: BluetoothMascotProps) {\n  return (\n    <g aria-hidden>\n      <circle cx=\"88\" cy=\"142\" r=\"58\" fill={MASCOT} />\n      <circle cx=\"68\" cy=\"122\" r=\"5\" fill=\"white\" />\n      <circle cx=\"108\" cy=\"122\" r=\"5\" fill=\"white\" />\n      <circle cx=\"69\" cy=\"123\" r=\"2.2\" fill=\"#1C1C1E\" />\n      <circle cx=\"109\" cy=\"123\" r=\"2.2\" fill=\"#1C1C1E\" />\n      {on ? (\n        <path\n          d=\"M76 138 Q88 146 100 138\"\n          stroke=\"white\"\n          strokeWidth=\"2.2\"\n          fill=\"none\"\n          strokeLinecap=\"round\"\n        />\n      ) : (\n        <line\n          x1=\"76\"\n          y1=\"139\"\n          x2=\"100\"\n          y2=\"139\"\n          stroke=\"white\"\n          strokeWidth=\"2.2\"\n          strokeLinecap=\"round\"\n        />\n      )}\n    </g>\n  );\n}\n\n// Bluetooth toggle face widget — tap the mascot dial to turn Bluetooth on or off.\nexport type BluetoothFaceWidgetProps = Readonly<\n  {\n    deviceName?: string;\n    defaultOn?: boolean;\n  } & ComponentPropsWithoutRef<\"button\">\n>;\n\nexport const BluetoothFaceWidget = forwardRef<\n  HTMLButtonElement,\n  BluetoothFaceWidgetProps\n>(\n  (\n    {\n      className,\n      deviceName = \"Bluetooth\",\n      defaultOn = true,\n      onClick,\n      ...props\n    },\n    ref,\n  ) => {\n    const [on, setOn] = useState(defaultOn);\n\n    return (\n      <button\n        ref={ref}\n        type=\"button\"\n        aria-pressed={on}\n        aria-label={on ? `Turn ${deviceName} off` : `Turn ${deviceName} on`}\n        data-slot=\"bluetooth-face-widget\"\n        onClick={(event) => {\n          setOn((prev) => !prev);\n          onClick?.(event);\n        }}\n        className={cn(\n          \"relative h-44 w-44 max-w-full cursor-pointer overflow-hidden rounded-[1.75rem] bg-black font-sans shadow-lg shadow-black/5 select-none\",\n          className,\n        )}\n        {...props}\n      >\n        <svg\n          viewBox=\"0 0 176 176\"\n          className=\"absolute inset-0 h-full w-full\"\n          aria-hidden\n        >\n          <rect width=\"176\" height=\"176\" fill=\"#000\" />\n          <BluetoothMascot on={on} />\n          <circle\n            cx={DIAL.cx}\n            cy={DIAL.cy}\n            r={DIAL.r}\n            fill=\"none\"\n            stroke={on ? ACCENT : \"white\"}\n            strokeWidth=\"1.5\"\n            opacity={on ? 0.45 : 0.25}\n          />\n        </svg>\n\n        <span className=\"absolute top-3.5 right-3.5 z-10\" aria-hidden>\n          <Bluetooth size={14} color={on ? ACCENT : \"#FFFFFF66\"} />\n        </span>\n\n        <div className=\"absolute inset-x-0 top-[32%] z-10 px-3 text-center\">\n          <p\n            className={cn(\n              \"text-base leading-none font-semibold\",\n              on ? \"text-white\" : \"text-white/40\",\n            )}\n          >\n            {on ? \"On\" : \"Off\"}\n          </p>\n        </div>\n      </button>\n    );\n  },\n);\n\nBluetoothFaceWidget.displayName = \"BluetoothFaceWidget\";\n",
+      "type": "registry:component",
+      "target": "components/nam/bluetooth-face/components/widgets/bluetooth-face-widget.tsx"
+    },
+    {
+      "path": "registry-collection/bluetooth-face/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/bluetooth-face/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/bluetooth-face/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/bluetooth-face/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

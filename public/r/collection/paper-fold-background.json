@@ -1,0 +1,49 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "paper-fold-background",
+  "title": "Paper Fold",
+  "description": "Paper Fold from the Gradient backgrounds collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/paper-fold-background/entries/paper-fold-background.tsx",
+      "content": "export { default } from \"../demo/paper-fold-background.tsx\";\n",
+      "type": "registry:component",
+      "target": "components/nam/paper-fold-background/entries/paper-fold-background.tsx"
+    },
+    {
+      "path": "registry-collection/paper-fold-background/demo/paper-fold-background.tsx",
+      "content": "// @ts-nocheck\nimport { PaperFoldBackground } from \"../components/background-gradient/paper-fold-background.tsx\";\nexport default function Demo() { return (<PaperFoldBackground className=\"flex h-full min-h-96 w-full items-center justify-center md:min-h-120\">\n        <p className=\"font-serif text-2xl text-neutral-900\">Your content</p>\n      </PaperFoldBackground>); }\n",
+      "type": "registry:component",
+      "target": "components/nam/paper-fold-background/demo/paper-fold-background.tsx"
+    },
+    {
+      "path": "registry-collection/paper-fold-background/components/background-gradient/paper-fold-background.tsx",
+      "content": "// @ts-nocheck\nimport { forwardRef, type HTMLAttributes, type ReactNode } from \"react\";\n\nimport { cn } from \"../../lib/cn.ts\";\n\nexport interface PaperFoldBackgroundProps extends HTMLAttributes<HTMLDivElement> {\n  children?: ReactNode;\n}\n\nconst PaperFoldBackground = forwardRef<\n  HTMLDivElement,\n  PaperFoldBackgroundProps\n>(({ children, className, ...props }, ref) => {\n  return (\n    <div\n      ref={ref}\n      data-slot=\"paper-fold-background\"\n      className={cn(\"relative isolate overflow-hidden bg-[#F8F6F1]\", className)}\n      {...props}\n    >\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(160deg,#FCFBF8_0%,#F3F0E8_48%,#ECE7DD_100%)]\"\n      />\n\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(128deg,transparent_42%,rgba(120,113,108,0.10)_49.5%,rgba(255,255,255,0.55)_50.5%,transparent_58%)]\"\n      />\n\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0 -z-10 [background-image:linear-gradient(to_right,rgba(255,255,255,0.35)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.25)_1px,transparent_1px)] [background-size:32px_32px] opacity-50\"\n      />\n\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0 -z-10 [background-image:radial-gradient(circle_at_28%_22%,rgba(255,255,255,0.65)_0%,transparent_42%)]\"\n      />\n\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0 -z-10 [background-image:radial-gradient(circle_at_78%_82%,rgba(120,113,108,0.08)_0%,transparent_48%)]\"\n      />\n\n      {children}\n    </div>\n  );\n});\n\nPaperFoldBackground.displayName = \"PaperFoldBackground\";\n\nexport { PaperFoldBackground };\n",
+      "type": "registry:component",
+      "target": "components/nam/paper-fold-background/components/background-gradient/paper-fold-background.tsx"
+    },
+    {
+      "path": "registry-collection/paper-fold-background/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/paper-fold-background/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/paper-fold-background/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/paper-fold-background/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

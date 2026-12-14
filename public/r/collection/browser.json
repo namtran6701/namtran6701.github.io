@@ -1,0 +1,49 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "browser",
+  "title": "Apple Browser",
+  "description": "Apple Browser from the Mockups collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/browser/entries/browser.tsx",
+      "content": "export { default } from \"../demo/browser.tsx\";\n",
+      "type": "registry:component",
+      "target": "components/nam/browser/entries/browser.tsx"
+    },
+    {
+      "path": "registry-collection/browser/demo/browser.tsx",
+      "content": "// @ts-nocheck\nimport { BrowserMockupCard } from \"../components/mockups/browser-mockup-card.tsx\";\nexport default function Demo() { return (<BrowserMockupCard />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/browser/demo/browser.tsx"
+    },
+    {
+      "path": "registry-collection/browser/components/mockups/browser-mockup-card.tsx",
+      "content": "// @ts-nocheck\nimport {\n  forwardRef,\n  type ComponentPropsWithoutRef,\n  type ReactNode,\n} from \"react\";\n\nimport { cn } from \"../../lib/cn.ts\";\n\nconst browserThemes = {\n  light: {\n    shell: \"border-neutral-200\",\n    chrome: \"border-neutral-200 bg-neutral-50\",\n    urlBar: \"bg-white\",\n    urlText: \"text-neutral-400\",\n    content: \"bg-white\",\n  },\n  dark: {\n    shell: \"border-neutral-700\",\n    chrome: \"border-neutral-700 bg-neutral-800\",\n    urlBar: \"bg-neutral-900\",\n    urlText: \"text-neutral-500\",\n    content: \"bg-neutral-950\",\n  },\n  transparent: {\n    shell: \"border-neutral-300/50\",\n    chrome: \"border-neutral-300/50 bg-white/40 backdrop-blur-sm\",\n    urlBar: \"bg-white/20\",\n    urlText: \"text-neutral-800\",\n    content: \"bg-transparent\",\n  },\n} as const;\n\ntype BrowserTheme = keyof typeof browserThemes;\n\ntype BrowserMockupCardProps = Readonly<\n  ComponentPropsWithoutRef<\"div\"> & {\n    theme?: BrowserTheme;\n    url?: string;\n    children?: ReactNode;\n  }\n>;\n\nexport const BrowserMockupCard = forwardRef<\n  HTMLDivElement,\n  BrowserMockupCardProps\n>(\n  (\n    {\n      className,\n      children,\n      theme = \"light\",\n      url = \"https://bidyut.cc\",\n      ...props\n    },\n    ref,\n  ) => {\n    const styles = browserThemes[theme];\n\n    return (\n      <div\n        ref={ref}\n        data-slot=\"browser-mockup-card\"\n        data-theme={theme}\n        className={cn(\n          \"w-full max-w-full min-w-0 overflow-hidden rounded-xl border font-sans select-none\",\n          styles.shell,\n          className,\n        )}\n        {...props}\n      >\n        <div\n          className={cn(\n            \"flex items-center gap-2 rounded-t-[calc(0.75rem-1px)] border-b px-3 py-1.5\",\n            styles.chrome,\n          )}\n        >\n          <div className=\"flex gap-1.5\">\n            <div className=\"h-2 w-2 rounded-full bg-red-400\" />\n            <div className=\"h-2 w-2 rounded-full bg-amber-400\" />\n            <div className=\"h-2 w-2 rounded-full bg-emerald-400\" />\n          </div>\n          <div\n            className={cn(\n              \"flex h-5 flex-1 items-center rounded-md px-2\",\n              styles.urlBar,\n            )}\n          >\n            <span\n              className={cn(\"truncate font-mono text-[7px]\", styles.urlText)}\n            >\n              {url}\n            </span>\n          </div>\n        </div>\n\n        <div\n          className={cn(\n            \"relative h-96 w-full overflow-hidden rounded-b-[calc(0.75rem-1px)]\",\n            styles.content,\n          )}\n        >\n          <div className=\"relative size-full\">{children}</div>\n        </div>\n      </div>\n    );\n  },\n);\n\nBrowserMockupCard.displayName = \"BrowserMockupCard\";\n",
+      "type": "registry:component",
+      "target": "components/nam/browser/components/mockups/browser-mockup-card.tsx"
+    },
+    {
+      "path": "registry-collection/browser/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/browser/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/browser/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/browser/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

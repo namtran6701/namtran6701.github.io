@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "keyboard-shortcuts-2",
+  "title": "Keyboard Shortcuts",
+  "description": "Keyboard Shortcuts from the Text collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.45.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/keyboard-shortcuts-2/entries/keyboard-shortcuts-2.tsx",
+      "content": "export { default } from \"../demo/keyboard-shortcuts.tsx\";\n",
+      "type": "registry:component",
+      "target": "components/nam/keyboard-shortcuts-2/entries/keyboard-shortcuts-2.tsx"
+    },
+    {
+      "path": "registry-collection/keyboard-shortcuts-2/demo/keyboard-shortcuts.tsx",
+      "content": "// @ts-nocheck\nimport { KeyboardShortcutsCard } from \"../components/text/keyboard-shortcuts-card.tsx\";\nexport default function Demo() { return (<KeyboardShortcutsCard />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/keyboard-shortcuts-2/demo/keyboard-shortcuts.tsx"
+    },
+    {
+      "path": "registry-collection/keyboard-shortcuts-2/components/text/keyboard-shortcuts-card.tsx",
+      "content": "// @ts-nocheck\nimport { forwardRef, type ComponentPropsWithoutRef } from \"react\";\n\nimport { cn } from \"../../lib/cn.ts\";\n\nimport { Command } from \"lucide-react\";\n\nexport type KeyboardShortcut = {\n  keys: string[];\n  label: string;\n};\n\nexport type KeyboardShortcutsCardProps = Readonly<\n  {\n    title?: string;\n    shortcuts?: KeyboardShortcut[];\n    hint?: string;\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\nconst defaultShortcuts: KeyboardShortcut[] = [\n  { keys: [\"⌘\", \"K\"], label: \"Open command palette\" },\n  { keys: [\"⌘\", \"S\"], label: \"Save changes\" },\n  { keys: [\"⌘\", \"Z\"], label: \"Undo last action\" },\n  { keys: [\"⌘\", \"⇧\", \"P\"], label: \"Quick actions\" },\n  { keys: [\"Esc\"], label: \"Close panel\" },\n];\n\n// Production-ready Keyboard Shortcuts component — styled with Tailwind CSS.\nexport const KeyboardShortcutsCard = forwardRef<\n  HTMLDivElement,\n  KeyboardShortcutsCardProps\n>(\n  (\n    {\n      className,\n      title = \"Shortcuts\",\n      shortcuts = defaultShortcuts,\n      hint = \"Press ⌘K anywhere\",\n      ...props\n    },\n    ref,\n  ) => (\n    <div\n      ref={ref}\n      data-slot=\"keyboard-shortcuts-card\"\n      className={cn(\n        \"w-xs rounded-2xl border border-neutral-100 bg-white p-4 font-sans shadow-lg md:p-5\",\n        className,\n      )}\n      {...props}\n    >\n      <div\n        data-slot=\"keyboard-shortcuts-card-header\"\n        className=\"mb-4 flex items-center gap-2\"\n      >\n        <div className=\"flex h-8 w-8 items-center justify-center rounded-lg bg-neutral-900 text-white\">\n          <Command size={14} />\n        </div>\n        <div>\n          <h4 className=\"text-sm font-bold text-neutral-900\">{title}</h4>\n          <p className=\"text-[11px] text-neutral-400\">{hint}</p>\n        </div>\n      </div>\n\n      <div data-slot=\"keyboard-shortcuts-card-list\" className=\"space-y-2\">\n        {shortcuts.map((shortcut) => (\n          <div\n            key={shortcut.label}\n            data-slot=\"keyboard-shortcuts-card-item\"\n            className=\"flex items-center justify-between gap-3 rounded-xl bg-neutral-50 px-3 py-2\"\n          >\n            <span className=\"min-w-0 truncate text-[13px] text-neutral-700\">\n              {shortcut.label}\n            </span>\n            <div className=\"flex shrink-0 gap-1\">\n              {shortcut.keys.map((key) => (\n                <kbd\n                  key={key}\n                  className=\"flex h-6 min-w-6 items-center justify-center rounded-md border border-neutral-100 bg-white px-1.5 font-mono text-[10px] font-medium text-neutral-600 shadow-sm\"\n                >\n                  {key}\n                </kbd>\n              ))}\n            </div>\n          </div>\n        ))}\n      </div>\n    </div>\n  ),\n);\n\nKeyboardShortcutsCard.displayName = \"KeyboardShortcutsCard\";\n",
+      "type": "registry:component",
+      "target": "components/nam/keyboard-shortcuts-2/components/text/keyboard-shortcuts-card.tsx"
+    },
+    {
+      "path": "registry-collection/keyboard-shortcuts-2/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/keyboard-shortcuts-2/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/keyboard-shortcuts-2/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/keyboard-shortcuts-2/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

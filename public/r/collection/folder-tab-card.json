@@ -1,0 +1,55 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "folder-tab-card",
+  "title": "Folder Tab Card",
+  "description": "Folder Tab Card from the Folder collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/folder-tab-card/entries/folder-tab-card.tsx",
+      "content": "export { default } from \"../demo/opensource-folder-tab-card.tsx\";\n",
+      "type": "registry:component",
+      "target": "components/nam/folder-tab-card/entries/folder-tab-card.tsx"
+    },
+    {
+      "path": "registry-collection/folder-tab-card/demo/opensource-folder-tab-card.tsx",
+      "content": "// @ts-nocheck\nimport { OpensourceFolderTabCard } from \"../components/folder/opensource-folder-tab-card.tsx\";\nexport default function Demo() { return (<OpensourceFolderTabCard />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/folder-tab-card/demo/opensource-folder-tab-card.tsx"
+    },
+    {
+      "path": "registry-collection/folder-tab-card/lib/nam-utils.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { clsx, type ClassValue } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport { createPortal } from \"react-dom\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n\ntype ImageProps = Omit<ComponentProps<\"img\">, \"src\"> & {\n  src?: string | { src: string };\n  fill?: boolean;\n  priority?: boolean;\n  preload?: boolean;\n  unoptimized?: boolean;\n  quality?: number;\n};\n\n// Plain <img> with the next/image props these components pass.\nexport function PreviewImage({\n  src,\n  fill,\n  style,\n  priority,\n  preload,\n  unoptimized: _unoptimized,\n  quality: _quality,\n  alt = \"\",\n  ...props\n}: ImageProps) {\n  return (\n    <img\n      {...props}\n      alt={alt}\n      src={typeof src === \"object\" ? src.src : src}\n      loading={priority || preload ? \"eager\" : (props.loading ?? \"lazy\")}\n      style={\n        fill\n          ? { position: \"absolute\", inset: 0, width: \"100%\", height: \"100%\", ...style }\n          : style\n      }\n    />\n  );\n}\n\nexport function PreviewLink(props: ComponentProps<\"a\">) {\n  return <a {...props} />;\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/folder-tab-card/lib/nam-utils.tsx"
+    },
+    {
+      "path": "registry-collection/folder-tab-card/components/folder/opensource-folder-tab-card.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport { PreviewImage as Image } from \"../../lib/nam-utils\";\nimport { forwardRef, type ComponentPropsWithoutRef } from \"react\";\nimport { cn } from \"../../lib/cn.ts\";\n\nexport type OpensourceFolderTabCardProps = Readonly<\n  {\n    appName?: string;\n    cardLabel?: string;\n    title?: string;\n    subtitle?: string;\n    primaryValue?: string;\n    primaryLabel?: string;\n    secondaryValue?: string;\n    secondaryLabel?: string;\n    imageSrc?: string;\n    imageAlt?: string;\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\nexport const OpensourceFolderTabCard = forwardRef<\n  HTMLDivElement,\n  OpensourceFolderTabCardProps\n>(function OpensourceFolderTabCard(\n  {\n    className,\n    appName = \"Opensource App\",\n    cardLabel = \"Card Design\",\n    title = \"UI blocks\",\n    subtitle = \"Copy & paste ready\",\n    primaryValue = \"116\",\n    primaryLabel = \"Components\",\n    secondaryValue = \"Free\",\n    secondaryLabel = \"Open source\",\n    imageSrc = \"https://opensourceui.in/background1.webp\",\n    imageAlt = \"Card preview\",\n    ...props\n  },\n  ref,\n) {\n  return (\n    <div\n      ref={ref}\n      data-slot=\"opensource-folder-tab-card\"\n      className={cn(\n        \"relative size-[22rem] overflow-hidden rounded-[3rem] border-[8px] border-black bg-black font-sans\",\n        className,\n      )}\n      {...props}\n    >\n      <div className=\"absolute inset-x-1 top-1 h-[42%] overflow-hidden rounded-t-[2.35rem]\">\n        <Image\n          src={imageSrc}\n          alt={imageAlt}\n          fill\n          sizes=\"300px\"\n          className=\"object-cover object-top\"\n        />\n\n        <div className=\"absolute top-4 right-4 z-20 text-right leading-snug\">\n          <p className=\"text-xs font-medium text-neutral-600\">{appName}</p>\n          <p className=\"sr-only\">{cardLabel}</p>\n        </div>\n      </div>\n\n      <div\n        className=\"absolute inset-x-1 top-[28%] bottom-1 z-10 overflow-hidden\"\n        style={{\n          borderBottomLeftRadius: \"2.35rem\",\n          borderBottomRightRadius: \"2.35rem\",\n        }}\n      >\n        <div className=\"pointer-events-none absolute inset-0\">\n          <div\n            className=\"absolute inset-x-0 top-[10%] bottom-0 bg-neutral-800\"\n            style={{\n              borderBottomLeftRadius: \"2.35rem\",\n              borderBottomRightRadius: \"2.35rem\",\n              borderTopRightRadius: \"1.35rem\",\n            }}\n          />\n          <div className=\"absolute top-0 left-0 h-[22%] w-[42%] rounded-tl-[1.35rem] rounded-tr-[1.15rem] bg-neutral-800\" />\n          <svg\n            className=\"absolute top-0 left-[36%] h-[22%] w-[22%] text-neutral-800\"\n            viewBox=\"0 0 100 100\"\n            preserveAspectRatio=\"none\"\n            aria-hidden\n          >\n            <path\n              d=\"M0 0H20C30 0 36 6 42 18L80 82C86 94 92 100 100 100V100H0Z\"\n              fill=\"currentColor\"\n            />\n          </svg>\n        </div>\n\n        <div className=\"relative z-30 flex h-full flex-col justify-between px-6 pt-[18%] pb-7\">\n          <div>\n            <h2 className=\"text-lg leading-tight font-medium text-white\">\n              {title}\n            </h2>\n            <p className=\"mt-1 text-sm text-neutral-400\">{subtitle}</p>\n          </div>\n\n          <div className=\"flex items-end justify-between gap-3\">\n            <p className=\"flex items-baseline gap-2 text-white\">\n              <span className=\"text-xl leading-none font-bold\">\n                {primaryValue}\n              </span>\n              <span className=\"text-sm font-normal\">{primaryLabel}</span>\n            </p>\n            <p className=\"pb-1 text-sm text-neutral-400\">\n              <span className=\"font-normal\">{secondaryValue}</span>{\" \"}\n              <span className=\"font-normal\">{secondaryLabel}</span>\n            </p>\n          </div>\n        </div>\n      </div>\n    </div>\n  );\n});\n\nOpensourceFolderTabCard.displayName = \"OpensourceFolderTabCard\";\n",
+      "type": "registry:component",
+      "target": "components/nam/folder-tab-card/components/folder/opensource-folder-tab-card.tsx"
+    },
+    {
+      "path": "registry-collection/folder-tab-card/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/folder-tab-card/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/folder-tab-card/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/folder-tab-card/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

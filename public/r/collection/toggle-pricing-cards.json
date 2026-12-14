@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle-pricing-cards",
+  "title": "Toggle Pricing Cards",
+  "description": "Toggle Pricing Cards from the Pricing collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.45.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/toggle-pricing-cards/entries/toggle-pricing-cards.tsx",
+      "content": "export { default } from \"../demo/toggle-pricing-cards.tsx\";\n",
+      "type": "registry:component",
+      "target": "components/nam/toggle-pricing-cards/entries/toggle-pricing-cards.tsx"
+    },
+    {
+      "path": "registry-collection/toggle-pricing-cards/demo/toggle-pricing-cards.tsx",
+      "content": "// @ts-nocheck\nimport { TogglePricingCards } from \"../components/pricing/toggle-pricing-cards.tsx\";\nexport default function Demo() { return (<TogglePricingCards />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/toggle-pricing-cards/demo/toggle-pricing-cards.tsx"
+    },
+    {
+      "path": "registry-collection/toggle-pricing-cards/components/pricing/toggle-pricing-cards.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport { forwardRef, useState, type ComponentPropsWithoutRef } from \"react\";\n\nimport { cn } from \"../../lib/cn.ts\";\n\nimport { Check } from \"lucide-react\";\n\n/**\n * Toggle pricing cards built with Next.js, React,\n * TypeScript, and Tailwind CSS.\n *\n * Replace the plans, pricing, and discount values\n * with your own data.\n *\n * Need icons? Visit nexticons.in for free copy-paste icons.\n */\nexport type PricingPlan = {\n  name: string;\n  price: number;\n  yearlyPrice?: number;\n  popular?: boolean;\n  features: string[];\n};\n\nexport type TogglePricingCardsProps = Readonly<\n  {\n    defaultYearly?: boolean;\n\n    monthlyLabel?: string;\n    yearlyLabel?: string;\n\n    discountLabel?: string;\n\n    plans?: PricingPlan[];\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\n// Production-ready Toggle Pricing Cards component — styled with Tailwind CSS.\nexport const TogglePricingCards = forwardRef<\n  HTMLDivElement,\n  TogglePricingCardsProps\n>(\n  (\n    {\n      className,\n\n      defaultYearly = false,\n\n      monthlyLabel = \"Monthly\",\n      yearlyLabel = \"Yearly\",\n\n      discountLabel = \"-20%\",\n\n      plans = [\n        {\n          name: \"Starter\",\n          price: 0,\n          yearlyPrice: 0,\n          features: [\"10 components\", \"Community support\"],\n        },\n        {\n          name: \"Pro\",\n          price: 29,\n          yearlyPrice: 24,\n          popular: true,\n          features: [\"50+ components\", \"Priority support\", \"Custom themes\"],\n        },\n        {\n          name: \"Team\",\n          price: 99,\n          yearlyPrice: 79,\n          features: [\"Unlimited\", \"SSO\", \"Dedicated support\"],\n        },\n      ],\n\n      ...props\n    },\n    ref,\n  ) => {\n    const [yearly, setYearly] = useState(defaultYearly);\n\n    return (\n      <div\n        ref={ref}\n        data-slot=\"toggle-pricing-cards\"\n        className={cn(\"w-96 font-sans\", className)}\n        {...props}\n      >\n        {/* Billing Toggle */}\n        <div\n          data-slot=\"toggle-pricing-cards-switch\"\n          className=\"mb-4 flex items-center justify-center gap-3\"\n        >\n          <span\n            className={cn(\n              \"text-xs font-medium\",\n              !yearly ? \"text-neutral-900\" : \"text-neutral-400\",\n            )}\n          >\n            {monthlyLabel}\n          </span>\n\n          <button\n            type=\"button\"\n            aria-label=\"Toggle billing period\"\n            onClick={() => setYearly((prev) => !prev)}\n            className={cn(\n              \"relative h-6 w-11 cursor-pointer rounded-full transition-colors\",\n              yearly ? \"bg-neutral-800\" : \"bg-neutral-200\",\n            )}\n          >\n            <div\n              className={cn(\n                \"absolute top-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-transform\",\n                yearly ? \"translate-x-5.5\" : \"translate-x-0.5\",\n              )}\n            />\n          </button>\n\n          <span\n            className={cn(\n              \"text-xs font-medium\",\n              yearly ? \"text-neutral-900\" : \"text-neutral-400\",\n            )}\n          >\n            {yearlyLabel}\n\n            <span className=\"ml-1 text-[10px] font-semibold text-emerald-600\">\n              {discountLabel}\n            </span>\n          </span>\n        </div>\n\n        {/* Plans */}\n        <div data-slot=\"toggle-pricing-cards-plans\" className=\"flex gap-2\">\n          {plans.map((plan) => {\n            const price = yearly\n              ? (plan.yearlyPrice ?? plan.price)\n              : plan.price;\n\n            return (\n              <div\n                key={plan.name}\n                data-slot=\"toggle-pricing-cards-plan\"\n                className={cn(\n                  \"flex-1 rounded-xl border p-3 transition-all\",\n                  plan.popular\n                    ? \"border-neutral-900 bg-neutral-900 text-white shadow-lg\"\n                    : \"border-neutral-100 bg-white\",\n                )}\n              >\n                {plan.popular && (\n                  <span className=\"font-mono text-[8px] tracking-wider text-teal-300 uppercase\">\n                    Popular\n                  </span>\n                )}\n\n                <p\n                  className={cn(\n                    \"mt-1 text-[10px] font-medium\",\n                    plan.popular ? \"text-neutral-400\" : \"text-neutral-500\",\n                  )}\n                >\n                  {plan.name}\n                </p>\n\n                <p className=\"mt-1 text-lg font-light tracking-tight\">\n                  ${price}\n                  <span\n                    className={cn(\n                      \"text-[10px]\",\n                      plan.popular ? \"text-neutral-500\" : \"text-neutral-400\",\n                    )}\n                  >\n                    /mo\n                  </span>\n                </p>\n\n                <ul className=\"mt-2 space-y-1\">\n                  {plan.features.map((feature) => (\n                    <li\n                      key={feature}\n                      className={cn(\n                        \"flex items-center gap-1 text-[9px]\",\n                        plan.popular ? \"text-neutral-400\" : \"text-neutral-500\",\n                      )}\n                    >\n                      <Check\n                        size={8}\n                        className={\n                          plan.popular ? \"text-teal-400\" : \"text-emerald-500\"\n                        }\n                      />\n\n                      {feature}\n                    </li>\n                  ))}\n                </ul>\n              </div>\n            );\n          })}\n        </div>\n      </div>\n    );\n  },\n);\n\nTogglePricingCards.displayName = \"TogglePricingCards\";\n",
+      "type": "registry:component",
+      "target": "components/nam/toggle-pricing-cards/components/pricing/toggle-pricing-cards.tsx"
+    },
+    {
+      "path": "registry-collection/toggle-pricing-cards/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/toggle-pricing-cards/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/toggle-pricing-cards/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/toggle-pricing-cards/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

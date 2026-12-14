@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "animated-list",
+  "title": "Animated List",
+  "description": "Animated List from the Components collection. Not reviewed against the Nam design principles.",
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/animated-work-queue.json"
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

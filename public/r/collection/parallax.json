@@ -1,0 +1,56 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "parallax",
+  "title": "Parallax",
+  "description": "Parallax from the Motion collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "motion@^13.2.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/parallax/entries/parallax.tsx",
+      "content": "export { default } from \"../demo/parallax.tsx\";\n",
+      "type": "registry:component",
+      "target": "components/nam/parallax/entries/parallax.tsx"
+    },
+    {
+      "path": "registry-collection/parallax/demo/parallax.tsx",
+      "content": "// @ts-nocheck\nexport { ParallaxPreview as default } from \"../components/previews/motion/parallax.preview.tsx\";\n",
+      "type": "registry:component",
+      "target": "components/nam/parallax/demo/parallax.tsx"
+    },
+    {
+      "path": "registry-collection/parallax/components/previews/motion/parallax.preview.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport { useRef } from \"react\";\n\nimport { Parallax } from \"../../motion/parallax.tsx\";\n\n// On a real page <Parallax> tracks the viewport. Here it's scoped to the box\n// via the container prop. Scroll inside the box: the background image drifts\n// against the scroll, the label and avatar drift with it at different speeds.\nexport function ParallaxPreview() {\n  const containerRef = useRef<HTMLDivElement>(null);\n\n  return (\n    <div\n      ref={containerRef}\n      className=\"relative h-[600px] w-full max-w-2xl overflow-y-auto scrollbar-hide rounded-2xl border border-border bg-card\"\n    >\n      <div className=\"flex h-80 items-center justify-center text-sm text-muted-foreground\">\n        Scroll down ↓\n      </div>\n\n      <div className=\"relative h-96 overflow-hidden\">\n        <Parallax\n          container={containerRef}\n          speed={-0.6}\n          className=\"absolute inset-x-0 -top-1/4 h-[150%]\"\n        >\n          <img\n            src=\"https://picsum.photos/seed/beui-parallax/800/600\"\n            alt=\"\"\n            className=\"size-full object-cover\"\n          />\n        </Parallax>\n\n        <Parallax\n          container={containerRef}\n          speed={0.5}\n          className=\"absolute inset-0 grid place-items-center\"\n        >\n          <span className=\"rounded-full bg-background/85 px-5 py-2 text-base font-medium text-foreground backdrop-blur\">\n            Parallax\n          </span>\n        </Parallax>\n\n        <Parallax\n          container={containerRef}\n          speed={0.9}\n          className=\"absolute bottom-4 right-4\"\n        >\n          <img\n            src=\"https://picsum.photos/seed/beui-avatar/120/120\"\n            alt=\"\"\n            className=\"size-12 rounded-full border-2 border-background object-cover shadow-lg\"\n          />\n        </Parallax>\n      </div>\n\n      <div className=\"flex h-80 items-center justify-center text-sm text-muted-foreground\">\n        ↑ Scroll up\n      </div>\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/parallax/components/previews/motion/parallax.preview.tsx"
+    },
+    {
+      "path": "registry-collection/parallax/components/motion/parallax.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport {\n  type MotionStyle,\n  motion,\n  useReducedMotion,\n  useScroll,\n  useSpring,\n  useTransform,\n} from \"motion/react\";\nimport { type ReactNode, type RefObject, useRef } from \"react\";\n\nimport { cn } from \"../../lib/utils.ts\";\n\n// Soft follow so the drift trails the scroll smoothly; looser than the UI\n// springs in lib/ease.ts on purpose.\nconst PARALLAX_SPRING = { stiffness: 120, damping: 30, mass: 0.6 };\n\nexport interface ParallaxProps {\n  children: ReactNode;\n  /**\n   * Drift as a fraction of the element's travel through the viewport.\n   * Positive moves with the scroll (foreground), negative against it\n   * (background). ~0.1–0.5 reads best.\n   */\n  speed?: number;\n  /** Drift sideways or up and down as the page scrolls. Default: \"y\" */\n  axis?: \"x\" | \"y\";\n  /** Scroll container for contained scroll areas. Defaults to the viewport. */\n  container?: RefObject<HTMLElement | null>;\n  /** Spring-smooth the drift. Disabled automatically under reduced motion. */\n  spring?: boolean;\n  /** Classes merged onto the root element. */\n  className?: string;\n}\n\nexport function Parallax({\n  children,\n  speed = 0.3,\n  axis = \"y\",\n  container,\n  spring = true,\n  className,\n}: ParallaxProps) {\n  const reduce = useReducedMotion();\n  const ref = useRef<HTMLDivElement>(null);\n  const { scrollYProgress } = useScroll({\n    target: ref,\n    container,\n    // A container ref defined higher in the tree may attach after this hook\n    // runs; useScroll waits for it rather than falling back to the page.\n    offset: [\"start end\", \"end start\"],\n  });\n\n  // progress 0→1 as the element crosses the viewport; map to a symmetric drift.\n  const travel = speed * 100;\n  const drift = useTransform(scrollYProgress, [0, 1], [travel, -travel]);\n  const smoothed = useSpring(drift, PARALLAX_SPRING);\n  const value = spring && !reduce ? smoothed : drift;\n\n  const style: MotionStyle = reduce ? {} : axis === \"x\" ? { x: value } : { y: value };\n\n  return (\n    <motion.div ref={ref} style={style} className={cn(className)}>\n      {children}\n    </motion.div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/parallax/components/motion/parallax.tsx"
+    },
+    {
+      "path": "registry-collection/parallax/lib/utils.ts",
+      "content": "// @ts-nocheck\nimport { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/parallax/lib/utils.ts"
+    },
+    {
+      "path": "registry-collection/parallax/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/motion/\n\nMIT License\n\nCopyright (c) 2026 Saurabh Chauhan\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/parallax/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "motion"
+  ],
+  "type": "registry:component"
+}

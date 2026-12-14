@@ -1,0 +1,49 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slate-chip-switch",
+  "title": "Slate Chip Switch",
+  "description": "Slate Chip Switch from the Buttons collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/slate-chip-switch/entries/slate-chip-switch.tsx",
+      "content": "export { default } from \"../demo/slate-chip-switch.tsx\";\n",
+      "type": "registry:component",
+      "target": "components/nam/slate-chip-switch/entries/slate-chip-switch.tsx"
+    },
+    {
+      "path": "registry-collection/slate-chip-switch/demo/slate-chip-switch.tsx",
+      "content": "// @ts-nocheck\nimport { SlateChipSwitch } from \"../components/buttons/slate-chip-switch.tsx\";\nexport default function Demo() { return (<SlateChipSwitch defaultChecked />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/slate-chip-switch/demo/slate-chip-switch.tsx"
+    },
+    {
+      "path": "registry-collection/slate-chip-switch/components/buttons/slate-chip-switch.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport {\n  forwardRef,\n  useState,\n  type ChangeEvent,\n  type ComponentPropsWithoutRef,\n} from \"react\";\n\nimport { cn } from \"../../lib/cn.ts\";\n\nexport type SlateChipSwitchProps = Readonly<\n  {\n    checked?: boolean;\n    defaultChecked?: boolean;\n    onCheckedChange?: (checked: boolean) => void;\n    label?: string;\n  } & Omit<\n    ComponentPropsWithoutRef<\"input\">,\n    \"type\" | \"checked\" | \"defaultChecked\" | \"onChange\"\n  >\n>;\n\nconst CHIP_FRAME =\n  \"relative inline-flex items-center rounded-full p-1 text-xl bg-linear-to-b from-[#eceff3] to-[#d9dee5] shadow-[0_1px_1px_rgba(255,255,255,0.75)]\";\n\nconst CHIP_TRACK =\n  \"relative h-[1.45em] w-[2.85em] rounded-full bg-[#c7ced8] shadow-[inset_0_1px_3px_rgba(0,0,0,0.18)] transition-[background-color,box-shadow] duration-300 ease-out motion-reduce:transition-none peer-checked:bg-sky-500 peer-checked:shadow-[inset_0_1px_3px_rgba(0,0,0,0.12),0_0_0_1px_rgba(14,116,144,0.25)] peer-checked:[&>span]:translate-x-[1.35em]\";\n\nconst CHIP_THUMB =\n  \"absolute left-[0.08em] top-1/2 size-[1.22em] -translate-y-1/2 rounded-full bg-white shadow-[0_2px_5px_rgba(0,0,0,0.22),inset_0_1px_0_rgba(255,255,255,0.95)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none\";\n\nexport const SlateChipSwitch = forwardRef<\n  HTMLInputElement,\n  SlateChipSwitchProps\n>(\n  (\n    {\n      className,\n      checked,\n      defaultChecked = false,\n      onCheckedChange,\n      label = \"Enable mode\",\n      disabled,\n      id,\n      ...props\n    },\n    ref,\n  ) => {\n    const [internalChecked, setInternalChecked] = useState(defaultChecked);\n    const isControlled = checked !== undefined;\n    const isOn = isControlled ? checked : internalChecked;\n\n    const handleChange = (event: ChangeEvent<HTMLInputElement>) => {\n      const next = event.target.checked;\n      if (!isControlled) {\n        setInternalChecked(next);\n      }\n      onCheckedChange?.(next);\n    };\n\n    return (\n      <label\n        data-slot=\"slate-chip-switch\"\n        data-state={isOn ? \"on\" : \"off\"}\n        className={cn(\n          CHIP_FRAME,\n          \"has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-sky-400\",\n          disabled ? \"cursor-not-allowed opacity-50\" : \"cursor-pointer\",\n          className,\n        )}\n      >\n        <input\n          ref={ref}\n          id={id}\n          type=\"checkbox\"\n          checked={isControlled ? checked : undefined}\n          defaultChecked={isControlled ? undefined : defaultChecked}\n          disabled={disabled}\n          aria-label={label}\n          onChange={handleChange}\n          className=\"peer absolute inset-0 z-10 h-full w-full cursor-pointer appearance-none opacity-0 ring-0 outline-none focus:ring-0 disabled:cursor-not-allowed\"\n          {...props}\n        />\n\n        <span aria-hidden=\"true\" data-layer=\"chip-track\" className={CHIP_TRACK}>\n          <span data-layer=\"chip-thumb\" className={CHIP_THUMB} />\n        </span>\n      </label>\n    );\n  },\n);\n\nSlateChipSwitch.displayName = \"SlateChipSwitch\";\n",
+      "type": "registry:component",
+      "target": "components/nam/slate-chip-switch/components/buttons/slate-chip-switch.tsx"
+    },
+    {
+      "path": "registry-collection/slate-chip-switch/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/slate-chip-switch/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/slate-chip-switch/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/slate-chip-switch/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "forms"
+  ],
+  "type": "registry:component"
+}

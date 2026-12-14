@@ -1,0 +1,49 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ios-calender",
+  "title": "Ios Calender",
+  "description": "Ios Calender from the Widgets collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/ios-calender/entries/ios-calender.tsx",
+      "content": "export { default } from \"../demo/ios-calender.tsx\";\n",
+      "type": "registry:component",
+      "target": "components/nam/ios-calender/entries/ios-calender.tsx"
+    },
+    {
+      "path": "registry-collection/ios-calender/demo/ios-calender.tsx",
+      "content": "// @ts-nocheck\nimport { IosCalenderWidget } from \"../components/widgets/ios-calender-widget.tsx\";\nexport default function Demo() { return (<IosCalenderWidget />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/ios-calender/demo/ios-calender.tsx"
+    },
+    {
+      "path": "registry-collection/ios-calender/components/widgets/ios-calender-widget.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport {\n  forwardRef,\n  useEffect,\n  useState,\n  type ComponentPropsWithoutRef,\n} from \"react\";\n\nimport { cn } from \"../../lib/cn.ts\";\n\nconst IOS_RED = \"#FF3B30\";\nconst IOS_LABEL = \"#8E8E93\";\n\nexport type IosCalenderWidgetProps = Readonly<ComponentPropsWithoutRef<\"div\">>;\n\n// iOS-style calendar tile: weekday on top, day + month at the bottom.\nexport const IosCalenderWidget = forwardRef<\n  HTMLDivElement,\n  IosCalenderWidgetProps\n>(({ className, ...props }, ref) => {\n  // Start as null so the first paint matches SSR; date only changes once per minute.\n  const [now, setNow] = useState<Date | null>(null);\n\n  useEffect(() => {\n    const update = () => setNow(new Date());\n    update();\n    const timer = globalThis.setInterval(update, 60_000);\n    return () => globalThis.clearInterval(timer);\n  }, []);\n\n  const weekday = now\n    ? now.toLocaleDateString(\"en-US\", { weekday: \"short\" }).toUpperCase()\n    : \"\";\n  const day = now ? now.getDate() : 0;\n  const month = now ? now.toLocaleDateString(\"en-US\", { month: \"long\" }) : \"\";\n\n  return (\n    <div\n      ref={ref}\n      data-slot=\"ios-calender-widget\"\n      className={cn(\n        \"flex h-44 w-44 flex-col overflow-hidden rounded-[22px] border border-neutral-100 bg-white px-4 pt-4 pb-3.5 font-sans shadow-lg shadow-black/5 select-none\",\n        className,\n      )}\n      {...props}\n    >\n      {now ? (\n        <div className=\"flex h-full flex-col opacity-100 transition-opacity duration-500 ease-out starting:opacity-0\">\n          <p\n            className=\"text-[13px] leading-none font-semibold tracking-[-0.02em] transition-colors duration-300\"\n            style={{ color: IOS_RED }}\n          >\n            {weekday}\n          </p>\n\n          <div className=\"mt-auto flex items-baseline gap-1.5\">\n            <p\n              key={day}\n              className=\"text-7xl leading-none font-medium tracking-tighter text-black tabular-nums opacity-100 transition-all duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] starting:translate-y-1 starting:opacity-0\"\n            >\n              {day}\n            </p>\n            <p\n              className=\"pb-1 text-[17px] leading-none font-normal tracking-[-0.01em]\"\n              style={{ color: IOS_LABEL }}\n            >\n              {month}\n            </p>\n          </div>\n        </div>\n      ) : (\n        <div className=\"flex h-full flex-col pt-0.5\">\n          <div className=\"h-3 w-9 rounded bg-neutral-100\" aria-hidden />\n          <div className=\"mt-auto flex items-baseline gap-1.5\">\n            <div className=\"h-12 w-10 rounded bg-neutral-100\" aria-hidden />\n            <div className=\"h-4 w-14 rounded bg-neutral-100\" aria-hidden />\n          </div>\n        </div>\n      )}\n    </div>\n  );\n});\n\nIosCalenderWidget.displayName = \"IosCalenderWidget\";\n",
+      "type": "registry:component",
+      "target": "components/nam/ios-calender/components/widgets/ios-calender-widget.tsx"
+    },
+    {
+      "path": "registry-collection/ios-calender/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/ios-calender/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/ios-calender/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/ios-calender/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "system-alert",
+  "title": "System Alert",
+  "description": "System Alert from the Notifications collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.45.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/system-alert/entries/system-alert.tsx",
+      "content": "export { default } from \"../demo/system-alert.tsx\";\n",
+      "type": "registry:component",
+      "target": "components/nam/system-alert/entries/system-alert.tsx"
+    },
+    {
+      "path": "registry-collection/system-alert/demo/system-alert.tsx",
+      "content": "// @ts-nocheck\nimport { SystemAlertBanner } from \"../components/notifications/system-alert-banner.tsx\";\nexport default function Demo() { return (<SystemAlertBanner />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/system-alert/demo/system-alert.tsx"
+    },
+    {
+      "path": "registry-collection/system-alert/components/notifications/system-alert-banner.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport {\n  forwardRef,\n  useEffect,\n  useState,\n  type ComponentPropsWithoutRef,\n} from \"react\";\n\nimport { cn } from \"../../lib/cn.ts\";\nimport { AlertTriangle, X } from \"lucide-react\";\n\nconst EXIT_MS = 260;\n\nexport type SystemAlertBannerProps = Readonly<\n  {\n    appName?: string;\n    title?: string;\n    description?: string;\n    time?: string;\n    showTriggerLabel?: string;\n    onDismiss?: () => void;\n    onShow?: () => void;\n  } & ComponentPropsWithoutRef<\"output\">\n>;\n\n// System alert — iOS grid, amber app tile, Settings-style header.\nexport const SystemAlertBanner = forwardRef<\n  HTMLOutputElement,\n  SystemAlertBannerProps\n>(\n  (\n    {\n      className,\n      appName = \"Settings\",\n      title = \"Storage\",\n      description = \"Your device is almost full. You can manage storage in Settings.\",\n      time = \"now\",\n      showTriggerLabel = \"Show system alert\",\n      onDismiss,\n      onShow,\n      ...props\n    },\n    ref,\n  ) => {\n    const [phase, setPhase] = useState<\"open\" | \"closing\" | \"closed\">(\"open\");\n\n    useEffect(() => {\n      if (phase !== \"closing\") return;\n      const timer = globalThis.setTimeout(() => setPhase(\"closed\"), EXIT_MS);\n      return () => globalThis.clearTimeout(timer);\n    }, [phase]);\n\n    const handleDismiss = () => {\n      if (phase !== \"open\") return;\n      setPhase(\"closing\");\n      onDismiss?.();\n    };\n\n    const handleShow = () => {\n      setPhase(\"open\");\n      onShow?.();\n    };\n\n    if (phase === \"closed\") {\n      return (\n        <button\n          type=\"button\"\n          onClick={handleShow}\n          className={cn(\n            \"cursor-pointer rounded-xl bg-[#f2f2f7] px-4 py-2 text-xs font-medium text-neutral-700\",\n            \"opacity-100 starting:opacity-0\",\n            \"transition-opacity duration-280 ease-out hover:bg-[#e8e8ed]\",\n            className,\n          )}\n        >\n          {showTriggerLabel}\n        </button>\n      );\n    }\n\n    return (\n      <output\n        ref={ref}\n        data-slot=\"system-alert-banner\"\n        data-phase={phase}\n        className={cn(\n          \"relative block w-80 overflow-hidden rounded-[1.25rem] border border-white/70 bg-white/90 p-0 font-sans\",\n          \"shadow-[0_8px_32px_-4px_rgba(0,0,0,0.10)] backdrop-blur-xl\",\n          \"translate-y-0 opacity-100 starting:-translate-y-2.5 starting:opacity-0\",\n          \"transition-all duration-340 ease-[cubic-bezier(0.25,0.46,0.45,0.94)]\",\n          \"data-[phase=closing]:-translate-y-2 data-[phase=closing]:opacity-0\",\n          \"data-[phase=closing]:duration-260 data-[phase=closing]:ease-[cubic-bezier(0.4,0,0.6,1)]\",\n          className,\n        )}\n        {...props}\n      >\n        <button\n          type=\"button\"\n          onClick={handleDismiss}\n          aria-label=\"Dismiss notification\"\n          className=\"absolute top-2 right-2 z-10 flex size-6 cursor-pointer items-center justify-center rounded-full text-neutral-400 transition-colors duration-150 hover:bg-black/5 hover:text-neutral-600\"\n        >\n          <X size={10} />\n        </button>\n\n        <div className=\"grid grid-cols-[2.375rem_minmax(0,1fr)] items-start gap-x-3 gap-y-1 px-3.5 py-3 pr-9\">\n          <div className=\"row-span-2 mt-0.5 flex size-9.5 shrink-0 items-center justify-center rounded-[0.625rem] bg-amber-400 shadow-sm ring-1 ring-black/2\">\n            <AlertTriangle\n              size={18}\n              strokeWidth={2}\n              className=\"text-white\"\n              aria-hidden\n            />\n          </div>\n\n          <div className=\"col-start-2 flex min-w-0 items-center justify-between gap-2\">\n            <p className=\"truncate text-[13px] leading-tight font-semibold text-neutral-900\">\n              {appName}\n            </p>\n            <span className=\"shrink-0 text-[11px] leading-none tracking-tight text-neutral-400 capitalize\">\n              {time}\n            </span>\n          </div>\n\n          <p className=\"col-start-2 line-clamp-2 text-[13px] leading-[1.38] text-neutral-700\">\n            <span className=\"font-semibold text-neutral-900\">{title}</span>\n            <span className=\"text-neutral-500\">: </span>\n            {description}\n          </p>\n        </div>\n      </output>\n    );\n  },\n);\n\nSystemAlertBanner.displayName = \"SystemAlertBanner\";\n",
+      "type": "registry:component",
+      "target": "components/nam/system-alert/components/notifications/system-alert-banner.tsx"
+    },
+    {
+      "path": "registry-collection/system-alert/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/system-alert/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/system-alert/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/system-alert/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "feedback"
+  ],
+  "type": "registry:component"
+}

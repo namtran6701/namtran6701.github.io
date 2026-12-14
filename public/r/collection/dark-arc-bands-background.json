@@ -1,0 +1,49 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dark-arc-bands-background",
+  "title": "Dark Arc Bands",
+  "description": "Dark Arc Bands from the Gradient backgrounds collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/dark-arc-bands-background/entries/dark-arc-bands-background.tsx",
+      "content": "export { default } from \"../demo/dark-arc-bands-background.tsx\";\n",
+      "type": "registry:component",
+      "target": "components/nam/dark-arc-bands-background/entries/dark-arc-bands-background.tsx"
+    },
+    {
+      "path": "registry-collection/dark-arc-bands-background/demo/dark-arc-bands-background.tsx",
+      "content": "// @ts-nocheck\nimport { DarkArcBandsBackground } from \"../components/background-gradient/dark-arc-bands-background.tsx\";\nexport default function Demo() { return (<DarkArcBandsBackground className=\"flex h-full min-h-96 w-full items-center justify-center md:min-h-120\">\n        <p className=\"font-serif text-2xl text-neutral-100\">Your content</p>\n      </DarkArcBandsBackground>); }\n",
+      "type": "registry:component",
+      "target": "components/nam/dark-arc-bands-background/demo/dark-arc-bands-background.tsx"
+    },
+    {
+      "path": "registry-collection/dark-arc-bands-background/components/background-gradient/dark-arc-bands-background.tsx",
+      "content": "// @ts-nocheck\nimport { forwardRef, type HTMLAttributes, type ReactNode } from \"react\";\n\nimport { cn } from \"../../lib/cn.ts\";\n\nexport interface DarkArcBandsBackgroundProps extends HTMLAttributes<HTMLDivElement> {\n  children?: ReactNode;\n}\n\nconst DarkArcBandsBackground = forwardRef<\n  HTMLDivElement,\n  DarkArcBandsBackgroundProps\n>(({ children, className, ...props }, ref) => {\n  return (\n    <div\n      ref={ref}\n      data-slot=\"dark-arc-bands-background\"\n      className={cn(\"relative isolate overflow-hidden bg-[#0A0B0E]\", className)}\n      {...props}\n    >\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,#101218_0%,#0A0B0E_100%)]\"\n      />\n\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute -bottom-[28%] left-1/2 -z-10 h-[92%] w-[150%] -translate-x-1/2 rounded-[100%] [background:radial-gradient(ellipse_120%_88%_at_50%_100%,rgba(56,189,248,0.34)_0%,rgba(45,212,191,0.28)_18%,rgba(245,158,11,0.22)_40%,rgba(244,63,94,0.18)_62%,rgba(10,11,14,0)_82%)]\"\n      />\n\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute -bottom-[22%] left-1/2 -z-10 h-[78%] w-[128%] -translate-x-1/2 rounded-[100%] blur-2xl [background:radial-gradient(ellipse_110%_80%_at_50%_100%,rgba(56,189,248,0.18)_0%,rgba(45,212,191,0.15)_22%,rgba(251,191,36,0.12)_46%,rgba(251,113,133,0.10)_68%,transparent_86%)]\"\n      />\n\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute -bottom-[18%] left-1/2 -z-10 h-[58%] w-[104%] -translate-x-1/2 rounded-[100%] blur-3xl [background:radial-gradient(ellipse_100%_70%_at_50%_100%,rgba(255,255,255,0.08)_0%,transparent_68%)]\"\n      />\n\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0 -z-10 [background-image:radial-gradient(circle_at_center,rgba(255,255,255,0.7)_1px,transparent_1px)] [background-size:4px_4px] opacity-[0.04]\"\n      />\n\n      {children}\n    </div>\n  );\n});\n\nDarkArcBandsBackground.displayName = \"DarkArcBandsBackground\";\n\nexport { DarkArcBandsBackground };\n",
+      "type": "registry:component",
+      "target": "components/nam/dark-arc-bands-background/components/background-gradient/dark-arc-bands-background.tsx"
+    },
+    {
+      "path": "registry-collection/dark-arc-bands-background/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/dark-arc-bands-background/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/dark-arc-bands-background/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/dark-arc-bands-background/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spin-loader",
+  "title": "Spin Loader",
+  "description": "Spin Loader from the Loaders collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.45.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/spin-loader/entries/spin-loader.tsx",
+      "content": "export { default } from \"../demo/spin-loader.tsx\";\n",
+      "type": "registry:component",
+      "target": "components/nam/spin-loader/entries/spin-loader.tsx"
+    },
+    {
+      "path": "registry-collection/spin-loader/demo/spin-loader.tsx",
+      "content": "// @ts-nocheck\nimport { SpinLoader } from \"../components/loaders/spin-loader.tsx\";\nexport default function Demo() { return (<div className=\"flex items-center justify-center p-8\">\n        <SpinLoader size=\"lg\" />\n      </div>); }\n",
+      "type": "registry:component",
+      "target": "components/nam/spin-loader/demo/spin-loader.tsx"
+    },
+    {
+      "path": "registry-collection/spin-loader/components/loaders/spin-loader.tsx",
+      "content": "// @ts-nocheck\nimport type { LucideIcon } from \"lucide-react\";\nimport { Loader } from \"lucide-react\";\n\nimport { cn } from \"../../lib/cn.ts\";\n\nexport type SpinLoaderSize = \"sm\" | \"md\" | \"lg\";\n\nexport type SpinLoaderProps = Readonly<{\n  size?: SpinLoaderSize;\n  icon?: LucideIcon;\n  label?: string;\n  className?: string;\n  iconClassName?: string;\n}>;\n\nconst SIZE: Record<SpinLoaderSize, number> = {\n  sm: 18,\n  md: 24,\n  lg: 32,\n};\n\nexport function SpinLoader({\n  size = \"md\",\n  icon: Icon = Loader,\n  label = \"Loading\",\n  className,\n  iconClassName,\n}: SpinLoaderProps) {\n  const iconSize = SIZE[size];\n\n  return (\n    <div\n      data-slot=\"spin-loader\"\n      data-size={size}\n      className={cn(\"inline-flex items-center justify-center\", className)}\n      role=\"status\"\n      aria-live=\"polite\"\n      aria-label={label}\n    >\n      <Icon\n        size={iconSize}\n        strokeWidth={2}\n        className={cn(\n          \"animate-spin text-neutral-900 motion-reduce:animate-none\",\n          iconClassName,\n        )}\n        aria-hidden\n      />\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/spin-loader/components/loaders/spin-loader.tsx"
+    },
+    {
+      "path": "registry-collection/spin-loader/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/spin-loader/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/spin-loader/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/spin-loader/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "feedback"
+  ],
+  "type": "registry:component"
+}

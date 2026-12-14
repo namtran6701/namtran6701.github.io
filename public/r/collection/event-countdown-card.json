@@ -1,0 +1,49 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "event-countdown-card",
+  "title": "Event Countdown Card",
+  "description": "Event Countdown Card from the Calendar collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/event-countdown-card/entries/event-countdown-card.tsx",
+      "content": "export { default } from \"../demo/event-countdown-card.tsx\";\n",
+      "type": "registry:component",
+      "target": "components/nam/event-countdown-card/entries/event-countdown-card.tsx"
+    },
+    {
+      "path": "registry-collection/event-countdown-card/demo/event-countdown-card.tsx",
+      "content": "// @ts-nocheck\nimport { EventCountdownCard } from \"../components/calender/event-countdown-card.tsx\";\nexport default function Demo() { return (<EventCountdownCard />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/event-countdown-card/demo/event-countdown-card.tsx"
+    },
+    {
+      "path": "registry-collection/event-countdown-card/components/calender/event-countdown-card.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport {\n  forwardRef,\n  useEffect,\n  useMemo,\n  useState,\n  type ComponentPropsWithoutRef,\n} from \"react\";\n\nimport { cn } from \"../../lib/cn.ts\";\n\nfunction getCountdown(target: Date) {\n  const diff = Math.max(0, target.getTime() - Date.now());\n  const totalMinutes = Math.floor(diff / 60_000);\n  const days = Math.floor(totalMinutes / (60 * 24));\n  const hours = Math.floor((totalMinutes % (60 * 24)) / 60);\n  const minutes = totalMinutes % 60;\n  return { days, hours, minutes, done: diff <= 0 };\n}\n\nexport type EventCountdownCardProps = Readonly<\n  {\n    title?: string;\n    targetDate?: string;\n    onComplete?: () => void;\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\n// Event countdown — live days, hours, and minutes until a target date.\nexport const EventCountdownCard = forwardRef<\n  HTMLDivElement,\n  EventCountdownCardProps\n>(\n  (\n    {\n      className,\n      title = \"Product launch\",\n      targetDate = \"2026-12-01T09:00:00\",\n      onComplete,\n      ...props\n    },\n    ref,\n  ) => {\n    const target = useMemo(() => new Date(targetDate), [targetDate]);\n    const [countdown, setCountdown] = useState(() => getCountdown(target));\n\n    useEffect(() => {\n      const tick = () => {\n        const next = getCountdown(target);\n        setCountdown(next);\n        if (next.done) onComplete?.();\n      };\n      tick();\n      const timer = globalThis.setInterval(tick, 60_000);\n      return () => globalThis.clearInterval(timer);\n    }, [target, onComplete]);\n\n    const dateLabel = target.toLocaleDateString(\"en-US\", {\n      weekday: \"long\",\n      month: \"long\",\n      day: \"numeric\",\n    });\n\n    return (\n      <div\n        ref={ref}\n        data-slot=\"event-countdown-card\"\n        className={cn(\n          \"w-56 rounded-2xl border border-neutral-100 bg-white p-5 font-sans shadow-lg shadow-black/5 select-none\",\n          className,\n        )}\n        {...props}\n      >\n        <p className=\"text-[11px] font-medium tracking-wide text-neutral-400 uppercase\">\n          Countdown\n        </p>\n        <p className=\"mt-1 text-sm font-semibold text-neutral-900\">{title}</p>\n        <p className=\"mt-0.5 text-xs text-neutral-500\">{dateLabel}</p>\n\n        <div className=\"mt-5 grid grid-cols-3 gap-2 border-t border-neutral-100 pt-4\">\n          {[\n            { value: countdown.days, label: \"days\" },\n            { value: countdown.hours, label: \"hrs\" },\n            { value: countdown.minutes, label: \"min\" },\n          ].map((unit) => (\n            <div key={unit.label} className=\"text-center\">\n              <p\n                key={`${unit.label}-${unit.value}`}\n                className=\"text-2xl leading-none font-light text-neutral-900 tabular-nums opacity-100 transition-all duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] starting:translate-y-1 starting:opacity-0\"\n              >\n                {String(unit.value).padStart(2, \"0\")}\n              </p>\n              <p className=\"mt-1 text-[10px] text-neutral-400 uppercase\">\n                {unit.label}\n              </p>\n            </div>\n          ))}\n        </div>\n      </div>\n    );\n  },\n);\n\nEventCountdownCard.displayName = \"EventCountdownCard\";\n",
+      "type": "registry:component",
+      "target": "components/nam/event-countdown-card/components/calender/event-countdown-card.tsx"
+    },
+    {
+      "path": "registry-collection/event-countdown-card/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/event-countdown-card/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/event-countdown-card/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/event-countdown-card/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "forms"
+  ],
+  "type": "registry:component"
+}

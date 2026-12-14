@@ -1,0 +1,49 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hydration",
+  "title": "Hydration",
+  "description": "Hydration from the Widgets collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/hydration/entries/hydration.tsx",
+      "content": "export { default } from \"../demo/hydration.tsx\";\n",
+      "type": "registry:component",
+      "target": "components/nam/hydration/entries/hydration.tsx"
+    },
+    {
+      "path": "registry-collection/hydration/demo/hydration.tsx",
+      "content": "// @ts-nocheck\nimport { HydrationWidget } from \"../components/widgets/hydration-widget.tsx\";\nexport default function Demo() { return (<HydrationWidget />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/hydration/demo/hydration.tsx"
+    },
+    {
+      "path": "registry-collection/hydration/components/widgets/hydration-widget.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport {\n  forwardRef,\n  useId,\n  useState,\n  type ComponentPropsWithoutRef,\n} from \"react\";\n\nimport { cn } from \"../../lib/cn.ts\";\n\nexport type HydrationWidgetProps = Readonly<\n  {\n    glasses?: number;\n    goal?: number;\n    label?: string;\n  } & ComponentPropsWithoutRef<\"button\">\n>;\n\n// Hydration — tall bottle card, tap to fill one more glass.\nexport const HydrationWidget = forwardRef<\n  HTMLButtonElement,\n  HydrationWidgetProps\n>(\n  (\n    {\n      className,\n      glasses: defaultGlasses = 5,\n      goal = 8,\n      label = \"glasses\",\n      onClick,\n      ...props\n    },\n    ref,\n  ) => {\n    const [glasses, setGlasses] = useState(defaultGlasses);\n    const fill = Math.min(1, glasses / goal);\n    const clipId = useId();\n\n    return (\n      <button\n        ref={ref}\n        type=\"button\"\n        aria-label=\"Log a glass of water\"\n        data-slot=\"hydration-widget\"\n        onClick={(event) => {\n          setGlasses((prev) => (prev >= goal ? 0 : prev + 1));\n          onClick?.(event);\n        }}\n        className={cn(\n          \"flex h-60 w-36 cursor-pointer flex-col items-center rounded-[2rem] border border-neutral-200/80 bg-white px-5 pt-5 pb-6 font-sans shadow-lg shadow-black/5 select-none\",\n          className,\n        )}\n        {...props}\n      >\n        <div className=\"w-full text-left\">\n          <span className=\"text-3xl leading-none font-light text-neutral-900 tabular-nums\">\n            {glasses}\n          </span>\n          <span className=\"ml-0.5 text-sm text-neutral-400\">/{goal}</span>\n          <p className=\"mt-1 text-xs text-neutral-500\">{label}</p>\n        </div>\n\n        <div className=\"relative mt-5 flex flex-1 items-end justify-center\">\n          <svg viewBox=\"0 0 64 120\" className=\"h-full w-14\" aria-hidden>\n            <defs>\n              <clipPath id={clipId}>\n                <rect x=\"12\" y=\"18\" width=\"40\" height=\"94\" rx=\"18\" />\n              </clipPath>\n            </defs>\n\n            <rect\n              x=\"26\"\n              y=\"6\"\n              width=\"12\"\n              height=\"10\"\n              rx=\"3\"\n              fill=\"none\"\n              stroke=\"#D4D4D4\"\n              strokeWidth=\"1.5\"\n            />\n            <rect\n              x=\"12\"\n              y=\"18\"\n              width=\"40\"\n              height=\"94\"\n              rx=\"18\"\n              fill=\"none\"\n              stroke=\"#D4D4D4\"\n              strokeWidth=\"1.5\"\n            />\n\n            <rect\n              x=\"12\"\n              y={18 + 94 * (1 - fill)}\n              width=\"40\"\n              height={94 * fill}\n              fill=\"#7DD3FC\"\n              clipPath={`url(#${clipId})`}\n              className=\"transition-all duration-300 ease-out\"\n            />\n          </svg>\n        </div>\n      </button>\n    );\n  },\n);\n\nHydrationWidget.displayName = \"HydrationWidget\";\n",
+      "type": "registry:component",
+      "target": "components/nam/hydration/components/widgets/hydration-widget.tsx"
+    },
+    {
+      "path": "registry-collection/hydration/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/hydration/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/hydration/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/hydration/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

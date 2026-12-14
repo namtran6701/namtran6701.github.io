@@ -1,0 +1,49 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "fine-grain-pattern",
+  "title": "Fine Grain",
+  "description": "Fine Grain from the Pattern backgrounds collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/fine-grain-pattern/entries/fine-grain-pattern.tsx",
+      "content": "export { default } from \"../demo/fine-grain-pattern.tsx\";\n",
+      "type": "registry:component",
+      "target": "components/nam/fine-grain-pattern/entries/fine-grain-pattern.tsx"
+    },
+    {
+      "path": "registry-collection/fine-grain-pattern/demo/fine-grain-pattern.tsx",
+      "content": "// @ts-nocheck\nimport { FineGrainPattern } from \"../components/background-pattern/fine-grain-pattern.tsx\";\nexport default function Demo() { return (<FineGrainPattern className=\"flex h-full min-h-96 w-full items-center justify-center md:min-h-120\">\n        <p className=\"font-serif text-2xl text-neutral-900\">Your content</p>\n      </FineGrainPattern>); }\n",
+      "type": "registry:component",
+      "target": "components/nam/fine-grain-pattern/demo/fine-grain-pattern.tsx"
+    },
+    {
+      "path": "registry-collection/fine-grain-pattern/components/background-pattern/fine-grain-pattern.tsx",
+      "content": "// @ts-nocheck\nimport { forwardRef, type HTMLAttributes, type ReactNode } from \"react\";\n\nimport { cn } from \"../../lib/cn.ts\";\n\nexport interface FineGrainPatternProps extends HTMLAttributes<HTMLDivElement> {\n  children?: ReactNode;\n}\n\nconst FineGrainPattern = forwardRef<HTMLDivElement, FineGrainPatternProps>(\n  ({ children, className, ...props }, ref) => {\n    return (\n      <div\n        ref={ref}\n        data-slot=\"fine-grain-pattern\"\n        className={cn(\n          \"relative isolate overflow-hidden bg-[#FAFAFA]\",\n          className,\n        )}\n        {...props}\n      >\n        <div\n          aria-hidden=\"true\"\n          className=\"pointer-events-none absolute inset-0 -z-10 [background-image:radial-gradient(circle,#d4d4d4_1px,transparent_1px)] [background-size:3px_3px] opacity-55\"\n        />\n\n        <div\n          aria-hidden=\"true\"\n          className=\"pointer-events-none absolute inset-0 -z-10 [background-image:radial-gradient(circle,#e5e5e5_1px,transparent_1px)] [background-size:5px_5px] opacity-40\"\n        />\n\n        {children}\n      </div>\n    );\n  },\n);\n\nFineGrainPattern.displayName = \"FineGrainPattern\";\n\nexport { FineGrainPattern };\n",
+      "type": "registry:component",
+      "target": "components/nam/fine-grain-pattern/components/background-pattern/fine-grain-pattern.tsx"
+    },
+    {
+      "path": "registry-collection/fine-grain-pattern/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/fine-grain-pattern/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/fine-grain-pattern/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/fine-grain-pattern/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

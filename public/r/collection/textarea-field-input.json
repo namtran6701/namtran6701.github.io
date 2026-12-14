@@ -1,0 +1,49 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea-field-input",
+  "title": "Textarea Field Input",
+  "description": "Textarea Field Input from the Inputs collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/textarea-field-input/entries/textarea-field-input.tsx",
+      "content": "export { default } from \"../demo/textarea-field-input.tsx\";\n",
+      "type": "registry:component",
+      "target": "components/nam/textarea-field-input/entries/textarea-field-input.tsx"
+    },
+    {
+      "path": "registry-collection/textarea-field-input/demo/textarea-field-input.tsx",
+      "content": "// @ts-nocheck\nimport { TextareaFieldInput } from \"../components/inputs/textarea-field-input.tsx\";\nexport default function Demo() { return (<TextareaFieldInput\n        placeholder=\"Tell us about your project…\"\n        defaultValue=\"\"\n      />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/textarea-field-input/demo/textarea-field-input.tsx"
+    },
+    {
+      "path": "registry-collection/textarea-field-input/components/inputs/textarea-field-input.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport {\n  forwardRef,\n  useCallback,\n  useId,\n  useState,\n  type ChangeEvent,\n  type ComponentPropsWithoutRef,\n} from \"react\";\n\nimport { cn } from \"../../lib/cn.ts\";\n\nexport type TextareaFieldInputProps = Readonly<\n  {\n    label?: string;\n    hint?: string;\n    error?: boolean;\n    errorMessage?: string;\n    showCount?: boolean;\n    containerClassName?: string;\n  } & Omit<ComponentPropsWithoutRef<\"textarea\">, \"onChange\">\n> & {\n  onChange?: (value: string, event: ChangeEvent<HTMLTextAreaElement>) => void;\n};\n\nexport const TextareaFieldInput = forwardRef<\n  HTMLTextAreaElement,\n  TextareaFieldInputProps\n>(function TextareaFieldInput(\n  {\n    className,\n    containerClassName,\n    id,\n    label = \"Message\",\n    hint,\n    error = false,\n    errorMessage = \"Message is too long.\",\n    showCount = true,\n    disabled,\n    required,\n    value,\n    defaultValue = \"\",\n    maxLength = 500,\n    rows = 4,\n    onChange,\n    ...props\n  },\n  ref,\n) {\n  const generatedId = useId();\n  const inputId = id ?? generatedId;\n  const hintId = `${inputId}-hint`;\n  const errorId = `${inputId}-error`;\n  const countId = `${inputId}-count`;\n\n  const isControlled = value !== undefined;\n  const [internal, setInternal] = useState(String(defaultValue));\n  const current = isControlled ? String(value) : internal;\n  const length = current.length;\n  const safeMaxLength =\n    maxLength === undefined\n      ? undefined\n      : Number.isFinite(maxLength)\n        ? Math.max(0, Math.floor(maxLength))\n        : 500;\n  const atLimit = safeMaxLength !== undefined && length >= safeMaxLength;\n\n  const handleChange = useCallback(\n    (event: ChangeEvent<HTMLTextAreaElement>) => {\n      const next = event.target.value;\n      if (!isControlled) setInternal(next);\n      onChange?.(next, event);\n    },\n    [isControlled, onChange],\n  );\n\n  return (\n    <div\n      data-slot=\"textarea-field-input\"\n      data-error={error || undefined}\n      className={cn(\"w-full max-w-sm font-sans\", containerClassName)}\n    >\n      <div className=\"mb-1.5 flex items-baseline justify-between gap-3\">\n        <label\n          htmlFor={inputId}\n          className=\"text-sm font-medium text-neutral-900\"\n        >\n          {label}\n          {required ? (\n            <span className=\"ml-0.5 text-rose-500\" aria-hidden>\n              *\n            </span>\n          ) : null}\n        </label>\n\n        {showCount && safeMaxLength !== undefined ? (\n          <span\n            id={countId}\n            className={cn(\n              \"text-xs text-neutral-400 tabular-nums\",\n              atLimit && \"text-amber-600\",\n            )}\n          >\n            {length}/{safeMaxLength}\n          </span>\n        ) : null}\n      </div>\n\n      <textarea\n        ref={ref}\n        id={inputId}\n        rows={rows}\n        disabled={disabled}\n        required={required}\n        value={current}\n        maxLength={safeMaxLength}\n        aria-invalid={error || undefined}\n        aria-describedby={\n          [\n            error ? errorId : null,\n            hint ? hintId : null,\n            showCount && safeMaxLength !== undefined ? countId : null,\n          ]\n            .filter(Boolean)\n            .join(\" \") || undefined\n        }\n        onChange={handleChange}\n        className={cn(\n          \"min-h-24 w-full resize-y rounded-lg border bg-white px-3.5 py-2.5 font-sans text-sm leading-relaxed text-neutral-900 ring-0 transition-[border-color,background-color] duration-200 outline-none placeholder:text-neutral-400 focus:ring-0 disabled:cursor-not-allowed disabled:bg-neutral-50 disabled:text-neutral-400\",\n          error\n            ? \"border-rose-300 focus:border-rose-400\"\n            : \"border-neutral-200 focus:border-neutral-900\",\n          className,\n        )}\n        {...props}\n      />\n\n      {error ? (\n        <p id={errorId} role=\"alert\" className=\"mt-1.5 text-xs text-rose-600\">\n          {errorMessage}\n        </p>\n      ) : hint ? (\n        <p id={hintId} className=\"mt-1.5 text-xs text-neutral-500\">\n          {hint}\n        </p>\n      ) : null}\n    </div>\n  );\n});\n\nTextareaFieldInput.displayName = \"TextareaFieldInput\";\n",
+      "type": "registry:component",
+      "target": "components/nam/textarea-field-input/components/inputs/textarea-field-input.tsx"
+    },
+    {
+      "path": "registry-collection/textarea-field-input/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/textarea-field-input/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/textarea-field-input/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/textarea-field-input/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "forms"
+  ],
+  "type": "registry:component"
+}

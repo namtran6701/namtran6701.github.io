@@ -1,0 +1,49 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "linen-tab-button",
+  "title": "Linen Tab",
+  "description": "Linen Tab from the Buttons collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/linen-tab-button/entries/linen-tab-button.tsx",
+      "content": "export { default } from \"../demo/linen-tab-button.tsx\";\n",
+      "type": "registry:component",
+      "target": "components/nam/linen-tab-button/entries/linen-tab-button.tsx"
+    },
+    {
+      "path": "registry-collection/linen-tab-button/demo/linen-tab-button.tsx",
+      "content": "// @ts-nocheck\nimport { LinenTabButton } from \"../components/buttons/linen-tab-button.tsx\";\nexport default function Demo() { return (<LinenTabButton>View details</LinenTabButton>); }\n",
+      "type": "registry:component",
+      "target": "components/nam/linen-tab-button/demo/linen-tab-button.tsx"
+    },
+    {
+      "path": "registry-collection/linen-tab-button/components/buttons/linen-tab-button.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport {\n  forwardRef,\n  type ComponentPropsWithoutRef,\n  type ReactNode,\n} from \"react\";\n\nimport { cn } from \"../../lib/cn.ts\";\n\nexport type LinenTabButtonProps = Readonly<\n  {\n    children?: ReactNode;\n  } & ComponentPropsWithoutRef<\"button\">\n>;\n\nconst LINEN_BODY =\n  \"linear-gradient(180deg, #f8f4ee 0%, #ebe4d8 55%, #dfd6c8 100%)\";\nconst LINEN_WEAVE =\n  \"repeating-linear-gradient(90deg, rgba(120,113,108,0.04) 0 1px, transparent 1px 4px), repeating-linear-gradient(0deg, rgba(120,113,108,0.03) 0 1px, transparent 1px 5px)\";\n\nexport const LinenTabButton = forwardRef<\n  HTMLButtonElement,\n  LinenTabButtonProps\n>(\n  (\n    {\n      children = \"View details\",\n      className,\n      type = \"button\",\n      disabled,\n      ...props\n    },\n    ref,\n  ) => {\n    return (\n      <button\n        ref={ref}\n        type={type}\n        disabled={disabled}\n        data-slot=\"linen-tab-button\"\n        className={cn(\n          \"relative isolate overflow-hidden rounded-lg border border-[#d4cbc0] px-6 py-3 text-[1rem] ring-0 outline-none\",\n          \"font-sans font-medium tracking-tight text-neutral-800\",\n          \"shadow-[0_1px_0_rgba(255,255,255,0.85),0_6px_14px_rgba(120,113,108,0.16),inset_0_1px_0_rgba(255,255,255,0.65)]\",\n          \"transition-[transform,box-shadow,filter] duration-200 ease-out\",\n          \"hover:brightness-[1.02] active:translate-y-px active:brightness-[0.98]\",\n          \"motion-reduce:transition-none motion-reduce:hover:brightness-100 motion-reduce:active:translate-y-0\",\n          \"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600\",\n          \"disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50\",\n          className,\n        )}\n        style={{ background: LINEN_BODY }}\n        {...props}\n      >\n        <span\n          aria-hidden=\"true\"\n          data-layer=\"linen-weave\"\n          className=\"pointer-events-none absolute inset-0 opacity-80\"\n          style={{ background: LINEN_WEAVE }}\n        />\n\n        <span\n          aria-hidden=\"true\"\n          data-layer=\"linen-stitch-top\"\n          className=\"pointer-events-none absolute inset-x-3 top-1.5 border-t border-dashed border-[#c4b8aa]/80\"\n        />\n        <span\n          aria-hidden=\"true\"\n          data-layer=\"linen-stitch-bottom\"\n          className=\"pointer-events-none absolute inset-x-3 bottom-1.5 border-b border-dashed border-[#c4b8aa]/80\"\n        />\n\n        <span\n          aria-hidden=\"true\"\n          data-layer=\"linen-fold\"\n          className=\"pointer-events-none absolute inset-0\"\n          style={{\n            background:\n              \"linear-gradient(180deg, rgba(255,255,255,0.35) 0%, transparent 28%, rgba(87,83,78,0.05) 100%)\",\n          }}\n        />\n\n        <span data-layer=\"linen-label\" className=\"relative z-1\">\n          {children}\n        </span>\n      </button>\n    );\n  },\n);\n\nLinenTabButton.displayName = \"LinenTabButton\";\n",
+      "type": "registry:component",
+      "target": "components/nam/linen-tab-button/components/buttons/linen-tab-button.tsx"
+    },
+    {
+      "path": "registry-collection/linen-tab-button/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/linen-tab-button/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/linen-tab-button/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/linen-tab-button/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kebab-actions",
+  "title": "Kebab Actions",
+  "description": "Kebab Actions from the Dropdowns collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.45.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/kebab-actions/entries/kebab-actions.tsx",
+      "content": "export { default } from \"../demo/kebab-actions.tsx\";\n",
+      "type": "registry:component",
+      "target": "components/nam/kebab-actions/entries/kebab-actions.tsx"
+    },
+    {
+      "path": "registry-collection/kebab-actions/demo/kebab-actions.tsx",
+      "content": "// @ts-nocheck\nimport { KebabActionsDropdown } from \"../components/dropdowns/kebab-actions-dropdown.tsx\";\nexport default function Demo() { return (<KebabActionsDropdown />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/kebab-actions/demo/kebab-actions.tsx"
+    },
+    {
+      "path": "registry-collection/kebab-actions/components/dropdowns/kebab-actions-dropdown.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport {\n  forwardRef,\n  useEffect,\n  useId,\n  useRef,\n  useState,\n  type ComponentPropsWithoutRef,\n  type ComponentType,\n} from \"react\";\n\nimport { cn } from \"../../lib/cn.ts\";\n\nimport { MoreVertical, Pencil, Link, Archive, Trash } from \"lucide-react\";\n\ntype IconComponent = ComponentType<\n  Readonly<{ size?: number; className?: string }>\n>;\n\nexport type KebabMenuItem = Readonly<{\n  id: string;\n  label?: string;\n  icon?: IconComponent;\n  danger?: boolean;\n  separator?: boolean;\n}>;\n\nexport type KebabActionsDropdownProps = Readonly<\n  {\n    rowTitle?: string;\n    triggerAriaLabel?: string;\n    menuAriaLabel?: string;\n    items?: readonly KebabMenuItem[];\n    onItemClick?: (item: KebabMenuItem) => void;\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\nconst defaultItems: readonly KebabMenuItem[] = [\n  { id: \"edit\", label: \"Edit\", icon: Pencil },\n  { id: \"copy-link\", label: \"Copy link\", icon: Link },\n  { id: \"archive\", label: \"Archive\", icon: Archive },\n  { id: \"separator-delete\", separator: true },\n  { id: \"delete\", label: \"Delete\", icon: Trash, danger: true },\n];\n\ntype KebabMenuItemRowProps = Readonly<{\n  item: KebabMenuItem;\n  onSelect: (item: KebabMenuItem) => void;\n}>;\n\nfunction KebabMenuItemRow({ item, onSelect }: KebabMenuItemRowProps) {\n  if (item.separator) {\n    return <hr className=\"border-0 border-t border-neutral-100\" />;\n  }\n\n  const Icon = item.icon;\n\n  return (\n    <button\n      type=\"button\"\n      role=\"menuitem\"\n      aria-label={item.label}\n      onClick={() => onSelect(item)}\n      className={cn(\n        \"flex w-full cursor-pointer items-center gap-2 px-3 py-2 text-[12px] font-medium transition-colors\",\n        item.danger\n          ? \"text-red-500 hover:bg-red-50\"\n          : \"text-neutral-700 hover:bg-neutral-50\",\n      )}\n    >\n      {Icon ? (\n        <Icon\n          size={12}\n          className={item.danger ? \"text-red-400\" : \"text-neutral-400\"}\n        />\n      ) : null}\n      {item.label}\n    </button>\n  );\n}\n\n// Inline expand row — menu opens inside the same card, widths always match.\nexport const KebabActionsDropdown = forwardRef<\n  HTMLDivElement,\n  KebabActionsDropdownProps\n>(\n  (\n    {\n      rowTitle = \"Quarterly report\",\n      triggerAriaLabel = \"More actions\",\n      menuAriaLabel = \"Actions menu\",\n      items = defaultItems,\n      onItemClick,\n      className,\n      ...props\n    },\n    ref,\n  ) => {\n    const [open, setOpen] = useState(false);\n    const rootRef = useRef<HTMLDivElement>(null);\n    const menuId = useId();\n\n    useEffect(() => {\n      const closeOnOutside = (event: globalThis.MouseEvent) => {\n        if (!rootRef.current?.contains(event.target as Node)) {\n          setOpen(false);\n        }\n      };\n\n      const closeOnEscape = (event: KeyboardEvent) => {\n        if (event.key === \"Escape\") setOpen(false);\n      };\n\n      document.addEventListener(\"mousedown\", closeOnOutside);\n      document.addEventListener(\"keydown\", closeOnEscape);\n      return () => {\n        document.removeEventListener(\"mousedown\", closeOnOutside);\n        document.removeEventListener(\"keydown\", closeOnEscape);\n      };\n    }, []);\n\n    const handleItemSelect = (item: KebabMenuItem) => {\n      setOpen(false);\n      onItemClick?.(item);\n    };\n\n    const toggleOpen = () => setOpen((prev) => !prev);\n\n    return (\n      <div\n        ref={ref}\n        data-slot=\"kebab-actions-dropdown\"\n        className={cn(\"relative inline-block font-sans\", className)}\n        {...props}\n      >\n        <div\n          ref={rootRef}\n          className={cn(\n            \"w-56 overflow-hidden rounded-xl border border-neutral-100 bg-white\",\n            open && \"shadow-[0_20px_50px_-12px_rgba(0,0,0,0.05)]\",\n          )}\n        >\n          <div className=\"flex items-center gap-2 py-2 pr-2 pl-3\">\n            <span className=\"min-w-0 flex-1 truncate text-[12px] font-medium text-neutral-700\">\n              {rowTitle}\n            </span>\n\n            <button\n              type=\"button\"\n              aria-label={triggerAriaLabel}\n              aria-expanded={open}\n              aria-haspopup=\"menu\"\n              aria-controls={open ? menuId : undefined}\n              onClick={toggleOpen}\n              onKeyDown={(event) => {\n                if (event.key === \"Enter\" || event.key === \" \") {\n                  event.preventDefault();\n                  toggleOpen();\n                }\n              }}\n              className={cn(\n                \"inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-lg transition-colors\",\n                open\n                  ? \"bg-neutral-100 text-neutral-700\"\n                  : \"text-neutral-400 hover:bg-neutral-50 hover:text-neutral-600\",\n              )}\n            >\n              <MoreVertical size={15} strokeWidth={2} />\n            </button>\n          </div>\n\n          {open ? (\n            <div\n              id={menuId}\n              role=\"menu\"\n              aria-label={menuAriaLabel}\n              className=\"border-t border-neutral-100 py-1\"\n            >\n              {items.map((item) => (\n                <KebabMenuItemRow\n                  key={item.id}\n                  item={item}\n                  onSelect={handleItemSelect}\n                />\n              ))}\n            </div>\n          ) : null}\n        </div>\n      </div>\n    );\n  },\n);\n\nKebabActionsDropdown.displayName = \"KebabActionsDropdown\";\n",
+      "type": "registry:component",
+      "target": "components/nam/kebab-actions/components/dropdowns/kebab-actions-dropdown.tsx"
+    },
+    {
+      "path": "registry-collection/kebab-actions/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/kebab-actions/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/kebab-actions/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/kebab-actions/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "wifi-toggle",
+  "title": "Wifi Toggle",
+  "description": "Wifi Toggle from the Widgets collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.45.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/wifi-toggle/entries/wifi-toggle.tsx",
+      "content": "export { default } from \"../demo/wifi-toggle.tsx\";\n",
+      "type": "registry:component",
+      "target": "components/nam/wifi-toggle/entries/wifi-toggle.tsx"
+    },
+    {
+      "path": "registry-collection/wifi-toggle/demo/wifi-toggle.tsx",
+      "content": "// @ts-nocheck\nimport { WiFiToggleWidget } from \"../components/widgets/wifi-toggle-widget.tsx\";\nexport default function Demo() { return (<WiFiToggleWidget />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/wifi-toggle/demo/wifi-toggle.tsx"
+    },
+    {
+      "path": "registry-collection/wifi-toggle/components/widgets/wifi-toggle-widget.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport { forwardRef, useState, type ComponentPropsWithoutRef } from \"react\";\n\nimport { cn } from \"../../lib/cn.ts\";\nimport { Wifi } from \"lucide-react\";\n\n// iOS-style Wi-Fi card with a status dot, network label, and on/off switch.\nexport type WiFiToggleWidgetProps = Readonly<\n  {\n    // Network name shown when Wi-Fi is on.\n    networkName?: string;\n    // Initial toggle state when the widget first renders.\n    defaultOn?: boolean;\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\n// iOS-style Wi-Fi card with a status dot, network label, and on/off switch.\nexport const WiFiToggleWidget = forwardRef<\n  HTMLDivElement,\n  WiFiToggleWidgetProps\n>(\n  (\n    { className, networkName = \"Studio-5G\", defaultOn = false, ...props },\n    ref,\n  ) => {\n    const [on, setOn] = useState(defaultOn);\n\n    return (\n      <div\n        ref={ref}\n        data-slot=\"wifi-toggle-widget\"\n        className={cn(\n          \"flex h-44 w-44 flex-col overflow-hidden rounded-3xl border border-neutral-100 bg-white p-4 font-sans shadow-lg shadow-black/5 select-none\",\n          className,\n        )}\n        {...props}\n      >\n        <div className=\"flex items-center justify-between gap-2\">\n          <p className=\"text-[10px] font-semibold tracking-widest text-neutral-400 uppercase\">\n            Wi-Fi\n          </p>\n          {/* Green dot = connected, gray dot = off. */}\n          <span\n            aria-hidden\n            className={cn(\n              \"h-2 w-2 shrink-0 rounded-full transition-colors\",\n              on ? \"bg-emerald-500\" : \"bg-neutral-300\",\n            )}\n          />\n          <span className=\"sr-only\">{on ? \"Connected\" : \"Off\"}</span>\n        </div>\n\n        {/* Icon and network details update based on the toggle state. */}\n        <div className=\"flex flex-1 flex-col items-center justify-center gap-1 py-2\">\n          <div\n            className={cn(\n              \"flex h-11 w-11 items-center justify-center rounded-full transition-colors\",\n              on ? \"bg-neutral-100\" : \"bg-neutral-50\",\n            )}\n          >\n            <Wifi\n              size={22}\n              className={cn(\n                \"transition-colors\",\n                on ? \"text-neutral-900\" : \"text-neutral-300\",\n              )}\n            />\n          </div>\n          <p\n            className={cn(\n              \"max-w-full truncate text-xs font-semibold\",\n              on ? \"text-neutral-900\" : \"text-neutral-400\",\n            )}\n          >\n            {on ? networkName : \"No network\"}\n          </p>\n          <p className=\"text-[10px] text-neutral-400\">\n            {on ? \"WPA3 · 5 GHz\" : \"Tap to connect\"}\n          </p>\n        </div>\n\n        {/* Bottom switch — slides right when Wi-Fi is on. */}\n        <div className=\"flex justify-center\">\n          <button\n            type=\"button\"\n            aria-label=\"Toggle Wi-Fi\"\n            aria-pressed={on}\n            onClick={() => setOn(!on)}\n            className={cn(\n              \"flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full p-0.5 transition-colors\",\n              on ? \"bg-emerald-400\" : \"bg-neutral-200\",\n            )}\n          >\n            <span\n              className={cn(\n                \"h-5 w-5 rounded-full bg-white shadow-sm transition-transform duration-200 ease-out\",\n                on ? \"translate-x-5\" : \"translate-x-0\",\n              )}\n            />\n          </button>\n        </div>\n      </div>\n    );\n  },\n);\n\nWiFiToggleWidget.displayName = \"WiFiToggleWidget\";\n",
+      "type": "registry:component",
+      "target": "components/nam/wifi-toggle/components/widgets/wifi-toggle-widget.tsx"
+    },
+    {
+      "path": "registry-collection/wifi-toggle/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/wifi-toggle/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/wifi-toggle/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/wifi-toggle/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

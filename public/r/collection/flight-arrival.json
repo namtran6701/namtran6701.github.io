@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "flight-arrival",
+  "title": "Flight Arrival",
+  "description": "Flight Arrival from the Widgets collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.45.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/flight-arrival/entries/flight-arrival.tsx",
+      "content": "export { default } from \"../demo/flight-arrival.tsx\";\n",
+      "type": "registry:component",
+      "target": "components/nam/flight-arrival/entries/flight-arrival.tsx"
+    },
+    {
+      "path": "registry-collection/flight-arrival/demo/flight-arrival.tsx",
+      "content": "// @ts-nocheck\nimport { FlightArrivalWidget } from \"../components/widgets/flight-arrival-widget.tsx\";\nexport default function Demo() { return (<FlightArrivalWidget />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/flight-arrival/demo/flight-arrival.tsx"
+    },
+    {
+      "path": "registry-collection/flight-arrival/components/widgets/flight-arrival-widget.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport { forwardRef, type ComponentPropsWithoutRef } from \"react\";\n\nimport { cn } from \"../../lib/cn.ts\";\nimport { PlaneTakeoff } from \"lucide-react\";\n\n// Flight arrival countdown card — departure and arrival airports with minutes remaining.\nexport type FlightArrivalWidgetProps = Readonly<\n  {\n    // Minutes until arrival — drives the countdown label.\n    arrivalMinutes?: number;\n    // Departure airport details shown on the left.\n    departure?: { time: string; code: string; city: string };\n    // Arrival airport details shown on the right.\n    arrival?: { time: string; code: string; city: string };\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\nexport const FlightArrivalWidget = forwardRef<\n  HTMLDivElement,\n  FlightArrivalWidgetProps\n>(\n  (\n    {\n      className,\n      arrivalMinutes = 53,\n      departure = { time: \"14:30\", code: \"LHR\", city: \"London\" },\n      arrival = { time: \"16:30\", code: \"IST\", city: \"India\" },\n      ...props\n    },\n    ref,\n  ) => (\n    <div\n      ref={ref}\n      data-slot=\"flight-arrival-widget\"\n      className={cn(\n        \"flex h-44 w-44 flex-col justify-between rounded-3xl bg-neutral-900 p-4 font-sans text-white shadow-lg\",\n        className,\n      )}\n      {...props}\n    >\n      <div>\n        <p className=\"text-[11px] text-neutral-400\">Arrival in</p>\n        <p className=\"text-2xl font-bold\">{arrivalMinutes}min</p>\n      </div>\n\n      <div className=\"space-y-2\">\n        <div className=\"flex justify-between text-[10px]\">\n          <div>\n            <p className=\"font-semibold\">{departure.time}</p>\n            <p className=\"text-neutral-400\">\n              {departure.code} {departure.city}\n            </p>\n          </div>\n          <div className=\"text-right\">\n            <p className=\"font-semibold\">{arrival.time}</p>\n            <p className=\"text-neutral-400\">\n              {arrival.code} {arrival.city}\n            </p>\n          </div>\n        </div>\n\n        <div className=\"relative flex items-center\">\n          <div className=\"h-1 flex-1 rounded-full bg-orange-500\" />\n          <div className=\"absolute left-1/2 flex h-6 w-6 -translate-x-1/2 items-center justify-center rounded-full bg-neutral-800\">\n            <PlaneTakeoff size={12} className=\"text-orange-400\" />\n          </div>\n          <div className=\"h-1 flex-1 rounded-full border border-dashed border-neutral-600 bg-transparent\" />\n        </div>\n      </div>\n    </div>\n  ),\n);\n\nFlightArrivalWidget.displayName = \"FlightArrivalWidget\";\n",
+      "type": "registry:component",
+      "target": "components/nam/flight-arrival/components/widgets/flight-arrival-widget.tsx"
+    },
+    {
+      "path": "registry-collection/flight-arrival/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/flight-arrival/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/flight-arrival/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/flight-arrival/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "thermal-receipt",
+  "title": "Thermal Receipt",
+  "description": "Thermal Receipt from the Others collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.45.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/thermal-receipt/entries/thermal-receipt.tsx",
+      "content": "export { default } from \"../demo/thermal-receipt.tsx\";\n",
+      "type": "registry:component",
+      "target": "components/nam/thermal-receipt/entries/thermal-receipt.tsx"
+    },
+    {
+      "path": "registry-collection/thermal-receipt/demo/thermal-receipt.tsx",
+      "content": "// @ts-nocheck\nimport { ThermalReceiptCard } from \"../components/others/thermal-receipt-card.tsx\";\nexport default function Demo() { return (<ThermalReceiptCard />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/thermal-receipt/demo/thermal-receipt.tsx"
+    },
+    {
+      "path": "registry-collection/thermal-receipt/components/others/thermal-receipt-card.tsx",
+      "content": "// @ts-nocheck\nimport { forwardRef, type ComponentPropsWithoutRef } from \"react\";\n\nimport { cn } from \"../../lib/cn.ts\";\nimport { QrCode } from \"lucide-react\";\n\nexport type ThermalReceiptItem = Readonly<{\n  name: string;\n  price: string;\n}>;\n\nexport type ThermalReceiptCardProps = Readonly<\n  {\n    storeName?: string;\n    storeAddress?: string;\n    orderId?: string;\n    date?: string;\n    items?: ThermalReceiptItem[];\n    subtotal?: string;\n    tax?: string;\n    total?: string;\n    footer?: string;\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\nconst defaultItems: readonly ThermalReceiptItem[] = [\n  { name: \"AppUI Pro (Monthly)\", price: \"₹999\" },\n  { name: \"Component Pack\", price: \"₹499\" },\n  { name: \"Priority Support\", price: \"₹299\" },\n];\n\n// Production-ready Thermal Receipt component — styled with Tailwind CSS.\nexport const ThermalReceiptCard = forwardRef<\n  HTMLDivElement,\n  ThermalReceiptCardProps\n>(\n  (\n    {\n      className,\n      storeName = \"APPUI COMPONENTS\",\n      storeAddress = \"Park Street, Kolkata 700016\",\n      orderId = \"#AUI-2847\",\n      date = \"06 JUN 2026 · 14:32\",\n      items = defaultItems,\n      subtotal = \"₹1,797\",\n      tax = \"₹323\",\n      total = \"₹2,120\",\n      footer = \"Thank you for building with AppUI\",\n      ...props\n    },\n    ref,\n  ) => (\n    <div\n      ref={ref}\n      data-slot=\"thermal-receipt-card\"\n      className={cn(\"w-55 font-mono md:max-w-50\", className)}\n      {...props}\n    >\n      <div className=\"relative bg-[#faf8f2] px-4 py-5 text-neutral-800 shadow-md\">\n        <div\n          className=\"pointer-events-none absolute -top-2 right-0 left-0 h-2\"\n          style={{\n            background:\n              \"radial-gradient(circle at 8px 0, transparent 6px, #faf8f2 6px)\",\n            backgroundSize: \"16px 8px\",\n          }}\n        />\n\n        <div data-slot=\"thermal-receipt-card-header\" className=\"text-center\">\n          <p className=\"text-[11px] font-bold tracking-[0.2em]\">{storeName}</p>\n          <p className=\"mt-1 text-[8px] leading-snug text-neutral-500\">\n            {storeAddress}\n          </p>\n          <p className=\"mt-2 text-[8px] text-neutral-400\">\n            {orderId} · {date}\n          </p>\n        </div>\n\n        <div\n          data-slot=\"thermal-receipt-card-divider\"\n          className=\"my-3 border-t border-dashed border-neutral-300\"\n        />\n\n        <div data-slot=\"thermal-receipt-card-items\" className=\"space-y-1.5\">\n          {items.map((item) => (\n            <div\n              key={item.name}\n              className=\"flex justify-between gap-2 text-[9px]\"\n            >\n              <span className=\"min-w-0 truncate\">{item.name}</span>\n              <span className=\"shrink-0\">{item.price}</span>\n            </div>\n          ))}\n        </div>\n\n        <div className=\"my-3 border-t border-dashed border-neutral-300\" />\n\n        <div className=\"space-y-0.5 text-[9px]\">\n          <div className=\"flex justify-between text-neutral-500\">\n            <span>Subtotal</span>\n            <span>{subtotal}</span>\n          </div>\n          <div className=\"flex justify-between text-neutral-500\">\n            <span>GST 18%</span>\n            <span>{tax}</span>\n          </div>\n          <div className=\"flex justify-between pt-1 text-[11px] font-bold\">\n            <span>TOTAL</span>\n            <span>{total}</span>\n          </div>\n        </div>\n\n        <div className=\"mt-4 flex flex-col items-center gap-2\">\n          <QrCode size={36} className=\"text-neutral-700\" aria-hidden />\n          <p className=\"text-center text-[7px] leading-snug text-neutral-400\">\n            {footer}\n          </p>\n        </div>\n\n        <div\n          className=\"pointer-events-none absolute right-0 -bottom-2 left-0 h-2\"\n          style={{\n            background:\n              \"radial-gradient(circle at 8px 8px, transparent 6px, #faf8f2 6px)\",\n            backgroundSize: \"16px 8px\",\n          }}\n        />\n      </div>\n    </div>\n  ),\n);\n\nThermalReceiptCard.displayName = \"ThermalReceiptCard\";\n",
+      "type": "registry:component",
+      "target": "components/nam/thermal-receipt/components/others/thermal-receipt-card.tsx"
+    },
+    {
+      "path": "registry-collection/thermal-receipt/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/thermal-receipt/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/thermal-receipt/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/thermal-receipt/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "museum-placard",
+  "title": "Museum Placard",
+  "description": "Museum Placard from the Gallery collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/museum-placard/entries/museum-placard.tsx",
+      "content": "export { default } from \"../demo/museum-placard.tsx\";\n",
+      "type": "registry:component",
+      "target": "components/nam/museum-placard/entries/museum-placard.tsx"
+    },
+    {
+      "path": "registry-collection/museum-placard/demo/museum-placard.tsx",
+      "content": "// @ts-nocheck\nimport { MuseumPlacardCard } from \"../components/gallery/museum-placard-card.tsx\";\nexport default function Demo() { return (<MuseumPlacardCard />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/museum-placard/demo/museum-placard.tsx"
+    },
+    {
+      "path": "registry-collection/museum-placard/components/gallery/museum-placard-card.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport { forwardRef, useState, type ComponentPropsWithoutRef } from \"react\";\n\nimport { cn } from \"../../lib/cn.ts\";\n\nexport type MuseumPlacardCardProps = Readonly<\n  {\n    artist?: string;\n    title?: string;\n    year?: string;\n    medium?: string;\n    dimensions?: string;\n    catalogRef?: string;\n    curatorNote?: string;\n    acquisition?: string;\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\n// Production-ready Museum Placard component — styled with Tailwind CSS.\nexport const MuseumPlacardCard = forwardRef<\n  HTMLDivElement,\n  MuseumPlacardCardProps\n>(\n  (\n    {\n      className,\n      artist = \"Elena Marchetti\",\n      title = \"Still Life with Winter Light\",\n      year = \"2019\",\n      medium = \"Oil on linen\",\n      dimensions = \"61 × 76 cm\",\n      catalogRef = \"INV.2024.118\",\n      curatorNote = \"Marchetti layers translucent glazes to suspend domestic objects between memory and observation.\",\n      acquisition = \"Gift of the Hartwell Foundation, 2024\",\n      ...props\n    },\n    ref,\n  ) => {\n    const [flipped, setFlipped] = useState(false);\n\n    return (\n      <div\n        ref={ref}\n        data-slot=\"museum-placard-card\"\n        className={cn(\"mx-auto w-72 font-sans perspective-[1000px]\", className)}\n        {...props}\n      >\n        <button\n          type=\"button\"\n          onClick={() => setFlipped((value) => !value)}\n          aria-pressed={flipped}\n          aria-label={flipped ? \"Show artwork label\" : \"Show curator note\"}\n          className=\"group relative h-52 w-full cursor-pointer border-0 bg-transparent p-0 text-left\"\n        >\n          <div\n            className={cn(\n              \"relative h-52 w-full transition-transform duration-500 [transform-style:preserve-3d]\",\n              flipped && \"[transform:rotateY(180deg)]\",\n            )}\n          >\n            <div className=\"absolute inset-0 rounded-sm border border-neutral-200 bg-[#faf8f5] px-5 py-4 shadow-sm [backface-visibility:hidden]\">\n              <p className=\"font-mono text-[9px] tracking-[0.22em] text-neutral-400 uppercase\">\n                {catalogRef}\n              </p>\n              <p className=\"mt-3 text-sm font-medium text-neutral-800\">\n                {artist}\n              </p>\n              <p className=\"mt-1 font-serif text-base leading-snug text-neutral-700 italic\">\n                {title}\n              </p>\n              <p className=\"mt-1 text-xs text-neutral-500\">{year}</p>\n\n              <div className=\"mt-4 space-y-1 border-t border-neutral-200 pt-3\">\n                <p className=\"text-[11px] text-neutral-600\">{medium}</p>\n                <p className=\"text-[11px] text-neutral-500\">{dimensions}</p>\n              </div>\n\n              <p className=\"absolute right-4 bottom-3 font-mono text-[8px] tracking-wider text-neutral-400 uppercase opacity-0 transition-opacity group-hover:opacity-100\">\n                Tap for note\n              </p>\n            </div>\n\n            <div className=\"absolute inset-0 [transform:rotateY(180deg)] rounded-sm border border-slate-300 bg-[#e8edf3] px-5 py-4 shadow-sm [backface-visibility:hidden]\">\n              <p className=\"font-mono text-[9px] tracking-[0.22em] text-slate-500 uppercase\">\n                Curator note\n              </p>\n              <p className=\"mt-3 text-[12px] leading-relaxed text-slate-700\">\n                {curatorNote}\n              </p>\n              <p className=\"mt-4 border-t border-slate-300/80 pt-3 text-[10px] leading-relaxed text-slate-600\">\n                {acquisition}\n              </p>\n              <p className=\"absolute right-4 bottom-3 font-mono text-[8px] tracking-wider text-slate-400 uppercase\">\n                Tap to return\n              </p>\n            </div>\n          </div>\n        </button>\n      </div>\n    );\n  },\n);\n\nMuseumPlacardCard.displayName = \"MuseumPlacardCard\";\n",
+      "type": "registry:component",
+      "target": "components/nam/museum-placard/components/gallery/museum-placard-card.tsx"
+    },
+    {
+      "path": "registry-collection/museum-placard/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/museum-placard/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/museum-placard/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/museum-placard/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

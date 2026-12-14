@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "image",
+  "title": "Image FX",
+  "description": "Image FX from the Visual effects collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "img-fx@^0.5.1"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/image/entries/image.tsx",
+      "content": "import { useRef, useState } from \"react\";\nimport { ImageGeneration, type ImageGenerationHandle } from \"img-fx\";\nimport { Action } from \"../EffectControls\";\n\nfunction sampleImage() {\n  const canvas = document.createElement(\"canvas\");\n  canvas.width = 360;\n  canvas.height = 200;\n  const ctx = canvas.getContext(\"2d\");\n  if (!ctx) return \"\";\n  const color = ctx.createLinearGradient(0, 200, 360, 0);\n  color.addColorStop(0, \"#2455c4\");\n  color.addColorStop(1, \"#40c9a2\");\n  ctx.fillStyle = color;\n  ctx.fillRect(0, 0, 360, 200);\n  ctx.fillStyle = \"#ffffff\";\n  ctx.font = \"bold 30px system-ui\";\n  ctx.fillText(\"Weekly report\", 27, 63);\n  for (const [index, height] of [\n    40, 57, 50, 73, 63, 85, 76, 90, 82,\n  ].entries()) {\n    ctx.fillRect(27 + index * 34, 174 - height, 19, height);\n  }\n  return canvas.toDataURL();\n}\n\nexport default function ImageFxDemo() {\n  const effect = useRef<ImageGenerationHandle>(null);\n  const [image] = useState(sampleImage);\n  return (\n    <div className=\"grid w-full max-w-xs justify-items-center gap-3\">\n      <ImageGeneration ref={effect} images={[image]} preset=\"pixels-organic\">\n        <div className=\"h-32 w-[min(15rem,65vw)] rounded-2xl bg-fill\" />\n      </ImageGeneration>\n      <Action onClick={() => effect.current?.triggerReveal()}>\n        Reveal report\n      </Action>\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/image/entries/image.tsx"
+    },
+    {
+      "path": "registry-collection/image/EffectControls.tsx",
+      "content": "import type { ComponentProps } from \"react\";\n\nexport function Action(props: ComponentProps<\"button\">) {\n  return (\n    <button\n      type=\"button\"\n      className=\"min-h-11 rounded-xl border border-separator bg-surface px-4 text-sm font-semibold text-label\"\n      {...props}\n    />\n  );\n}\n\nexport function voiceSample() {\n  return 0.52 + Math.sin(performance.now() / 250) * 0.23;\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/image/EffectControls.tsx"
+    }
+  ],
+  "categories": [
+    "motion"
+  ],
+  "type": "registry:component"
+}

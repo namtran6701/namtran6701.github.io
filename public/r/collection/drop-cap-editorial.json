@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drop-cap-editorial",
+  "title": "Drop Cap Editorial",
+  "description": "Drop Cap Editorial from the Text collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.45.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/drop-cap-editorial/entries/drop-cap-editorial.tsx",
+      "content": "export { default } from \"../demo/drop-cap-editorial.tsx\";\n",
+      "type": "registry:component",
+      "target": "components/nam/drop-cap-editorial/entries/drop-cap-editorial.tsx"
+    },
+    {
+      "path": "registry-collection/drop-cap-editorial/demo/drop-cap-editorial.tsx",
+      "content": "// @ts-nocheck\nimport { DropCapEditorialCard } from \"../components/text/drop-cap-editorial-card.tsx\";\nexport default function Demo() { return (<DropCapEditorialCard />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/drop-cap-editorial/demo/drop-cap-editorial.tsx"
+    },
+    {
+      "path": "registry-collection/drop-cap-editorial/components/text/drop-cap-editorial-card.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport { forwardRef, type ComponentPropsWithoutRef } from \"react\";\n\nimport { cn } from \"../../lib/cn.ts\";\nimport { Quote } from \"lucide-react\";\n\nexport type DropCapEditorialCardProps = Readonly<\n  {\n    dropCap?: string;\n    body?: string;\n    author?: string;\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\n// Production-ready Drop Cap Editorial component — styled with Tailwind CSS.\nexport const DropCapEditorialCard = forwardRef<\n  HTMLDivElement,\n  DropCapEditorialCardProps\n>(\n  (\n    {\n      className,\n      dropCap = \"D\",\n      body = \"Design systems thrive when typography, spacing, and imagery share one visual language. Every card should feel intentional.\",\n      author = \"Editorial team\",\n      ...props\n    },\n    ref,\n  ) => (\n    <div\n      ref={ref}\n      data-slot=\"drop-cap-editorial-card\"\n      className={cn(\n        \"w-64 border border-neutral-100 bg-white p-5 font-sans\",\n        className,\n      )}\n      {...props}\n    >\n      <Quote size={20} className=\"mb-3 text-neutral-300\" />\n      <p className=\"text-sm leading-relaxed text-neutral-700\">\n        <span className=\"float-left mt-0.5 mr-2 flex h-10 w-10 items-center justify-center rounded-lg bg-neutral-900 font-serif text-2xl font-light text-white\">\n          {dropCap}\n        </span>\n        {body}\n      </p>\n      <p className=\"mt-4 text-[11px] font-semibold tracking-wide text-neutral-400 uppercase\">\n        {author}\n      </p>\n    </div>\n  ),\n);\n\nDropCapEditorialCard.displayName = \"DropCapEditorialCard\";\n",
+      "type": "registry:component",
+      "target": "components/nam/drop-cap-editorial/components/text/drop-cap-editorial-card.tsx"
+    },
+    {
+      "path": "registry-collection/drop-cap-editorial/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/drop-cap-editorial/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/drop-cap-editorial/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/drop-cap-editorial/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

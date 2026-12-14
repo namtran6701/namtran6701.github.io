@@ -1,0 +1,49 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sheen-pill-button",
+  "title": "Sheen Pill",
+  "description": "Sheen Pill from the Buttons collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/sheen-pill-button/entries/sheen-pill-button.tsx",
+      "content": "export { default } from \"../demo/sheen-pill-button.tsx\";\n",
+      "type": "registry:component",
+      "target": "components/nam/sheen-pill-button/entries/sheen-pill-button.tsx"
+    },
+    {
+      "path": "registry-collection/sheen-pill-button/demo/sheen-pill-button.tsx",
+      "content": "// @ts-nocheck\nimport { SheenPillButton } from \"../components/buttons/sheen-pill-button.tsx\";\nexport default function Demo() { return (<SheenPillButton>Get started</SheenPillButton>); }\n",
+      "type": "registry:component",
+      "target": "components/nam/sheen-pill-button/demo/sheen-pill-button.tsx"
+    },
+    {
+      "path": "registry-collection/sheen-pill-button/components/buttons/sheen-pill-button.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport {\n  forwardRef,\n  type ComponentPropsWithoutRef,\n  type ReactNode,\n} from \"react\";\n\nimport { cn } from \"../../lib/cn.ts\";\n\nexport type SheenPillButtonProps = Readonly<\n  {\n    children: ReactNode;\n    width?: number;\n    height?: number;\n    highlight?: number;\n  } & ComponentPropsWithoutRef<\"button\">\n>;\n\nconst SHEEN_PILL_RADIUS = 9999;\n\nconst SHEEN_SHELL =\n  \"group relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-4 overflow-hidden border border-double border-[rgba(51,51,51,0.08)] bg-[rgba(255,255,255,0.08)] backdrop-blur-[5px] brightness-[1.05]\";\n\nconst SHEEN_SHELL_SHADOW =\n  \"[box-shadow:inset_2px_-2px_1px_-1px_rgba(255,255,255,0.9),inset_-2px_2px_1px_-1px_rgba(255,255,255,0.9),inset_6px_-6px_1px_-6px_rgba(255,255,255,0.55),inset_-6px_6px_1px_-6px_rgba(255,255,255,0.55),inset_0_0_2px_rgba(0,0,0,0.8),0_4px_8px_rgba(0,0,0,0.2)]\";\n\nconst SHEEN_SHELL_HOVER_SHADOW =\n  \"hover:[box-shadow:inset_2px_-2px_1px_-1px_rgba(255,255,255,0.95),inset_-2px_2px_1px_-1px_rgba(255,255,255,0.95),inset_6px_-6px_1px_-6px_rgba(255,255,255,0.65),inset_-6px_6px_1px_-6px_rgba(255,255,255,0.65),inset_0_0_2px_rgba(0,0,0,0.65),0_6px_12px_rgba(0,0,0,0.22)]\";\n\nexport const SheenPillButton = forwardRef<\n  HTMLButtonElement,\n  SheenPillButtonProps\n>(\n  (\n    {\n      children,\n      className,\n      width = 180,\n      height = 60,\n      highlight = 15,\n      type = \"button\",\n      disabled,\n      style,\n      ...props\n    },\n    ref,\n  ) => {\n    const shadeVeilWidth = width - 16;\n    const shadeVeilHeight = height - 16;\n    const rimWireWidth = width - 9;\n    const rimWireHeight = height - 9;\n\n    return (\n      <button\n        ref={ref}\n        type={type}\n        disabled={disabled}\n        data-slot=\"sheen-pill-button\"\n        className={cn(\n          SHEEN_SHELL,\n          \"transition-[transform,background-color,box-shadow,filter] duration-250 ease-linear motion-reduce:transition-none\",\n          \"hover:scale-[1.02] hover:bg-transparent hover:brightness-110\",\n          \"active:scale-100 motion-reduce:hover:scale-100\",\n          \"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900\",\n          \"disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50\",\n          SHEEN_SHELL_SHADOW,\n          SHEEN_SHELL_HOVER_SHADOW,\n          className,\n        )}\n        style={{\n          width,\n          height,\n          borderRadius: SHEEN_PILL_RADIUS,\n          ...style,\n        }}\n        {...props}\n      >\n        <span\n          aria-hidden=\"true\"\n          data-layer=\"sheen-shade-veil\"\n          className=\"pointer-events-none absolute top-[35%] left-1/2 z-0 -translate-x-1/2 border border-[rgba(0,0,0,0.9)] blur-sm transition-[opacity,transform,filter] duration-250 ease-linear group-hover:opacity-80 group-hover:blur-md motion-reduce:transition-none\"\n          style={{\n            width: shadeVeilWidth,\n            height: shadeVeilHeight,\n            borderRadius: SHEEN_PILL_RADIUS,\n          }}\n        />\n\n        <span\n          aria-hidden=\"true\"\n          data-layer=\"sheen-light-band\"\n          className=\"pointer-events-none absolute inset-0 z-10 opacity-80 blur-[7px] transition-[opacity,transform,filter] duration-250 ease-linear group-hover:scale-105 group-hover:opacity-100 group-hover:blur-[9px] motion-reduce:transition-none motion-reduce:group-hover:scale-100\"\n          style={{\n            borderRadius: SHEEN_PILL_RADIUS,\n            background: `linear-gradient(45deg, rgba(255,255,255,0.8) 0%, transparent ${highlight}%, transparent calc(100% - ${highlight}%), rgba(255,255,255,0.8) 100%)`,\n          }}\n        />\n\n        <span\n          aria-hidden=\"true\"\n          data-layer=\"sheen-rim-wire\"\n          className=\"pointer-events-none absolute top-1/2 left-1/2 z-20 -translate-x-1/2 -translate-y-1/2 border border-[rgba(255,255,255,0.2)] blur-[1px] transition-[border-color,opacity] duration-250 ease-linear group-hover:border-[rgba(255,255,255,0.45)] group-hover:opacity-100 motion-reduce:transition-none\"\n          style={{\n            width: rimWireWidth,\n            height: rimWireHeight,\n            borderRadius: SHEEN_PILL_RADIUS,\n          }}\n        />\n\n        <span\n          data-layer=\"sheen-label-well\"\n          className=\"relative z-30 flex h-full w-full items-center justify-center gap-4 px-[0.8rem]\"\n        >\n          <span\n            data-layer=\"sheen-label\"\n            className=\"text-lg leading-none whitespace-nowrap text-[#3e3e3e] filter-[drop-shadow(0_25px_3px_rgba(102,102,102,0.15))] transition-[color,filter,transform] duration-250 ease-linear group-hover:translate-y-[-0.5px] group-hover:text-neutral-800 group-hover:filter-[drop-shadow(0_28px_4px_rgba(102,102,102,0.2))] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0\"\n          >\n            {children}\n          </span>\n        </span>\n      </button>\n    );\n  },\n);\n\nSheenPillButton.displayName = \"SheenPillButton\";\n",
+      "type": "registry:component",
+      "target": "components/nam/sheen-pill-button/components/buttons/sheen-pill-button.tsx"
+    },
+    {
+      "path": "registry-collection/sheen-pill-button/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/sheen-pill-button/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/sheen-pill-button/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/sheen-pill-button/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

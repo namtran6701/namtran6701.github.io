@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "util-scroll-fade",
+  "title": "Scroll Fade",
+  "description": "Scroll Fade from the Animations collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "radix-ui@^1.8.4"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/util-scroll-fade/entries/util-scroll-fade.tsx",
+      "content": "import { Tooltip } from \"radix-ui\";\nimport { ScrollFadeDemo as Demo } from \"../faithful/util-scroll-fade.tsx\";\n\nexport default function Preview() {\n  return <Tooltip.Provider><Demo /></Tooltip.Provider>;\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/util-scroll-fade/entries/util-scroll-fade.tsx"
+    },
+    {
+      "path": "registry-collection/util-scroll-fade/faithful/util-scroll-fade.tsx",
+      "content": "// @ts-nocheck\nexport function ScrollFadeDemo() {\n  return (\n    <div className=\"mx-auto w-full max-w-xs overflow-hidden rounded-2xl border\">\n      <div className=\"h-72 scroll-fade scrollbar-none overflow-y-auto\">\n        <div className=\"flex flex-col gap-1.5 p-1.5\">\n          {Array.from({ length: 12 }, (_, index) => (\n            <div\n              key={index}\n              className=\"rounded-lg bg-muted px-3 py-2.5 text-sm\"\n            >\n              Item {index + 1}\n            </div>\n          ))}\n        </div>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/util-scroll-fade/faithful/util-scroll-fade.tsx"
+    },
+    {
+      "path": "registry-collection/util-scroll-fade/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/core/\n\nMIT License\n\nCopyright (c) 2023 shadcn\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/util-scroll-fade/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "motion"
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "delivery-notification",
+  "title": "Delivery Notification",
+  "description": "Delivery Notification from the Notifications collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.45.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/delivery-notification/entries/delivery-notification.tsx",
+      "content": "export { default } from \"../demo/delivery-notification.tsx\";\n",
+      "type": "registry:component",
+      "target": "components/nam/delivery-notification/entries/delivery-notification.tsx"
+    },
+    {
+      "path": "registry-collection/delivery-notification/demo/delivery-notification.tsx",
+      "content": "// @ts-nocheck\nimport { DeliveryNotificationBanner } from \"../components/notifications/delivery-notification-banner.tsx\";\nexport default function Demo() { return (<DeliveryNotificationBanner />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/delivery-notification/demo/delivery-notification.tsx"
+    },
+    {
+      "path": "registry-collection/delivery-notification/components/notifications/delivery-notification-banner.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport {\n  forwardRef,\n  useEffect,\n  useState,\n  type ComponentPropsWithoutRef,\n} from \"react\";\n\nimport { cn } from \"../../lib/cn.ts\";\nimport { Package, X } from \"lucide-react\";\n\nconst EXIT_MS = 260;\n\nexport type DeliveryNotificationBannerProps = Readonly<\n  {\n    status?: string;\n    eta?: string;\n    orderId?: string;\n    showTriggerLabel?: string;\n    onDismiss?: () => void;\n    onShow?: () => void;\n  } & ComponentPropsWithoutRef<\"output\">\n>;\n\n// Delivery update — compact row, package icon, status + ETA.\nexport const DeliveryNotificationBanner = forwardRef<\n  HTMLOutputElement,\n  DeliveryNotificationBannerProps\n>(\n  (\n    {\n      className,\n      status = \"Out for delivery\",\n      eta = \"Arriving today by 6:15 PM\",\n      orderId = \"#4821\",\n      showTriggerLabel = \"Show delivery update\",\n      onDismiss,\n      onShow,\n      ...props\n    },\n    ref,\n  ) => {\n    const [phase, setPhase] = useState<\"open\" | \"closing\" | \"closed\">(\"open\");\n\n    useEffect(() => {\n      if (phase !== \"closing\") return;\n      const timer = globalThis.setTimeout(() => setPhase(\"closed\"), EXIT_MS);\n      return () => globalThis.clearTimeout(timer);\n    }, [phase]);\n\n    const handleDismiss = () => {\n      if (phase !== \"open\") return;\n      setPhase(\"closing\");\n      onDismiss?.();\n    };\n\n    const handleShow = () => {\n      setPhase(\"open\");\n      onShow?.();\n    };\n\n    if (phase === \"closed\") {\n      return (\n        <button\n          type=\"button\"\n          onClick={handleShow}\n          className={cn(\n            \"cursor-pointer rounded-xl bg-[#f2f2f7] px-4 py-2 text-xs font-medium text-neutral-700\",\n            \"opacity-100 starting:opacity-0\",\n            \"transition-opacity duration-280 ease-out hover:bg-[#e8e8ed]\",\n            className,\n          )}\n        >\n          {showTriggerLabel}\n        </button>\n      );\n    }\n\n    return (\n      <output\n        ref={ref}\n        data-slot=\"delivery-notification-banner\"\n        data-phase={phase}\n        className={cn(\n          \"relative flex w-80 items-start gap-3 rounded-[1.25rem] border border-white/70 bg-white/90 px-3.5 py-3 pr-9 font-sans backdrop-blur-xl\",\n          \"shadow-[0_8px_32px_-4px_rgba(0,0,0,0.10)]\",\n          \"translate-y-0 opacity-100 starting:-translate-y-2.5 starting:opacity-0\",\n          \"transition-all duration-340 ease-[cubic-bezier(0.25,0.46,0.45,0.94)]\",\n          \"data-[phase=closing]:-translate-y-2 data-[phase=closing]:opacity-0\",\n          \"data-[phase=closing]:duration-260 data-[phase=closing]:ease-[cubic-bezier(0.4,0,0.6,1)]\",\n          className,\n        )}\n        {...props}\n      >\n        <button\n          type=\"button\"\n          onClick={handleDismiss}\n          aria-label=\"Dismiss notification\"\n          className=\"absolute top-2 right-2 flex size-6 cursor-pointer items-center justify-center rounded-full text-neutral-400 transition-colors duration-150 hover:bg-black/5 hover:text-neutral-600\"\n        >\n          <X size={10} />\n        </button>\n\n        <div className=\"flex size-10 shrink-0 items-center justify-center rounded-xl bg-sky-50\">\n          <Package\n            size={18}\n            strokeWidth={2}\n            className=\"text-sky-600\"\n            aria-hidden\n          />\n        </div>\n\n        <div className=\"min-w-0 flex-1\">\n          <p className=\"text-[13px] font-semibold text-neutral-900\">{status}</p>\n          <p className=\"mt-0.5 text-[12px] leading-snug text-neutral-600\">\n            {eta}\n          </p>\n          <p className=\"mt-1 text-[11px] text-neutral-400\">Order {orderId}</p>\n        </div>\n      </output>\n    );\n  },\n);\n\nDeliveryNotificationBanner.displayName = \"DeliveryNotificationBanner\";\n",
+      "type": "registry:component",
+      "target": "components/nam/delivery-notification/components/notifications/delivery-notification-banner.tsx"
+    },
+    {
+      "path": "registry-collection/delivery-notification/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/delivery-notification/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/delivery-notification/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/delivery-notification/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "feedback"
+  ],
+  "type": "registry:component"
+}

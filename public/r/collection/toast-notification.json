@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast-notification",
+  "title": "Toast Notification",
+  "description": "Toast Notification from the Notifications collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.45.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/toast-notification/entries/toast-notification.tsx",
+      "content": "export { default } from \"../demo/toast-notification.tsx\";\n",
+      "type": "registry:component",
+      "target": "components/nam/toast-notification/entries/toast-notification.tsx"
+    },
+    {
+      "path": "registry-collection/toast-notification/demo/toast-notification.tsx",
+      "content": "// @ts-nocheck\nimport { ToastNotificationBanner } from \"../components/notifications/toast-notification-banner.tsx\";\nexport default function Demo() { return (<ToastNotificationBanner />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/toast-notification/demo/toast-notification.tsx"
+    },
+    {
+      "path": "registry-collection/toast-notification/components/notifications/toast-notification-banner.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport {\n  forwardRef,\n  useEffect,\n  useState,\n  type ComponentPropsWithoutRef,\n} from \"react\";\n\nimport { cn } from \"../../lib/cn.ts\";\nimport { Check } from \"lucide-react\";\n\nconst EXIT_MS = 260;\n\nexport type ToastNotificationBannerProps = Readonly<\n  {\n    message?: string;\n    actionLabel?: string;\n    showTriggerLabel?: string;\n    onDismiss?: () => void;\n    onAction?: () => void;\n    onShow?: () => void;\n  } & ComponentPropsWithoutRef<\"output\">\n>;\n\n// Light snackbar — check icon, optional action, slides up from bottom.\nexport const ToastNotificationBanner = forwardRef<\n  HTMLOutputElement,\n  ToastNotificationBannerProps\n>(\n  (\n    {\n      className,\n      message = \"Changes saved\",\n      actionLabel = \"Undo\",\n      showTriggerLabel = \"Show toast\",\n      onDismiss,\n      onAction,\n      onShow,\n      ...props\n    },\n    ref,\n  ) => {\n    const [phase, setPhase] = useState<\"open\" | \"closing\" | \"closed\">(\"open\");\n\n    useEffect(() => {\n      if (phase !== \"closing\") return;\n      const timer = globalThis.setTimeout(() => setPhase(\"closed\"), EXIT_MS);\n      return () => globalThis.clearTimeout(timer);\n    }, [phase]);\n\n    const handleDismiss = () => {\n      if (phase !== \"open\") return;\n      setPhase(\"closing\");\n      onDismiss?.();\n    };\n\n    const handleShow = () => {\n      setPhase(\"open\");\n      onShow?.();\n    };\n\n    if (phase === \"closed\") {\n      return (\n        <button\n          type=\"button\"\n          onClick={handleShow}\n          className={cn(\n            \"cursor-pointer rounded-xl bg-[#f2f2f7] px-4 py-2 text-xs font-medium text-neutral-700\",\n            \"opacity-100 starting:opacity-0\",\n            \"transition-opacity duration-280 ease-out hover:bg-[#e8e8ed]\",\n            className,\n          )}\n        >\n          {showTriggerLabel}\n        </button>\n      );\n    }\n\n    return (\n      <output\n        ref={ref}\n        data-slot=\"toast-notification-banner\"\n        data-phase={phase}\n        className={cn(\n          \"inline-flex max-w-80 items-center gap-2.5 rounded-xl border border-neutral-200/80 bg-white/95 px-3 py-2.5 font-sans backdrop-blur-xl\",\n          \"shadow-[0_4px_24px_-2px_rgba(0,0,0,0.10),0_0_0_1px_rgba(0,0,0,0.02)]\",\n          \"translate-y-0 opacity-100 starting:translate-y-3 starting:opacity-0\",\n          \"transition-all duration-340 ease-[cubic-bezier(0.25,0.46,0.45,0.94)]\",\n          \"data-[phase=closing]:translate-y-3 data-[phase=closing]:opacity-0\",\n          \"data-[phase=closing]:duration-260 data-[phase=closing]:ease-[cubic-bezier(0.4,0,0.6,1)]\",\n          className,\n        )}\n        {...props}\n      >\n        <span\n          aria-hidden\n          className=\"flex size-5 shrink-0 items-center justify-center rounded-full bg-emerald-500\"\n        >\n          <Check size={11} strokeWidth={3} className=\"text-white\" />\n        </span>\n\n        <p className=\"min-w-0 flex-1 text-[13px] leading-tight text-neutral-800\">\n          {message}\n        </p>\n\n        {actionLabel ? (\n          <button\n            type=\"button\"\n            onClick={onAction}\n            className=\"shrink-0 cursor-pointer text-[13px] font-semibold text-sky-600 transition-colors hover:text-sky-700\"\n          >\n            {actionLabel}\n          </button>\n        ) : null}\n\n        <button\n          type=\"button\"\n          onClick={handleDismiss}\n          aria-label=\"Dismiss\"\n          className=\"shrink-0 cursor-pointer px-0.5 text-[11px] text-neutral-400 transition-colors hover:text-neutral-600\"\n        >\n          ✕\n        </button>\n      </output>\n    );\n  },\n);\n\nToastNotificationBanner.displayName = \"ToastNotificationBanner\";\n",
+      "type": "registry:component",
+      "target": "components/nam/toast-notification/components/notifications/toast-notification-banner.tsx"
+    },
+    {
+      "path": "registry-collection/toast-notification/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/toast-notification/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/toast-notification/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/toast-notification/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "feedback"
+  ],
+  "type": "registry:component"
+}

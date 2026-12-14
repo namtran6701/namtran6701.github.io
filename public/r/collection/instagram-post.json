@@ -1,0 +1,56 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "instagram-post",
+  "title": "Instagram Post",
+  "description": "Instagram Post from the Socials collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.45.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/instagram-post/entries/instagram-post.tsx",
+      "content": "export { default } from \"../demo/instagram-post.tsx\";\n",
+      "type": "registry:component",
+      "target": "components/nam/instagram-post/entries/instagram-post.tsx"
+    },
+    {
+      "path": "registry-collection/instagram-post/demo/instagram-post.tsx",
+      "content": "// @ts-nocheck\nimport { InstagramPostCard } from \"../components/socials/instagram-post-card.tsx\";\nexport default function Demo() { return (<InstagramPostCard />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/instagram-post/demo/instagram-post.tsx"
+    },
+    {
+      "path": "registry-collection/instagram-post/lib/nam-utils.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { clsx, type ClassValue } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport { createPortal } from \"react-dom\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n\ntype ImageProps = Omit<ComponentProps<\"img\">, \"src\"> & {\n  src?: string | { src: string };\n  fill?: boolean;\n  priority?: boolean;\n  preload?: boolean;\n  unoptimized?: boolean;\n  quality?: number;\n};\n\n// Plain <img> with the next/image props these components pass.\nexport function PreviewImage({\n  src,\n  fill,\n  style,\n  priority,\n  preload,\n  unoptimized: _unoptimized,\n  quality: _quality,\n  alt = \"\",\n  ...props\n}: ImageProps) {\n  return (\n    <img\n      {...props}\n      alt={alt}\n      src={typeof src === \"object\" ? src.src : src}\n      loading={priority || preload ? \"eager\" : (props.loading ?? \"lazy\")}\n      style={\n        fill\n          ? { position: \"absolute\", inset: 0, width: \"100%\", height: \"100%\", ...style }\n          : style\n      }\n    />\n  );\n}\n\nexport function PreviewLink(props: ComponentProps<\"a\">) {\n  return <a {...props} />;\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/instagram-post/lib/nam-utils.tsx"
+    },
+    {
+      "path": "registry-collection/instagram-post/components/socials/instagram-post-card.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport {\n  forwardRef,\n  type ComponentPropsWithoutRef,\n  type ReactNode,\n} from \"react\";\nimport { PreviewImage as Image } from \"../../lib/nam-utils\";\n\nimport { cn } from \"../../lib/cn.ts\";\n\nimport {\n  Ellipsis,\n  ThumbsUp,\n  MessageCircle,\n  Bookmark,\n  Share2,\n} from \"lucide-react\";\n\nexport type InstagramPostCardProps = Readonly<\n  {\n    username?: string;\n    location?: string;\n    likes?: number;\n    caption?: string;\n    hashtags?: string;\n    timestamp?: string;\n    avatar?: string;\n    postImage?: string;\n    avatarAlt?: string;\n    imageAlt?: string;\n    imagePriority?: boolean;\n    likeIcon?: ReactNode;\n    commentIcon?: ReactNode;\n    shareIcon?: ReactNode;\n    bookmarkIcon?: ReactNode;\n    onLike?: () => void;\n    onComment?: () => void;\n    onShare?: () => void;\n    onBookmark?: () => void;\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\n// Production-ready Instagram Post component — styled with Tailwind CSS.\nexport const InstagramPostCard = forwardRef<\n  HTMLDivElement,\n  InstagramPostCardProps\n>(\n  (\n    {\n      className,\n      username = \"bidyut.dev\",\n      location = \"West Bengal, India\",\n      likes = 1204,\n      caption = \"New card UI drop. Minimal, clean, and open-source.\",\n      hashtags = \"#uidesign #reactjs #webdev\",\n      timestamp = \"2 hours ago\",\n      avatar = \"https://opensourceui.in/profile-picture.png\",\n      postImage = \"https://opensourceui.in/background1.webp\",\n      avatarAlt = \"User avatar\",\n      imageAlt = \"Instagram post image\",\n      imagePriority = false,\n      likeIcon,\n      commentIcon,\n      shareIcon,\n      bookmarkIcon,\n      onLike,\n      onComment,\n      onShare,\n      onBookmark,\n      ...props\n    },\n    ref,\n  ) => {\n    return (\n      <div\n        ref={ref}\n        data-slot=\"instagram-post-card\"\n        className={cn(\n          \"w-xs overflow-hidden rounded-xl border border-neutral-100 bg-white font-sans shadow-lg\",\n          className,\n        )}\n        {...props}\n      >\n        {/* Profile header */}\n        <div\n          data-slot=\"instagram-post-card-header\"\n          className=\"flex items-center gap-2 px-3 py-2.5\"\n        >\n          <div className=\"h-8 w-8 rounded-full bg-linear-to-tr from-yellow-400 via-pink-500 to-blue-600 p-0.5\">\n            <div className=\"h-full w-full rounded-full bg-white p-0.5\">\n              <div className=\"flex h-full w-full items-center justify-center rounded-full bg-neutral-900\">\n                <Image\n                  src={avatar}\n                  alt={avatarAlt}\n                  width={16}\n                  height={16}\n                  className=\"w-4\"\n                  sizes=\"16px\"\n                />\n              </div>\n            </div>\n          </div>\n\n          <div>\n            <p\n              title={username}\n              className=\"text-xs font-semibold text-neutral-900\"\n            >\n              {username}\n            </p>\n\n            <p title={location} className=\"text-[10px] text-neutral-400\">\n              {location}\n            </p>\n          </div>\n\n          <button\n            type=\"button\"\n            aria-label=\"More options\"\n            className=\"ml-auto cursor-pointer text-neutral-400\"\n          >\n            <Ellipsis size={15} aria-hidden />\n          </button>\n        </div>\n\n        {/* Post image */}\n        <div className=\"relative h-36 w-full\">\n          <Image\n            data-slot=\"instagram-post-card-image\"\n            src={postImage}\n            alt={imageAlt}\n            fill\n            className=\"object-cover\"\n            sizes=\"320px\"\n            priority={imagePriority}\n          />\n        </div>\n\n        {/* Post content */}\n        <div className=\"px-3 pt-2.5 pb-3\">\n          {/* Engagement actions */}\n          <div\n            data-slot=\"instagram-post-card-actions\"\n            className=\"mb-2 flex items-center justify-between\"\n          >\n            <div className=\"flex items-center gap-3\">\n              <button\n                type=\"button\"\n                aria-label={`Like post from ${username}`}\n                onClick={onLike}\n                className=\"cursor-pointer text-neutral-700 transition-colors hover:text-black\"\n              >\n                {likeIcon ?? <ThumbsUp size={15} />}\n              </button>\n\n              <button\n                type=\"button\"\n                aria-label={`Comment on post from ${username}`}\n                onClick={onComment}\n                className=\"cursor-pointer text-neutral-700 transition-colors hover:text-black\"\n              >\n                {commentIcon ?? <MessageCircle size={15} />}\n              </button>\n\n              <button\n                type=\"button\"\n                aria-label={`Share post from ${username}`}\n                onClick={onShare}\n                className=\"cursor-pointer text-neutral-700 transition-colors hover:text-black\"\n              >\n                {shareIcon ?? <Share2 size={15} />}\n              </button>\n            </div>\n\n            <button\n              type=\"button\"\n              aria-label={`Save post from ${username}`}\n              onClick={onBookmark}\n              className=\"cursor-pointer text-neutral-700 transition-colors hover:text-black\"\n            >\n              {bookmarkIcon ?? <Bookmark size={15} />}\n            </button>\n          </div>\n\n          <p className=\"mb-1 text-xs font-semibold text-neutral-900\">\n            {likes.toLocaleString(\"en-US\")} likes\n          </p>\n\n          <p className=\"text-xs leading-relaxed text-neutral-800\">\n            <span className=\"font-semibold\">{username}</span> {caption}{\" \"}\n            <span className=\"text-blue-500\">{hashtags}</span>\n          </p>\n\n          <p className=\"mt-1 text-[10px] tracking-wide text-neutral-400 uppercase\">\n            {timestamp}\n          </p>\n        </div>\n      </div>\n    );\n  },\n);\n\nInstagramPostCard.displayName = \"InstagramPostCard\";\n",
+      "type": "registry:component",
+      "target": "components/nam/instagram-post/components/socials/instagram-post-card.tsx"
+    },
+    {
+      "path": "registry-collection/instagram-post/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/instagram-post/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/instagram-post/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/instagram-post/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

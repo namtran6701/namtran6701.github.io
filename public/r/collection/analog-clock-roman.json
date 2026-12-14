@@ -1,0 +1,49 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "analog-clock-roman",
+  "title": "Analog Clock — Roman",
+  "description": "Analog Clock — Roman from the Widgets collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/analog-clock-roman/entries/analog-clock-roman.tsx",
+      "content": "export { default } from \"../demo/analog-clock-roman.tsx\";\n",
+      "type": "registry:component",
+      "target": "components/nam/analog-clock-roman/entries/analog-clock-roman.tsx"
+    },
+    {
+      "path": "registry-collection/analog-clock-roman/demo/analog-clock-roman.tsx",
+      "content": "// @ts-nocheck\nimport { AnalogClockWidget } from \"../components/widgets/analog-clock-widget.tsx\";\nexport default function Demo() { return (<AnalogClockWidget variant=\"roman\" />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/analog-clock-roman/demo/analog-clock-roman.tsx"
+    },
+    {
+      "path": "registry-collection/analog-clock-roman/components/widgets/analog-clock-widget.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport {\n  forwardRef,\n  useEffect,\n  useState,\n  type ComponentPropsWithoutRef,\n} from \"react\";\n\nimport { cn } from \"../../lib/cn.ts\";\n\n// roman = XII labels, minimal = ticks only, numeric = 12/3/6/9 labels.\nexport type AnalogClockFaceVariant = \"roman\" | \"minimal\" | \"numeric\";\n\nconst CLOCK_TICKS = Array.from({ length: 12 }, (_, hour) => {\n  const angle = (hour * 30 * Math.PI) / 180;\n  const inner = hour % 3 === 0 ? 38 : 40;\n  const outer = 44;\n  const f = (n: number) => n.toFixed(2);\n  return {\n    hour,\n    major: hour % 3 === 0,\n    x1: f(50 + inner * Math.sin(angle)),\n    y1: f(50 - inner * Math.cos(angle)),\n    x2: f(50 + outer * Math.sin(angle)),\n    y2: f(50 - outer * Math.cos(angle)),\n  };\n});\n\nconst ROMAN_LABELS = [\n  { deg: 0, label: \"XII\", x: \"50.00\", y: \"18.00\" },\n  { deg: 90, label: \"III\", x: \"82.00\", y: \"50.00\" },\n  { deg: 180, label: \"VI\", x: \"50.00\", y: \"82.00\" },\n  { deg: 270, label: \"IX\", x: \"18.00\", y: \"50.00\" },\n] as const;\n\nconst NUMERIC_LABELS = [\n  { deg: 0, label: \"12\", x: \"50.00\", y: \"18.00\" },\n  { deg: 90, label: \"3\", x: \"82.00\", y: \"50.00\" },\n  { deg: 180, label: \"6\", x: \"50.00\", y: \"82.00\" },\n  { deg: 270, label: \"9\", x: \"18.00\", y: \"50.00\" },\n] as const;\n\ntype AnalogClockFaceProps = Readonly<{\n  hours: number;\n  minutes: number;\n  seconds: number;\n  variant: AnalogClockFaceVariant;\n}>;\n\nfunction AnalogClockFace({\n  hours,\n  minutes,\n  seconds,\n  variant,\n}: AnalogClockFaceProps) {\n  const hourDeg = hours * 30 + minutes * 0.5;\n  const minuteDeg = minutes * 6 + seconds * 0.1;\n  const secondDeg = seconds * 6;\n  const labels = variant === \"roman\" ? ROMAN_LABELS : NUMERIC_LABELS;\n\n  return (\n    <svg viewBox=\"0 0 100 100\" className=\"h-full w-full\" aria-hidden>\n      <circle\n        cx=\"50\"\n        cy=\"50\"\n        r=\"46\"\n        fill=\"none\"\n        stroke=\"#f0f0f0\"\n        strokeWidth=\"1\"\n      />\n\n      {CLOCK_TICKS.map((tick) => (\n        <line\n          key={tick.hour}\n          x1={tick.x1}\n          y1={tick.y1}\n          x2={tick.x2}\n          y2={tick.y2}\n          stroke=\"#d4d4d4\"\n          strokeWidth={tick.major ? 1.5 : 1}\n          strokeLinecap=\"round\"\n        />\n      ))}\n\n      {variant !== \"minimal\" &&\n        labels.map(({ deg, label, x, y }) => (\n          <text\n            key={deg}\n            x={x}\n            y={y}\n            textAnchor=\"middle\"\n            dominantBaseline=\"middle\"\n            className=\"fill-neutral-500 text-[6px] font-medium\"\n          >\n            {label}\n          </text>\n        ))}\n\n      <line\n        x1=\"50\"\n        y1=\"50\"\n        x2=\"50\"\n        y2=\"28\"\n        stroke=\"#171717\"\n        strokeWidth=\"2.5\"\n        strokeLinecap=\"round\"\n        transform={`rotate(${hourDeg} 50 50)`}\n      />\n      <line\n        x1=\"50\"\n        y1=\"50\"\n        x2=\"50\"\n        y2=\"22\"\n        stroke=\"#404040\"\n        strokeWidth=\"1.5\"\n        strokeLinecap=\"round\"\n        transform={`rotate(${minuteDeg} 50 50)`}\n      />\n      <line\n        x1=\"50\"\n        y1=\"50\"\n        x2=\"50\"\n        y2=\"20\"\n        stroke=\"#ef4444\"\n        strokeWidth=\"1\"\n        strokeLinecap=\"round\"\n        transform={`rotate(${secondDeg} 50 50)`}\n      />\n      <circle cx=\"50\" cy=\"50\" r=\"2\" fill=\"#171717\" />\n    </svg>\n  );\n}\n\nexport type AnalogClockWidgetProps = Readonly<\n  {\n    // Face style — roman numerals, plain ticks, or numeric hour labels.\n    variant?: AnalogClockFaceVariant;\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\n// Compact iOS-style analog clock — live hands with three dial variants.\nexport const AnalogClockWidget = forwardRef<\n  HTMLDivElement,\n  AnalogClockWidgetProps\n>(({ className, variant = \"minimal\", ...props }, ref) => {\n  const [now, setNow] = useState<Date | null>(null);\n\n  useEffect(() => {\n    const update = () => setNow(new Date());\n    update();\n    const timer = globalThis.setInterval(update, 1000);\n    return () => globalThis.clearInterval(timer);\n  }, []);\n\n  const hours = now ? now.getHours() % 12 : 0;\n  const minutes = now ? now.getMinutes() : 0;\n  const seconds = now ? now.getSeconds() : 0;\n\n  const digital = now\n    ? now.toLocaleTimeString(\"en-US\", {\n        hour: \"2-digit\",\n        minute: \"2-digit\",\n        hour12: true,\n      })\n    : \"--:--\";\n\n  return (\n    <div\n      ref={ref}\n      data-slot=\"analog-clock-widget\"\n      className={cn(\n        \"flex h-44 w-44 flex-col items-center justify-between rounded-3xl border border-neutral-100 bg-white p-4 font-sans shadow-lg shadow-black/5 select-none\",\n        className,\n      )}\n      {...props}\n    >\n      <p className=\"text-[10px] font-semibold tracking-widest text-neutral-400 uppercase\">\n        Clock\n      </p>\n\n      <div className=\"relative h-24 w-24\">\n        <div className=\"absolute inset-0 rounded-full border border-neutral-100\" />\n        {now && (\n          <div className=\"absolute inset-1.5\">\n            <AnalogClockFace\n              hours={hours}\n              minutes={minutes}\n              seconds={seconds}\n              variant={variant}\n            />\n          </div>\n        )}\n      </div>\n\n      <p className=\"font-mono text-[9px] font-light text-neutral-900 tabular-nums\">\n        {digital}\n      </p>\n    </div>\n  );\n});\n\nAnalogClockWidget.displayName = \"AnalogClockWidget\";\n",
+      "type": "registry:component",
+      "target": "components/nam/analog-clock-roman/components/widgets/analog-clock-widget.tsx"
+    },
+    {
+      "path": "registry-collection/analog-clock-roman/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/analog-clock-roman/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/analog-clock-roman/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/analog-clock-roman/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

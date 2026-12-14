@@ -1,0 +1,63 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-context",
+  "title": "Context",
+  "description": "Context from the AI agents collection. Not reviewed against the Nam design principles.",
+  "dependencies": [
+    "class-variance-authority@^0.7.1",
+    "clsx@^2.1.1",
+    "radix-ui@^1.8.4",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/collection/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/ai-context/entries/ai-context.tsx",
+      "content": "import { Tooltip } from \"radix-ui\";\nimport { ContextDemo as Demo } from \"../faithful/ai-context.tsx\";\n\nexport default function Preview() {\n  return <Tooltip.Provider><Demo /></Tooltip.Provider>;\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/ai-context/entries/ai-context.tsx"
+    },
+    {
+      "path": "registry-collection/ai-context/faithful/ai-context.tsx",
+      "content": "// @ts-nocheck\n\"use client\"\n\nimport { Button } from \"../styles/radix-rhea/ui/button.tsx\"\nimport {\n  HoverCard,\n  HoverCardContent,\n  HoverCardTrigger,\n} from \"../styles/radix-rhea/ui/hover-card.tsx\"\nimport { Progress } from \"../styles/radix-rhea/ui/progress.tsx\"\n\nconst usage = {\n  input: 8420,\n  output: 1260,\n  reasoning: 980,\n  limit: 128000,\n}\n\nconst used = usage.input + usage.output + usage.reasoning\nconst percent = Math.round((used / usage.limit) * 100)\n\nfunction formatTokens(value: number) {\n  if (value < 1000) {\n    return String(value)\n  }\n\n  return `${(value / 1000).toFixed(1).replace(/\\.0$/, \"\")}k`\n}\n\nconst rows = [\n  { label: \"Input\", value: usage.input },\n  { label: \"Output\", value: usage.output },\n  { label: \"Reasoning\", value: usage.reasoning },\n]\n\nexport function ContextDemo() {\n  return (\n    <div className=\"flex justify-center py-12\">\n      <HoverCard openDelay={10} closeDelay={100}>\n        <HoverCardTrigger asChild>\n          <Button variant=\"outline\" size=\"sm\">\n            {percent}% context\n          </Button>\n        </HoverCardTrigger>\n        <HoverCardContent className=\"flex w-64 flex-col gap-3\">\n          <div className=\"flex items-center justify-between gap-3 text-sm\">\n            <span className=\"font-medium\">Context</span>\n            <span className=\"text-muted-foreground\">\n              {formatTokens(used)} / {formatTokens(usage.limit)}\n            </span>\n          </div>\n          <Progress value={percent} aria-label=\"Context used\" />\n          <div className=\"flex flex-col gap-1 text-sm\">\n            {rows.map((row) => (\n              <div key={row.label} className=\"flex justify-between gap-3\">\n                <span className=\"text-muted-foreground\">{row.label}</span>\n                <span>{formatTokens(row.value)}</span>\n              </div>\n            ))}\n          </div>\n        </HoverCardContent>\n      </HoverCard>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/ai-context/faithful/ai-context.tsx"
+    },
+    {
+      "path": "registry-collection/ai-context/lib/nam-utils.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { clsx, type ClassValue } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport { createPortal } from \"react-dom\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n\ntype ImageProps = Omit<ComponentProps<\"img\">, \"src\"> & {\n  src?: string | { src: string };\n  fill?: boolean;\n  priority?: boolean;\n  preload?: boolean;\n  unoptimized?: boolean;\n  quality?: number;\n};\n\n// Plain <img> with the next/image props these components pass.\nexport function PreviewImage({\n  src,\n  fill,\n  style,\n  priority,\n  preload,\n  unoptimized: _unoptimized,\n  quality: _quality,\n  alt = \"\",\n  ...props\n}: ImageProps) {\n  return (\n    <img\n      {...props}\n      alt={alt}\n      src={typeof src === \"object\" ? src.src : src}\n      loading={priority || preload ? \"eager\" : (props.loading ?? \"lazy\")}\n      style={\n        fill\n          ? { position: \"absolute\", inset: 0, width: \"100%\", height: \"100%\", ...style }\n          : style\n      }\n    />\n  );\n}\n\nexport function PreviewLink(props: ComponentProps<\"a\">) {\n  return <a {...props} />;\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/ai-context/lib/nam-utils.tsx"
+    },
+    {
+      "path": "registry-collection/ai-context/styles/radix-rhea/ui/button.tsx",
+      "content": "// @ts-nocheck\nimport * as React from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { cn } from \"../../../lib/nam-utils\"\nimport { Slot } from \"radix-ui\"\n\nconst buttonVariants = cva(\n  \"nam-button group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap transition-all outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0\",\n  {\n    variants: {\n      variant: {\n        default: \"nam-button-variant-default\",\n        outline: \"nam-button-variant-outline\",\n        secondary: \"nam-button-variant-secondary\",\n        ghost: \"nam-button-variant-ghost\",\n        destructive: \"nam-button-variant-destructive\",\n        link: \"nam-button-variant-link\",\n      },\n      size: {\n        default: \"nam-button-size-default\",\n        xs: \"nam-button-size-xs\",\n        sm: \"nam-button-size-sm\",\n        lg: \"nam-button-size-lg\",\n        icon: \"nam-button-size-icon\",\n        \"icon-xs\": \"nam-button-size-icon-xs\",\n        \"icon-sm\": \"nam-button-size-icon-sm\",\n        \"icon-lg\": \"nam-button-size-icon-lg\",\n      },\n    },\n    defaultVariants: {\n      variant: \"default\",\n      size: \"default\",\n    },\n  }\n)\n\nfunction Button({\n  className,\n  variant = \"default\",\n  size = \"default\",\n  asChild = false,\n  ...props\n}: React.ComponentProps<\"button\"> &\n  VariantProps<typeof buttonVariants> & {\n    asChild?: boolean\n  }) {\n  const Comp = asChild ? Slot.Root : \"button\"\n\n  return (\n    <Comp\n      data-slot=\"button\"\n      data-variant={variant}\n      data-size={size}\n      className={cn(buttonVariants({ variant, size, className }))}\n      {...props}\n    />\n  )\n}\n\nexport { Button, buttonVariants }\n",
+      "type": "registry:component",
+      "target": "components/nam/ai-context/styles/radix-rhea/ui/button.tsx"
+    },
+    {
+      "path": "registry-collection/ai-context/styles/radix-rhea/ui/hover-card.tsx",
+      "content": "// @ts-nocheck\n\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"../../../lib/nam-utils\"\nimport { HoverCard as HoverCardPrimitive } from \"radix-ui\"\n\nfunction HoverCard({\n  ...props\n}: React.ComponentProps<typeof HoverCardPrimitive.Root>) {\n  return <HoverCardPrimitive.Root data-slot=\"hover-card\" {...props} />\n}\n\nfunction HoverCardTrigger({\n  ...props\n}: React.ComponentProps<typeof HoverCardPrimitive.Trigger>) {\n  return (\n    <HoverCardPrimitive.Trigger data-slot=\"hover-card-trigger\" {...props} />\n  )\n}\n\nfunction HoverCardContent({\n  className,\n  align = \"center\",\n  sideOffset = 4,\n  ...props\n}: React.ComponentProps<typeof HoverCardPrimitive.Content>) {\n  return (\n    <HoverCardPrimitive.Portal data-slot=\"hover-card-portal\">\n      <HoverCardPrimitive.Content\n        data-slot=\"hover-card-content\"\n        align={align}\n        sideOffset={sideOffset}\n        className={cn(\n          \"nam-hover-card-content z-50 origin-(--radix-hover-card-content-transform-origin) outline-hidden\",\n          className\n        )}\n        {...props}\n      />\n    </HoverCardPrimitive.Portal>\n  )\n}\n\nexport { HoverCard, HoverCardTrigger, HoverCardContent }\n",
+      "type": "registry:component",
+      "target": "components/nam/ai-context/styles/radix-rhea/ui/hover-card.tsx"
+    },
+    {
+      "path": "registry-collection/ai-context/styles/radix-rhea/ui/progress.tsx",
+      "content": "// @ts-nocheck\n\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"../../../lib/nam-utils\"\nimport { Progress as ProgressPrimitive } from \"radix-ui\"\n\nfunction Progress({\n  className,\n  value,\n  ...props\n}: React.ComponentProps<typeof ProgressPrimitive.Root>) {\n  return (\n    <ProgressPrimitive.Root\n      data-slot=\"progress\"\n      className={cn(\n        \"nam-progress relative flex w-full items-center overflow-x-hidden\",\n        className\n      )}\n      {...props}\n    >\n      <ProgressPrimitive.Indicator\n        data-slot=\"progress-indicator\"\n        className=\"nam-progress-indicator size-full flex-1 transition-all\"\n        style={{ transform: `translateX(-${100 - (value || 0)}%)` }}\n      />\n    </ProgressPrimitive.Root>\n  )\n}\n\nexport { Progress }\n",
+      "type": "registry:component",
+      "target": "components/nam/ai-context/styles/radix-rhea/ui/progress.tsx"
+    },
+    {
+      "path": "registry-collection/ai-context/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/core/\n\nMIT License\n\nCopyright (c) 2023 shadcn\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/ai-context/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "ai"
+  ],
+  "type": "registry:block"
+}
