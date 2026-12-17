@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "gooey",
+  "title": "Liquid Gooey",
+  "description": "Liquid Gooey, Visual effects.",
+  "dependencies": [
+    "liquid-gooey@^0.2.2",
+    "lucide-react@^1.45.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/gooey/entries/gooey.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { Bell, Plus, Settings } from \"lucide-react\";\nimport { Liquid } from \"liquid-gooey\";\n\nexport default function LiquidDemo() {\n  const [open, setOpen] = useState(false);\n  const buttons = [\n    { Icon: Bell, label: \"Notifications\", offset: -54 },\n    { Icon: Settings, label: \"Settings\", offset: 54 },\n  ];\n\n  return (\n    <div className=\"relative grid h-28 w-52 place-items-center\">\n      <Liquid fill=\"#2870f0\" blur={6} contrast={18}>\n        {buttons.map(({ Icon, label, offset }) => (\n          <Liquid.Item\n            key={label}\n            x={open ? offset : 0}\n            y={0}\n            transition=\"bouncy\"\n          >\n            <button\n              aria-label={label}\n              aria-hidden={!open}\n              tabIndex={open ? 0 : -1}\n              type=\"button\"\n              onClick={() => setOpen(false)}\n              className=\"grid size-11 place-items-center rounded-full text-white\"\n            >\n              <Icon size={17} aria-hidden=\"true\" />\n            </button>\n          </Liquid.Item>\n        ))}\n        <Liquid.Item x={0} y={0} transition=\"bouncy\">\n          <button\n            type=\"button\"\n            aria-label=\"Toggle quick actions\"\n            aria-expanded={open}\n            onClick={() => setOpen(!open)}\n            className=\"grid size-11 place-items-center rounded-full bg-info text-white\"\n          >\n            <Plus size={19} aria-hidden=\"true\" />\n          </button>\n        </Liquid.Item>\n      </Liquid>\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/gooey/entries/gooey.tsx"
+    }
+  ],
+  "categories": [
+    "motion"
+  ],
+  "type": "registry:component"
+}

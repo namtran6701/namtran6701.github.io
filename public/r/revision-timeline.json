@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "revision-timeline",
+  "title": "Revision Timeline",
+  "description": "Revision Timeline, Components.",
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/revision-history.json"
+  ],
+  "categories": [
+    "data"
+  ],
+  "type": "registry:component"
+}

@@ -22,7 +22,6 @@ export interface CatalogItem {
     previewGroup?: WorkbenchGroup;
     keywords?: string[];
   };
-  files: { path: string; type: string }[];
   collection?: CollectionDesign;
 }
 
@@ -70,16 +69,13 @@ export function useCatalogItems() {
     const collectionItems = entries.map<CatalogItem>((collection) => ({
       name: collection.slug,
       title: collection.title,
-      description: "",
+      description: collection.topic,
       type: collection.kind === "blocks" ? "registry:block" : "registry:ui",
       categories: [collection.group, ...(collection.motion ? ["motion"] : [])],
-      files: [],
       collection,
     }));
-    return [...registryItems, ...collectionItems].sort(
-      (a, b) =>
-        Number(!!a.collection) - Number(!!b.collection) ||
-        a.title.localeCompare(b.title),
+    return [...registryItems, ...collectionItems].sort((a, b) =>
+      a.title.localeCompare(b.title),
     );
   }, [entries]);
 
@@ -254,8 +250,6 @@ export const indexCatalog = (items: CatalogItem[]) =>
         item.name,
         item.description,
         catalogGroups.find((entry) => entry.id === groupFor(item))?.label,
-        item.collection?.topic,
-        item.collection?.slug,
         alternateTerms[item.name],
         ...(item.meta?.keywords ?? []),
       ].join(" "),

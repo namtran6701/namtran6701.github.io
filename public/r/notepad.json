@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "notepad",
+  "title": "Notepad",
+  "description": "Notepad, Text.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.45.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/notepad/entries/notepad.tsx",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/notepad\";\n",
+      "type": "registry:component",
+      "target": "components/nam/notepad/entries/notepad.tsx"
+    },
+    {
+      "path": "registry-collection/notepad/demo/notepad.tsx",
+      "content": "// @ts-nocheck\nimport { NotepadCard } from \"../components/text/notepad-card\";\nexport default function Demo() { return (<NotepadCard />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/notepad/demo/notepad.tsx"
+    },
+    {
+      "path": "registry-collection/notepad/components/text/notepad-card.tsx",
+      "content": "// @ts-nocheck\nimport {\n  forwardRef,\n  type ComponentPropsWithoutRef,\n  type ReactNode,\n} from \"react\";\n\nimport { cn } from \"../../lib/cn\";\nimport { Bookmark } from \"lucide-react\";\n\nexport type NotepadCardProps = Readonly<\n  {\n    title?: string;\n    quote?: string;\n    author?: string;\n    checklist?: string[];\n    bookmarkIcon?: ReactNode;\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\n// Production-ready Notepad component — styled with Tailwind CSS.\nexport const NotepadCard = forwardRef<HTMLDivElement, NotepadCardProps>(\n  (\n    {\n      className,\n      title = \"Note to self\",\n      quote = \"Design is not just what it looks like and feels like. Design is how it works.\",\n      author = \"S. Jobs\",\n      checklist = [\"Ship the MVP\", \"Write tests\", \"Review PR #42\"],\n      bookmarkIcon,\n      ...props\n    },\n    ref,\n  ) => {\n    return (\n      <div\n        ref={ref}\n        data-slot=\"notepad-card\"\n        className={cn(\n          \"relative w-60 border border-[#e6e2bc] bg-[#fffdf0] p-5 font-sans shadow-[5px_5px_0px_#e6e2bc]\",\n          className,\n        )}\n        {...props}\n      >\n        {/* Bookmark */}\n        <div\n          data-slot=\"notepad-card-bookmark\"\n          className=\"absolute top-3 right-3 text-[#a39e76]\"\n        >\n          {bookmarkIcon ?? <Bookmark size={16} />}\n        </div>\n\n        {/* Note title */}\n        <h5\n          data-slot=\"notepad-card-title\"\n          title={title}\n          className=\"mb-3 border-b border-[#e6e2bc] pb-1 font-mono text-[10px] tracking-widest text-[#a39e76] uppercase\"\n        >\n          {title}\n        </h5>\n\n        {/* Quote content */}\n        <p\n          data-slot=\"notepad-card-quote\"\n          className=\"font-serif text-sm leading-relaxed text-[#5c5a4a] italic\"\n        >\n          &quot;{quote}&quot;\n        </p>\n\n        {/* Quote author */}\n        <p\n          data-slot=\"notepad-card-author\"\n          title={author}\n          className=\"mt-4 text-right text-[10px] text-[#a39e76]\"\n        >\n          — {author}\n        </p>\n\n        {/* Checklist */}\n        <div data-slot=\"notepad-card-checklist\" className=\"mt-4 space-y-2\">\n          {checklist.map((item) => (\n            <div\n              key={item}\n              className=\"flex items-center gap-2 text-xs text-[#5c5a4a]\"\n            >\n              <div className=\"h-3 w-3 shrink-0 border border-[#c4bf98]\" />\n              {item}\n            </div>\n          ))}\n        </div>\n      </div>\n    );\n  },\n);\n\nNotepadCard.displayName = \"NotepadCard\";\n",
+      "type": "registry:component",
+      "target": "components/nam/notepad/components/text/notepad-card.tsx"
+    },
+    {
+      "path": "registry-collection/notepad/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/notepad/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/notepad/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/notepad/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

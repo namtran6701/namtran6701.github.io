@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar",
+  "title": "Avatar",
+  "description": "Avatar, Components.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "radix-ui@^1.8.4",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/avatar/entries/avatar.tsx",
+      "content": "\"use client\";\n\nimport { Tooltip } from \"radix-ui\";\nimport Demo from \"../registry/new-york-v4/examples/avatar-demo\";\n\nexport default function Preview() {\n  return <Tooltip.Provider><Demo /></Tooltip.Provider>;\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/avatar/entries/avatar.tsx"
+    },
+    {
+      "path": "registry-collection/avatar/registry/new-york-v4/examples/avatar-demo.tsx",
+      "content": "// @ts-nocheck\nimport {\n  Avatar,\n  AvatarFallback,\n  AvatarImage,\n} from \"../ui/avatar\"\n\nexport default function AvatarDemo() {\n  return (\n    <div className=\"flex flex-row flex-wrap items-center gap-12\">\n      <Avatar>\n        <AvatarImage src=\"https://github.com/shadcn.png\" alt=\"@shadcn\" />\n        <AvatarFallback>CN</AvatarFallback>\n      </Avatar>\n      <Avatar className=\"rounded-lg\">\n        <AvatarImage\n          src=\"https://github.com/evilrabbit.png\"\n          alt=\"@evilrabbit\"\n        />\n        <AvatarFallback>ER</AvatarFallback>\n      </Avatar>\n      <div className=\"flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background *:data-[slot=avatar]:grayscale\">\n        <Avatar>\n          <AvatarImage src=\"https://github.com/shadcn.png\" alt=\"@shadcn\" />\n          <AvatarFallback>CN</AvatarFallback>\n        </Avatar>\n        <Avatar>\n          <AvatarImage\n            src=\"https://github.com/maxleiter.png\"\n            alt=\"@maxleiter\"\n          />\n          <AvatarFallback>LR</AvatarFallback>\n        </Avatar>\n        <Avatar>\n          <AvatarImage\n            src=\"https://github.com/evilrabbit.png\"\n            alt=\"@evilrabbit\"\n          />\n          <AvatarFallback>ER</AvatarFallback>\n        </Avatar>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/avatar/registry/new-york-v4/examples/avatar-demo.tsx"
+    },
+    {
+      "path": "registry-collection/avatar/lib/nam-utils.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { clsx, type ClassValue } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport { createPortal } from \"react-dom\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n\ntype ImageProps = Omit<ComponentProps<\"img\">, \"src\"> & {\n  src?: string | { src: string };\n  fill?: boolean;\n  priority?: boolean;\n  preload?: boolean;\n  unoptimized?: boolean;\n  quality?: number;\n};\n\n// Plain <img> with the next/image props these components pass.\nexport function PreviewImage({\n  src,\n  fill,\n  style,\n  priority,\n  preload,\n  unoptimized: _unoptimized,\n  quality: _quality,\n  alt = \"\",\n  ...props\n}: ImageProps) {\n  return (\n    <img\n      {...props}\n      alt={alt}\n      src={typeof src === \"object\" ? src.src : src}\n      loading={priority || preload ? \"eager\" : (props.loading ?? \"lazy\")}\n      style={\n        fill\n          ? { position: \"absolute\", inset: 0, width: \"100%\", height: \"100%\", ...style }\n          : style\n      }\n    />\n  );\n}\n\nexport function PreviewLink(props: ComponentProps<\"a\">) {\n  return <a {...props} />;\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/avatar/lib/nam-utils.tsx"
+    },
+    {
+      "path": "registry-collection/avatar/registry/new-york-v4/ui/avatar.tsx",
+      "content": "// @ts-nocheck\n\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"../../../lib/nam-utils\"\nimport { Avatar as AvatarPrimitive } from \"radix-ui\"\n\nfunction Avatar({\n  className,\n  size = \"default\",\n  ...props\n}: React.ComponentProps<typeof AvatarPrimitive.Root> & {\n  size?: \"default\" | \"sm\" | \"lg\"\n}) {\n  return (\n    <AvatarPrimitive.Root\n      data-slot=\"avatar\"\n      data-size={size}\n      className={cn(\n        \"group/avatar relative flex size-8 shrink-0 overflow-hidden rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-6\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction AvatarImage({\n  className,\n  ...props\n}: React.ComponentProps<typeof AvatarPrimitive.Image>) {\n  return (\n    <AvatarPrimitive.Image\n      data-slot=\"avatar-image\"\n      className={cn(\"aspect-square size-full\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction AvatarFallback({\n  className,\n  ...props\n}: React.ComponentProps<typeof AvatarPrimitive.Fallback>) {\n  return (\n    <AvatarPrimitive.Fallback\n      data-slot=\"avatar-fallback\"\n      className={cn(\n        \"flex size-full items-center justify-center rounded-full bg-muted text-sm text-muted-foreground group-data-[size=sm]/avatar:text-xs\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction AvatarBadge({ className, ...props }: React.ComponentProps<\"span\">) {\n  return (\n    <span\n      data-slot=\"avatar-badge\"\n      className={cn(\n        \"absolute right-0 bottom-0 z-10 inline-flex items-center justify-center rounded-full bg-primary text-primary-foreground ring-2 ring-background select-none\",\n        \"group-data-[size=sm]/avatar:size-2 group-data-[size=sm]/avatar:[&>svg]:hidden\",\n        \"group-data-[size=default]/avatar:size-2.5 group-data-[size=default]/avatar:[&>svg]:size-2\",\n        \"group-data-[size=lg]/avatar:size-3 group-data-[size=lg]/avatar:[&>svg]:size-2\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction AvatarGroup({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"avatar-group\"\n      className={cn(\n        \"group/avatar-group flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction AvatarGroupCount({\n  className,\n  ...props\n}: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"avatar-group-count\"\n      className={cn(\n        \"relative flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-sm text-muted-foreground ring-2 ring-background group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=sm]/avatar-group:size-6 [&>svg]:size-4 group-has-data-[size=lg]/avatar-group:[&>svg]:size-5 group-has-data-[size=sm]/avatar-group:[&>svg]:size-3\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport {\n  Avatar,\n  AvatarImage,\n  AvatarFallback,\n  AvatarBadge,\n  AvatarGroup,\n  AvatarGroupCount,\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/avatar/registry/new-york-v4/ui/avatar.tsx"
+    },
+    {
+      "path": "registry-collection/avatar/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/core/\n\nMIT License\n\nCopyright (c) 2023 shadcn\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/avatar/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

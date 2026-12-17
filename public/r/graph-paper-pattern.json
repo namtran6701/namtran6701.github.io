@@ -1,0 +1,49 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "graph-paper-pattern",
+  "title": "Graph Paper",
+  "description": "Graph Paper, Pattern backgrounds.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/graph-paper-pattern/entries/graph-paper-pattern.tsx",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/graph-paper-pattern\";\n",
+      "type": "registry:component",
+      "target": "components/nam/graph-paper-pattern/entries/graph-paper-pattern.tsx"
+    },
+    {
+      "path": "registry-collection/graph-paper-pattern/demo/graph-paper-pattern.tsx",
+      "content": "// @ts-nocheck\nimport { GraphPaperPattern } from \"../components/background-pattern/graph-paper-pattern\";\nexport default function Demo() { return (<GraphPaperPattern className=\"flex h-full min-h-96 w-full items-center justify-center md:min-h-120\">\n        <p className=\"font-serif text-2xl text-neutral-900\">Your content</p>\n      </GraphPaperPattern>); }\n",
+      "type": "registry:component",
+      "target": "components/nam/graph-paper-pattern/demo/graph-paper-pattern.tsx"
+    },
+    {
+      "path": "registry-collection/graph-paper-pattern/components/background-pattern/graph-paper-pattern.tsx",
+      "content": "// @ts-nocheck\nimport { forwardRef, type HTMLAttributes, type ReactNode } from \"react\";\n\nimport { cn } from \"../../lib/cn\";\n\nexport interface GraphPaperPatternProps extends HTMLAttributes<HTMLDivElement> {\n  children?: ReactNode;\n}\n\nconst GraphPaperPattern = forwardRef<HTMLDivElement, GraphPaperPatternProps>(\n  ({ children, className, ...props }, ref) => {\n    return (\n      <div\n        ref={ref}\n        data-slot=\"graph-paper-pattern\"\n        className={cn(\n          \"relative isolate overflow-hidden bg-white [background-image:linear-gradient(to_right,rgba(0,0,0,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.05)_1px,transparent_1px)] [background-size:20px_20px]\",\n          className,\n        )}\n        {...props}\n      >\n        {children}\n      </div>\n    );\n  },\n);\n\nGraphPaperPattern.displayName = \"GraphPaperPattern\";\n\nexport { GraphPaperPattern };\n",
+      "type": "registry:component",
+      "target": "components/nam/graph-paper-pattern/components/background-pattern/graph-paper-pattern.tsx"
+    },
+    {
+      "path": "registry-collection/graph-paper-pattern/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/graph-paper-pattern/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/graph-paper-pattern/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/graph-paper-pattern/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "data"
+  ],
+  "type": "registry:component"
+}

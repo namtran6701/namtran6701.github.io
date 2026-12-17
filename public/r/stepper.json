@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stepper",
+  "title": "Stepper",
+  "description": "Stepper, Components.",
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/workflow-stepper.json"
+  ],
+  "categories": [
+    "forms"
+  ],
+  "type": "registry:component"
+}

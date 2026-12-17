@@ -1,0 +1,49 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "laptop",
+  "title": "Apple Macbook",
+  "description": "Apple Macbook, Mockups.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/laptop/entries/laptop.tsx",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/laptop\";\n",
+      "type": "registry:component",
+      "target": "components/nam/laptop/entries/laptop.tsx"
+    },
+    {
+      "path": "registry-collection/laptop/demo/laptop.tsx",
+      "content": "// @ts-nocheck\nimport { LaptopMockupCard } from \"../components/mockups/laptop-mockup-card\";\nexport default function Demo() { return (<LaptopMockupCard />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/laptop/demo/laptop.tsx"
+    },
+    {
+      "path": "registry-collection/laptop/components/mockups/laptop-mockup-card.tsx",
+      "content": "// @ts-nocheck\nimport {\n  forwardRef,\n  type ComponentPropsWithoutRef,\n  type ReactNode,\n} from \"react\";\n\nimport { cn } from \"../../lib/cn\";\n\nconst laptopFrameVariants = {\n  gray: {\n    border: \"border-neutral-300\",\n    base: \"bg-linear-to-b from-neutral-300 to-neutral-400\",\n    notch: \"bg-neutral-500\",\n  },\n  titanium: {\n    border: \"border-[#7a7671]\",\n    base: \"bg-linear-to-b from-[#8a8580] to-[#6a6560]\",\n    notch: \"bg-[#5c5854]\",\n  },\n  white: {\n    border: \"border-neutral-200\",\n    base: \"bg-linear-to-b from-neutral-100 to-neutral-300\",\n    notch: \"bg-neutral-400\",\n  },\n  purple: {\n    border: \"border-[#5a515f]\",\n    base: \"bg-linear-to-b from-[#5a515f] to-[#403948]\",\n    notch: \"bg-[#332d3a]\",\n  },\n  orange: {\n    border: \"border-[#c97f52]\",\n    base: \"bg-linear-to-b from-[#dc9268] to-[#c26f45]\",\n    notch: \"bg-[#a85e39]\",\n  },\n  cherry: {\n    border: \"border-[#c48a98]\",\n    base: \"bg-linear-to-b from-[#daa8b5] to-[#c48a98]\",\n    notch: \"bg-[#b57987]\",\n  },\n  midnight: {\n    border: \"border-[#26262c]\",\n    base: \"bg-linear-to-b from-[#34343c] to-[#1c1c22]\",\n    notch: \"bg-[#131318]\",\n  },\n  starlight: {\n    border: \"border-[#d8cdb8]\",\n    base: \"bg-linear-to-b from-[#f0e6d4] to-[#dcd0b8]\",\n    notch: \"bg-[#c9bc9e]\",\n  },\n  skyBlue: {\n    border: \"border-[#a9c4d8]\",\n    base: \"bg-linear-to-b from-[#c3dbe8] to-[#9fc0d4]\",\n    notch: \"bg-[#87abc2]\",\n  },\n  gold: {\n    border: \"border-[#c9a13b]\",\n    base: \"bg-linear-to-b from-[#e8c563] to-[#d4a93f]\",\n    notch: \"bg-[#b8902e]\",\n  },\n} as const;\n\nexport type LaptopFrameVariant = keyof typeof laptopFrameVariants;\n\ntype LaptopMockupCardProps = Readonly<\n  ComponentPropsWithoutRef<\"div\"> & {\n    variant?: LaptopFrameVariant;\n    children?: ReactNode;\n  }\n>;\n\nexport const LaptopMockupCard = forwardRef<\n  HTMLDivElement,\n  LaptopMockupCardProps\n>(({ className, children, variant = \"gray\", ...props }, ref) => {\n  const frame = laptopFrameVariants[variant];\n\n  return (\n    <div\n      ref={ref}\n      data-slot=\"laptop-mockup-card\"\n      data-variant={variant}\n      className={cn(\"flex flex-col items-center font-sans\", className)}\n      {...props}\n    >\n      <div\n        className={cn(\n          \"w-70 overflow-hidden rounded-t-xl border-2 border-b-0 shadow-xl md:w-[384px]\",\n          frame.border,\n        )}\n      >\n        <div className=\"bg-neutral-800 p-1.5 pb-0\">\n          <div className=\"relative h-46 overflow-hidden rounded-t-sm bg-neutral-900 md:h-63\">\n            <div className=\"relative size-full overflow-hidden rounded-t-sm\">\n              {children}\n            </div>\n          </div>\n        </div>\n      </div>\n\n      <div\n        className={cn(\n          \"relative h-2.5 w-78.75 rounded-b-xl md:h-3 md:w-108\",\n          frame.base,\n        )}\n      >\n        <div\n          className={cn(\n            \"absolute top-0 left-1/2 h-1 w-14 -translate-x-1/2 rounded-b-md md:w-16\",\n            frame.notch,\n          )}\n          aria-hidden=\"true\"\n        />\n      </div>\n    </div>\n  );\n});\n\nLaptopMockupCard.displayName = \"LaptopMockupCard\";\n",
+      "type": "registry:component",
+      "target": "components/nam/laptop/components/mockups/laptop-mockup-card.tsx"
+    },
+    {
+      "path": "registry-collection/laptop/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/laptop/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/laptop/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/laptop/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

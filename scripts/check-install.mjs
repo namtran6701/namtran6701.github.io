@@ -1,6 +1,6 @@
 // Install the built registry into a blank strict TypeScript app, then typecheck
-// and build it. The shadcn CLI installs every main component and one design per
-// collection pack; the rest are written from the same JSON, since adding all of
+// and build it. The shadcn CLI installs everything in registry.json and one
+// design per library pack; the rest are written from the same JSON, since adding all of
 // them through the CLI takes most of an hour.
 // Usage: node scripts/check-install.mjs [app-dir]
 import { execFileSync, spawn } from "node:child_process";
@@ -128,7 +128,7 @@ const samples = [
 ];
 const urls = [
   ...main.map((item) => `${local}/${item.name}.json`),
-  ...samples.map((slug) => `${local}/collection/${slug}.json`),
+  ...samples.map((slug) => `${local}/${slug}.json`),
 ];
 const code = await new Promise((resolve) =>
   spawn(
@@ -141,7 +141,7 @@ server.close();
 if (code) throw new Error(`shadcn add exited with ${code}`);
 
 const missing = samples.filter((slug) =>
-  readJson(path.join(registry, "collection", `${slug}.json`)).files?.some(
+  readJson(path.join(registry, `${slug}.json`)).files?.some(
     (file) => !fs.existsSync(path.join(app, "src", file.target)),
   ),
 );
@@ -150,7 +150,7 @@ if (missing.length) throw new Error(`Not installed: ${missing.join(", ")}`);
 const packages = new Set();
 const entries = [];
 for (const { slug } of catalog) {
-  const item = readJson(path.join(registry, "collection", `${slug}.json`));
+  const item = readJson(path.join(registry, `${slug}.json`));
   item.dependencies?.forEach((name) => packages.add(name));
   for (const file of item.files ?? []) {
     if (file.target.includes("/entries/")) entries.push(file.target);
@@ -176,6 +176,4 @@ write(
 );
 run("npx", ["tsc"]);
 run("npx", ["vite", "build", "--logLevel", "warn"]);
-console.log(
-  `Installed ${main.length} main items and ${catalog.length} collection designs.`,
-);
+console.log(`Installed ${main.length + catalog.length} items.`);

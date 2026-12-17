@@ -1,0 +1,49 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dot-grid-pattern",
+  "title": "Dot Grid",
+  "description": "Dot Grid, Pattern backgrounds.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/dot-grid-pattern/entries/dot-grid-pattern.tsx",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/dot-grid-pattern\";\n",
+      "type": "registry:component",
+      "target": "components/nam/dot-grid-pattern/entries/dot-grid-pattern.tsx"
+    },
+    {
+      "path": "registry-collection/dot-grid-pattern/demo/dot-grid-pattern.tsx",
+      "content": "// @ts-nocheck\nimport { DotGridPattern } from \"../components/background-pattern/dot-grid-pattern\";\nexport default function Demo() { return (<DotGridPattern className=\"flex h-full min-h-96 w-full items-center justify-center md:min-h-120\">\n        <p className=\"font-serif text-2xl text-neutral-900\">Your content</p>\n      </DotGridPattern>); }\n",
+      "type": "registry:component",
+      "target": "components/nam/dot-grid-pattern/demo/dot-grid-pattern.tsx"
+    },
+    {
+      "path": "registry-collection/dot-grid-pattern/components/background-pattern/dot-grid-pattern.tsx",
+      "content": "// @ts-nocheck\nimport { forwardRef, type HTMLAttributes, type ReactNode } from \"react\";\n\nimport { cn } from \"../../lib/cn\";\n\nexport interface DotGridPatternProps extends HTMLAttributes<HTMLDivElement> {\n  children?: ReactNode;\n}\n\nconst DotGridPattern = forwardRef<HTMLDivElement, DotGridPatternProps>(\n  ({ children, className, ...props }, ref) => {\n    return (\n      <div\n        ref={ref}\n        data-slot=\"dot-grid-pattern\"\n        className={cn(\n          \"relative isolate overflow-hidden bg-neutral-50 [background-image:radial-gradient(circle,#e8e8e8_1px,transparent_1px)] [background-size:12px_12px]\",\n          className,\n        )}\n        {...props}\n      >\n        {children}\n      </div>\n    );\n  },\n);\n\nDotGridPattern.displayName = \"DotGridPattern\";\n\nexport { DotGridPattern };\n",
+      "type": "registry:component",
+      "target": "components/nam/dot-grid-pattern/components/background-pattern/dot-grid-pattern.tsx"
+    },
+    {
+      "path": "registry-collection/dot-grid-pattern/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/dot-grid-pattern/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/dot-grid-pattern/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/dot-grid-pattern/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

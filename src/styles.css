@@ -408,8 +408,10 @@ dialog::backdrop {
   border: 1px solid var(--separator);
   border-radius: 12px;
 }
-.source-panel + .source-panel {
-  margin-top: 12px;
+.source-path {
+  margin: 16px 0 8px;
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
 }
 
 .source-panel pre {
@@ -1601,23 +1603,9 @@ dialog::-webkit-scrollbar-track,
   opacity: 0.5;
 }
 
-.collection-dialog {
+.detail-dialog {
   width: min(calc(100% - 24px), 1000px);
   max-width: none;
-}
-
-.collection-preview-bar {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.collection-preview-bar {
-  justify-content: space-between;
-  margin: 16px 0 8px;
-  color: var(--secondary-label);
-  font-size: 0.875rem;
 }
 
 .collection-demo {

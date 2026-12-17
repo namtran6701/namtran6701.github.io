@@ -1,0 +1,56 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ride-pickup",
+  "title": "Ride Pickup",
+  "description": "Ride Pickup, Widgets.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.45.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/ride-pickup/entries/ride-pickup.tsx",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/ride-pickup\";\n",
+      "type": "registry:component",
+      "target": "components/nam/ride-pickup/entries/ride-pickup.tsx"
+    },
+    {
+      "path": "registry-collection/ride-pickup/demo/ride-pickup.tsx",
+      "content": "// @ts-nocheck\nimport { RidePickupWidget } from \"../components/widgets/ride-pickup-widget\";\nexport default function Demo() { return (<RidePickupWidget />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/ride-pickup/demo/ride-pickup.tsx"
+    },
+    {
+      "path": "registry-collection/ride-pickup/lib/nam-utils.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { clsx, type ClassValue } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport { createPortal } from \"react-dom\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n\ntype ImageProps = Omit<ComponentProps<\"img\">, \"src\"> & {\n  src?: string | { src: string };\n  fill?: boolean;\n  priority?: boolean;\n  preload?: boolean;\n  unoptimized?: boolean;\n  quality?: number;\n};\n\n// Plain <img> with the next/image props these components pass.\nexport function PreviewImage({\n  src,\n  fill,\n  style,\n  priority,\n  preload,\n  unoptimized: _unoptimized,\n  quality: _quality,\n  alt = \"\",\n  ...props\n}: ImageProps) {\n  return (\n    <img\n      {...props}\n      alt={alt}\n      src={typeof src === \"object\" ? src.src : src}\n      loading={priority || preload ? \"eager\" : (props.loading ?? \"lazy\")}\n      style={\n        fill\n          ? { position: \"absolute\", inset: 0, width: \"100%\", height: \"100%\", ...style }\n          : style\n      }\n    />\n  );\n}\n\nexport function PreviewLink(props: ComponentProps<\"a\">) {\n  return <a {...props} />;\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/ride-pickup/lib/nam-utils.tsx"
+    },
+    {
+      "path": "registry-collection/ride-pickup/components/widgets/ride-pickup-widget.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport { forwardRef, type ComponentPropsWithoutRef } from \"react\";\nimport { PreviewImage as Image } from \"../../lib/nam-utils\";\n\nimport { cn } from \"../../lib/cn\";\nimport { Car } from \"lucide-react\";\n\n// Ride-hailing pickup card — ETA, vehicle info, and driver photo.\nexport type RidePickupWidgetProps = Readonly<\n  {\n    eta?: string;\n    message?: string;\n    vehicle?: string;\n    image?: string;\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\n// Production-ready Ride Pickup component — styled with Tailwind CSS.\nexport const RidePickupWidget = forwardRef<\n  HTMLDivElement,\n  RidePickupWidgetProps\n>(\n  (\n    {\n      className,\n      eta = \"2 min\",\n      message = \"Meet at the pickup point\",\n      vehicle = \"Mercedes-Benz S00121\",\n      image = \"https://opensourceui.in/car.png\",\n      ...props\n    },\n    ref,\n  ) => (\n    <div\n      ref={ref}\n      data-slot=\"ride-pickup-widget\"\n      className={cn(\n        \"flex h-44 w-44 flex-col rounded-3xl border border-neutral-100 bg-white font-sans shadow-lg\",\n        className,\n      )}\n      {...props}\n    >\n      <div className=\"flex items-center justify-between px-4 pt-4\">\n        <span className=\"text-xs font-bold tracking-wide text-neutral-900\">\n          Uber\n        </span>\n        <span className=\"text-[10px] font-bold text-green-500\">{eta}</span>\n      </div>\n\n      <div className=\"relative mx-auto my-2 h-20 w-32\">\n        <Image\n          src={image}\n          alt={vehicle}\n          fill\n          className=\"object-contain\"\n          sizes=\"128px\"\n        />\n      </div>\n\n      <div className=\"mt-auto rounded-b-3xl bg-neutral-50 px-4 py-3\">\n        <p className=\"text-[11px] font-semibold text-neutral-900\">{message}</p>\n        <p className=\"flex items-center gap-1 text-[10px] text-neutral-500\">\n          <Car size={10} />\n          {vehicle}\n        </p>\n      </div>\n    </div>\n  ),\n);\n\nRidePickupWidget.displayName = \"RidePickupWidget\";\n",
+      "type": "registry:component",
+      "target": "components/nam/ride-pickup/components/widgets/ride-pickup-widget.tsx"
+    },
+    {
+      "path": "registry-collection/ride-pickup/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/ride-pickup/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/ride-pickup/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/ride-pickup/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

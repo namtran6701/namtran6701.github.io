@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "flight-boarding",
+  "title": "Flight Boarding",
+  "description": "Flight Boarding, Travel.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.45.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/flight-boarding/entries/flight-boarding.tsx",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/flight-boarding\";\n",
+      "type": "registry:component",
+      "target": "components/nam/flight-boarding/entries/flight-boarding.tsx"
+    },
+    {
+      "path": "registry-collection/flight-boarding/demo/flight-boarding.tsx",
+      "content": "// @ts-nocheck\nimport { FlightBoardingCard } from \"../components/travel/flight-boarding-card\";\nexport default function Demo() { return (<FlightBoardingCard />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/flight-boarding/demo/flight-boarding.tsx"
+    },
+    {
+      "path": "registry-collection/flight-boarding/components/travel/flight-boarding-card.tsx",
+      "content": "// @ts-nocheck\nimport { forwardRef, type ComponentPropsWithoutRef } from \"react\";\n\nimport { cn } from \"../../lib/cn\";\n\nimport { PlaneTakeoff } from \"lucide-react\";\n\nexport type FlightBoardingCardProps = Readonly<\n  {\n    flightNumber?: string;\n    status?: string;\n    departureCode?: string;\n    departureCity?: string;\n    arrivalCode?: string;\n    arrivalCity?: string;\n    duration?: string;\n    seat?: string;\n    gate?: string;\n    boardingTime?: string;\n    passengerName?: string;\n    terminal?: string;\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\n// Production-ready Flight Boarding component — styled with Tailwind CSS.\nexport const FlightBoardingCard = forwardRef<\n  HTMLDivElement,\n  FlightBoardingCardProps\n>(\n  (\n    {\n      className,\n      flightNumber = \"AI 2847\",\n      status = \"On Time\",\n      departureCode = \"CCU\",\n      departureCity = \"Kolkata\",\n      arrivalCode = \"DEL\",\n      arrivalCity = \"Delhi\",\n      duration = \"2h 15m\",\n      seat = \"14A\",\n      gate = \"B12\",\n      boardingTime = \"14:00\",\n      passengerName = \"Bidyut Kundu\",\n      terminal = \"T2\",\n      ...props\n    },\n    ref,\n  ) => (\n    <div\n      ref={ref}\n      data-slot=\"flight-boarding-card\"\n      className={cn(\"w-96 overflow-visible\", className)}\n      {...props}\n    >\n      <div\n        data-slot=\"flight-boarding-card-container\"\n        className=\"relative overflow-hidden rounded-3xl border border-neutral-100 bg-white shadow-lg\"\n      >\n        {/* Ticket Divider */}\n        <div\n          data-slot=\"flight-boarding-card-divider\"\n          className=\"absolute top-0 bottom-0 left-20 border-l border-dashed border-neutral-200\"\n        />\n\n        <div\n          data-slot=\"flight-boarding-card-layout\"\n          className=\"grid grid-cols-[80px_1fr]\"\n        >\n          {/* Scan Area */}\n          <div\n            data-slot=\"flight-boarding-card-scan\"\n            className=\"flex flex-col items-center justify-center gap-2 px-8\"\n          >\n            <span className=\"text-[9px] tracking-[0.25em] text-neutral-400 uppercase\">\n              Scan\n            </span>\n          </div>\n\n          {/* Main Content */}\n          <div data-slot=\"flight-boarding-card-content\" className=\"p-4\">\n            <div\n              data-slot=\"flight-boarding-card-header\"\n              className=\"flex items-center justify-between\"\n            >\n              <div>\n                <p className=\"text-[10px] tracking-[0.2em] text-neutral-400 uppercase\">\n                  Flight\n                </p>\n\n                <p className=\"mt-1 text-sm font-semibold text-neutral-900\">\n                  {flightNumber}\n                </p>\n              </div>\n\n              <span className=\"rounded-full bg-emerald-50 px-2 py-1 text-[9px] font-medium text-emerald-600\">\n                {status}\n              </span>\n            </div>\n\n            {/* Route */}\n            <div\n              data-slot=\"flight-boarding-card-route\"\n              className=\"mt-4 flex items-center justify-between\"\n            >\n              <div>\n                <h2 className=\"text-2xl font-semibold tracking-tight text-neutral-950\">\n                  {departureCode}\n                </h2>\n\n                <p className=\"text-[10px] text-neutral-400\">{departureCity}</p>\n              </div>\n\n              <div className=\"mx-2 flex flex-1 flex-col items-center\">\n                <div className=\"relative w-full\">\n                  <div className=\"border-t border-dashed border-neutral-300\" />\n\n                  <div className=\"absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white px-1.5\">\n                    <PlaneTakeoff size={11} className=\"text-neutral-500\" />\n                  </div>\n                </div>\n\n                <span className=\"mt-1.5 text-[9px] text-neutral-500\">\n                  {duration}\n                </span>\n              </div>\n\n              <div className=\"text-right\">\n                <h2 className=\"text-2xl font-semibold tracking-tight text-neutral-950\">\n                  {arrivalCode}\n                </h2>\n\n                <p className=\"text-[10px] text-neutral-400\">{arrivalCity}</p>\n              </div>\n            </div>\n\n            {/* Flight Details */}\n            <div\n              data-slot=\"flight-boarding-card-details\"\n              className=\"mt-4 flex flex-wrap gap-1.5\"\n            >\n              <span className=\"rounded-full bg-neutral-100 px-2.5 py-1 text-[10px] text-neutral-700\">\n                Seat {seat}\n              </span>\n\n              <span className=\"rounded-full bg-neutral-100 px-2.5 py-1 text-[10px] text-neutral-700\">\n                Gate {gate}\n              </span>\n\n              <span className=\"rounded-full bg-neutral-100 px-2.5 py-1 text-[10px] text-neutral-700\">\n                {boardingTime}\n              </span>\n            </div>\n\n            {/* Passenger */}\n            <div\n              data-slot=\"flight-boarding-card-footer\"\n              className=\"mt-3 flex items-center justify-between border-t border-neutral-100 pt-3\"\n            >\n              <div>\n                <p className=\"text-[10px] text-neutral-400\">Passenger</p>\n\n                <p className=\"mt-1 text-sm font-medium text-neutral-900\">\n                  {passengerName}\n                </p>\n              </div>\n\n              <span className=\"rounded-full bg-neutral-100 px-2.5 py-1 text-[10px] text-neutral-600\">\n                {terminal}\n              </span>\n            </div>\n          </div>\n        </div>\n      </div>\n    </div>\n  ),\n);\n\nFlightBoardingCard.displayName = \"FlightBoardingCard\";\n",
+      "type": "registry:component",
+      "target": "components/nam/flight-boarding/components/travel/flight-boarding-card.tsx"
+    },
+    {
+      "path": "registry-collection/flight-boarding/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/flight-boarding/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/flight-boarding/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/flight-boarding/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

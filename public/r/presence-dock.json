@@ -1,0 +1,49 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "presence-dock",
+  "title": "Presence Dock",
+  "description": "Presence Dock, Docks.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/presence-dock/entries/presence-dock.tsx",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/presence-dock\";\n",
+      "type": "registry:component",
+      "target": "components/nam/presence-dock/entries/presence-dock.tsx"
+    },
+    {
+      "path": "registry-collection/presence-dock/demo/presence-dock.tsx",
+      "content": "// @ts-nocheck\nimport { PresenceDock } from \"../components/docks/presence-dock\";\nexport default function Demo() { return (<PresenceDock />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/presence-dock/demo/presence-dock.tsx"
+    },
+    {
+      "path": "registry-collection/presence-dock/components/docks/presence-dock.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport { forwardRef, useState, type ComponentPropsWithoutRef } from \"react\";\n\nimport { cn } from \"../../lib/cn\";\n\nexport type PresenceDockPerson = Readonly<{\n  id: string;\n  name: string;\n  initials?: string;\n  tone?: \"rose\" | \"sky\" | \"amber\" | \"emerald\" | \"neutral\";\n  online?: boolean;\n}>;\n\nexport type PresenceDockProps = Readonly<\n  {\n    people?: readonly PresenceDockPerson[];\n    maxVisible?: number;\n    defaultOpen?: boolean;\n    label?: string;\n    onSelect?: (id: string) => void;\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\nconst DEFAULT_PEOPLE: readonly PresenceDockPerson[] = [\n  { id: \"ava\", name: \"Ava Patel\", initials: \"AP\", tone: \"rose\", online: true },\n  { id: \"noah\", name: \"Noah Kim\", initials: \"NK\", tone: \"sky\", online: true },\n  {\n    id: \"mia\",\n    name: \"Mia Johnson\",\n    initials: \"MJ\",\n    tone: \"amber\",\n    online: false,\n  },\n  {\n    id: \"leo\",\n    name: \"Leo Chen\",\n    initials: \"LC\",\n    tone: \"emerald\",\n    online: true,\n  },\n];\n\nfunction avatarTone(tone: PresenceDockPerson[\"tone\"]) {\n  switch (tone) {\n    case \"rose\":\n      return \"bg-rose-400 text-white\";\n    case \"sky\":\n      return \"bg-sky-400 text-white\";\n    case \"amber\":\n      return \"bg-amber-400 text-neutral-900\";\n    case \"emerald\":\n      return \"bg-emerald-400 text-neutral-900\";\n    default:\n      return \"bg-neutral-800 text-white\";\n  }\n}\n\nfunction getInitials(person: PresenceDockPerson) {\n  if (person.initials) return person.initials;\n  return person.name\n    .split(\" \")\n    .filter(Boolean)\n    .slice(0, 2)\n    .map((part) => part[0]?.toUpperCase() ?? \"\")\n    .join(\"\");\n}\n\n// Presence dock — collaborator stack in MacDock frosted shell.\nexport const PresenceDock = forwardRef<HTMLDivElement, PresenceDockProps>(\n  (\n    {\n      className,\n      people = DEFAULT_PEOPLE,\n      maxVisible = 3,\n      defaultOpen = false,\n      label,\n      onSelect,\n      ...props\n    },\n    ref,\n  ) => {\n    const [open, setOpen] = useState(defaultOpen);\n    const visible = people.slice(0, maxVisible);\n    const overflow = Math.max(0, people.length - maxVisible);\n    const onlineCount = people.filter((person) => person.online).length;\n\n    return (\n      <div\n        ref={ref}\n        data-slot=\"presence-dock\"\n        className={cn(\"relative inline-flex font-sans\", className)}\n        {...props}\n      >\n        <button\n          type=\"button\"\n          aria-expanded={open}\n          aria-label={label ?? `${onlineCount} people online`}\n          onClick={() => setOpen((value) => !value)}\n          className=\"ease-smooth relative flex h-[3.75rem] items-center rounded-full border border-neutral-50 bg-white/50 px-2.5 py-2 shadow-xl shadow-black/10 backdrop-blur-md transition-transform duration-300 will-change-transform hover:scale-[1.02]\"\n        >\n          <span className=\"flex items-center\">\n            {visible.map((person, index) => (\n              <span\n                key={person.id}\n                className={cn(\n                  \"relative flex size-11 items-center justify-center rounded-full border-2 border-white text-[11px] font-semibold shadow-xs\",\n                  avatarTone(person.tone),\n                  index > 0 && \"-ml-2.5\",\n                  index === 0 && \"z-30\",\n                  index === 1 && \"z-20\",\n                  index === 2 && \"z-10\",\n                )}\n              >\n                {getInitials(person)}\n                {person.online ? (\n                  <span className=\"absolute right-0 bottom-0 size-2.5 rounded-full border-2 border-white bg-emerald-400\" />\n                ) : null}\n              </span>\n            ))}\n            {overflow > 0 ? (\n              <span className=\"-ml-2.5 flex size-11 items-center justify-center rounded-full border-2 border-white bg-neutral-900 text-[11px] font-semibold text-white\">\n                +{overflow}\n              </span>\n            ) : null}\n          </span>\n          <span className=\"ml-2.5 text-xs font-medium text-neutral-600\">\n            {onlineCount} live\n          </span>\n        </button>\n\n        <ul\n          className={cn(\n            \"ease-smooth absolute top-[calc(100%+0.5rem)] left-0 z-20 w-full origin-top overflow-hidden rounded-2xl border border-neutral-50 bg-white/90 p-2 shadow-xl shadow-black/10 backdrop-blur-md transition-[opacity,transform] duration-200\",\n            open\n              ? \"pointer-events-auto scale-100 opacity-100\"\n              : \"pointer-events-none scale-95 opacity-0\",\n          )}\n        >\n          {people.map((person) => (\n            <li key={person.id}>\n              <button\n                type=\"button\"\n                onClick={() => onSelect?.(person.id)}\n                className=\"ease-smooth flex w-full items-center gap-2.5 rounded-lg px-2 py-2 text-left transition-colors duration-150 hover:bg-neutral-50\"\n              >\n                <span\n                  className={cn(\n                    \"relative flex size-11 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold\",\n                    avatarTone(person.tone),\n                  )}\n                >\n                  {getInitials(person)}\n                  <span\n                    className={cn(\n                      \"absolute right-0 bottom-0 size-2.5 rounded-full border-2 border-white\",\n                      person.online ? \"bg-emerald-400\" : \"bg-neutral-300\",\n                    )}\n                  />\n                </span>\n                <span className=\"min-w-0 flex-1\">\n                  <span className=\"block truncate text-sm font-medium text-neutral-900\">\n                    {person.name}\n                  </span>\n                  <span className=\"text-xs text-neutral-500\">\n                    {person.online ? \"Active now\" : \"Away\"}\n                  </span>\n                </span>\n              </button>\n            </li>\n          ))}\n        </ul>\n      </div>\n    );\n  },\n);\n\nPresenceDock.displayName = \"PresenceDock\";\n",
+      "type": "registry:component",
+      "target": "components/nam/presence-dock/components/docks/presence-dock.tsx"
+    },
+    {
+      "path": "registry-collection/presence-dock/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/presence-dock/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/presence-dock/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/presence-dock/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "navigation"
+  ],
+  "type": "registry:component"
+}

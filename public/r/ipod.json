@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ipod",
+  "title": "Apple iPod",
+  "description": "Apple iPod, Mockups.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.45.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/ipod/entries/ipod.tsx",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/ipod\";\n",
+      "type": "registry:component",
+      "target": "components/nam/ipod/entries/ipod.tsx"
+    },
+    {
+      "path": "registry-collection/ipod/demo/ipod.tsx",
+      "content": "// @ts-nocheck\nimport { IpodMockupCard } from \"../components/mockups/apple-ipod-mockup-card\";\nexport default function Demo() { return (<IpodMockupCard variant=\"silver\" />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/ipod/demo/ipod.tsx"
+    },
+    {
+      "path": "registry-collection/ipod/components/mockups/apple-ipod-mockup-card.tsx",
+      "content": "// @ts-nocheck\nimport {\n  forwardRef,\n  type ComponentPropsWithoutRef,\n  type ReactNode,\n} from \"react\";\nimport { FastForward, Pause, Play, Rewind } from \"lucide-react\";\n\nimport { cn } from \"../../lib/cn\";\n\nconst ipodFrameVariants = {\n  silver: {\n    body: \"border-neutral-200/80 bg-[#e8e8ec]\",\n    wheel: \"border-neutral-200/80 bg-[#efeff2]\",\n    wheelCenter: \"border-neutral-200/70 bg-[#f8f8fa]\",\n    label: \"text-neutral-500\",\n  },\n  black: {\n    body: \"border-neutral-700/50 bg-[#2a2a2e]\",\n    wheel: \"border-neutral-600/50 bg-[#3a3a3e]\",\n    wheelCenter: \"border-neutral-600/40 bg-[#4a4a4f]\",\n    label: \"text-neutral-400\",\n  },\n  white: {\n    body: \"border-neutral-200/80 bg-[#f2f2f6]\",\n    wheel: \"border-neutral-200/80 bg-[#fafafa]\",\n    wheelCenter: \"border-neutral-200/70 bg-white\",\n    label: \"text-neutral-500\",\n  },\n  pink: {\n    body: \"border-rose-200/60 bg-[#eec0cc]\",\n    wheel: \"border-rose-200/60 bg-[#f4d0da]\",\n    wheelCenter: \"border-rose-200/50 bg-[#fae8ee]\",\n    label: \"text-rose-700/70\",\n  },\n  blue: {\n    body: \"border-sky-200/60 bg-[#a8c8e8]\",\n    wheel: \"border-sky-200/60 bg-[#c0d8f0]\",\n    wheelCenter: \"border-sky-200/50 bg-[#d8e8f8]\",\n    label: \"text-sky-800/70\",\n  },\n  green: {\n    body: \"border-emerald-200/60 bg-[#a8d4a8]\",\n    wheel: \"border-emerald-200/60 bg-[#c0e0c0]\",\n    wheelCenter: \"border-emerald-200/50 bg-[#d8f0d8]\",\n    label: \"text-emerald-800/70\",\n  },\n  red: {\n    body: \"border-red-200/50 bg-[#e07070]\",\n    wheel: \"border-red-200/50 bg-[#e88888]\",\n    wheelCenter: \"border-red-200/40 bg-[#f0a0a0]\",\n    label: \"text-red-900/70\",\n  },\n} as const;\n\nexport type IpodFrameVariant = keyof typeof ipodFrameVariants;\n\nconst FRAME_RADIUS = \"1.35rem\";\nconst FRAME_PADDING = \"0.625rem\";\nconst SCREEN_RADIUS = `calc(${FRAME_RADIUS} - ${FRAME_PADDING})`;\n\ntype IpodMockupCardProps = Readonly<\n  ComponentPropsWithoutRef<\"div\"> & {\n    variant?: IpodFrameVariant;\n    children?: ReactNode;\n  }\n>;\n\nfunction ClickWheel({\n  frame,\n}: {\n  frame: (typeof ipodFrameVariants)[IpodFrameVariant];\n}) {\n  return (\n    <div\n      className={cn(\n        \"relative flex h-22 w-22 items-center justify-center rounded-full border\",\n        frame.wheel,\n      )}\n      aria-hidden=\"true\"\n    >\n      <span\n        className={cn(\n          \"absolute top-2 left-1/2 -translate-x-1/2 text-[6px] font-semibold tracking-wide uppercase\",\n          frame.label,\n        )}\n      >\n        Menu\n      </span>\n      <Rewind\n        size={10}\n        fill=\"currentColor\"\n        strokeWidth={0}\n        aria-hidden\n        className={cn(\n          \"absolute top-1/2 left-1.5 -translate-y-1/2\",\n          frame.label,\n        )}\n      />\n      <FastForward\n        size={10}\n        fill=\"currentColor\"\n        strokeWidth={0}\n        aria-hidden\n        className={cn(\n          \"absolute top-1/2 right-1.5 -translate-y-1/2\",\n          frame.label,\n        )}\n      />\n      <span\n        className={cn(\n          \"absolute bottom-1.5 left-1/2 flex -translate-x-1/2 items-center gap-px\",\n          frame.label,\n        )}\n      >\n        <Play size={8} fill=\"currentColor\" strokeWidth={0} aria-hidden />\n        <Pause size={8} fill=\"currentColor\" strokeWidth={0} aria-hidden />\n      </span>\n\n      <div\n        className={cn(\n          \"flex h-8 w-8 items-center justify-center rounded-full border\",\n          frame.wheelCenter,\n        )}\n      />\n    </div>\n  );\n}\n\nexport const IpodMockupCard = forwardRef<HTMLDivElement, IpodMockupCardProps>(\n  ({ className, children, variant = \"silver\", ...props }, ref) => {\n    const frame = ipodFrameVariants[variant];\n\n    return (\n      <div\n        ref={ref}\n        data-slot=\"ipod-mockup-card\"\n        data-variant={variant}\n        className={cn(\n          \"flex w-55 flex-col border p-2.5 pb-3.5 shadow-[0_8px_24px_rgba(0,0,0,0.07)]\",\n          frame.body,\n          className,\n        )}\n        style={{ borderRadius: FRAME_RADIUS }}\n        {...props}\n      >\n        <div\n          className=\"relative aspect-[1.32] w-full overflow-hidden bg-white shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)]\"\n          style={{ borderRadius: SCREEN_RADIUS }}\n        >\n          {children}\n        </div>\n\n        <div className=\"mt-3 flex justify-center\">\n          <ClickWheel frame={frame} />\n        </div>\n      </div>\n    );\n  },\n);\n\nIpodMockupCard.displayName = \"IpodMockupCard\";\n",
+      "type": "registry:component",
+      "target": "components/nam/ipod/components/mockups/apple-ipod-mockup-card.tsx"
+    },
+    {
+      "path": "registry-collection/ipod/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/ipod/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/ipod/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/ipod/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

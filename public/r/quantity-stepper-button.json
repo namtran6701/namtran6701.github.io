@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "quantity-stepper-button",
+  "title": "Quantity Stepper",
+  "description": "Quantity Stepper, Buttons.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.45.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/quantity-stepper-button/entries/quantity-stepper-button.tsx",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/quantity-stepper-button\";\n",
+      "type": "registry:component",
+      "target": "components/nam/quantity-stepper-button/entries/quantity-stepper-button.tsx"
+    },
+    {
+      "path": "registry-collection/quantity-stepper-button/demo/quantity-stepper-button.tsx",
+      "content": "// @ts-nocheck\nimport { QuantityStepperButton } from \"../components/buttons/quantity-stepper-button\";\nexport default function Demo() { return (<QuantityStepperButton />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/quantity-stepper-button/demo/quantity-stepper-button.tsx"
+    },
+    {
+      "path": "registry-collection/quantity-stepper-button/components/buttons/quantity-stepper-button.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport { forwardRef, useState, type ComponentPropsWithoutRef } from \"react\";\n\nimport { cn } from \"../../lib/cn\";\nimport { Minus, Plus } from \"lucide-react\";\n\nexport type QuantityStepperButtonProps = Readonly<\n  {\n    value?: number;\n    min?: number;\n    max?: number;\n    onChange?: (value: number) => void;\n  } & Omit<ComponentPropsWithoutRef<\"div\">, \"onChange\">\n>;\n\n// Quantity stepper — minus, count, plus in one inline control.\nexport const QuantityStepperButton = forwardRef<\n  HTMLDivElement,\n  QuantityStepperButtonProps\n>(\n  (\n    {\n      className,\n      value: defaultValue = 1,\n      min = 0,\n      max = 99,\n      onChange,\n      ...props\n    },\n    ref,\n  ) => {\n    const [value, setValue] = useState(defaultValue);\n\n    const update = (next: number) => {\n      const clamped = Math.min(max, Math.max(min, next));\n      setValue(clamped);\n      onChange?.(clamped);\n    };\n\n    // Raised key: layered drop shadows below, white bevel on top, shaded\n    // bottom edge. Pressing sinks it and flips the shadows inward.\n    const keyClass = cn(\n      \"group flex w-10 cursor-pointer items-center justify-center rounded-lg bg-neutral-50 text-neutral-600 transition-[box-shadow,color,transform,background-color] duration-200 ease-[cubic-bezier(0.32,0.72,0,1)]\",\n      \"shadow-[0_1px_1px_rgba(0,0,0,0.12),0_2px_3px_rgba(0,0,0,0.1),0_4px_8px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,0.55),inset_0_-2px_3px_rgba(0,0,0,0.1),inset_1px_0_1px_rgba(255,255,255,0.25),inset_-1px_0_1px_rgba(255,255,255,0.25)]\",\n      \"hover:text-neutral-900\",\n      \"active:bg-neutral-100 active:shadow-[0_1px_1px_rgba(0,0,0,0.06),inset_0_1px_1px_rgba(0,0,0,0.06),inset_0_2px_3px_rgba(0,0,0,0.03),inset_0_-2px_3px_rgba(0,0,0,0.05)]\",\n      \"disabled:cursor-default disabled:bg-transparent disabled:text-neutral-300 disabled:shadow-none\",\n    );\n\n    // Soft cast shadow under the glyph — 3D lift, no hard outline rim.\n    const iconClass = cn(\n      \"shrink-0 filter-[drop-shadow(0_1px_1px_rgba(0,0,0,0.22))_drop-shadow(0_2px_3px_rgba(0,0,0,0.12))]\",\n      \"group-disabled:filter-none\",\n    );\n\n    return (\n      <div\n        ref={ref}\n        data-slot=\"quantity-stepper-button\"\n        className={cn(\n          \"inline-flex h-11 items-stretch gap-1 rounded-xl bg-neutral-100 p-1 font-sans text-sm font-medium select-none\",\n          \"shadow-[inset_0_1px_2px_rgba(0,0,0,0.08),inset_0_2px_4px_rgba(0,0,0,0.05),inset_0_-2px_3px_rgba(0,0,0,0.06),0_1px_0_rgba(255,255,255,0.9)]\",\n          className,\n        )}\n        {...props}\n      >\n        <button\n          type=\"button\"\n          aria-label=\"Decrease quantity\"\n          disabled={value <= min}\n          onClick={() => update(value - 1)}\n          className={keyClass}\n        >\n          <Minus\n            size={15}\n            strokeWidth={2.5}\n            aria-hidden\n            className={iconClass}\n          />\n        </button>\n\n        <span\n          className=\"flex min-w-10 items-center justify-center px-2 text-neutral-900 tabular-nums [text-shadow:0_1px_0_rgba(255,255,255,0.8)]\"\n          aria-live=\"polite\"\n        >\n          {value}\n        </span>\n\n        <button\n          type=\"button\"\n          aria-label=\"Increase quantity\"\n          disabled={value >= max}\n          onClick={() => update(value + 1)}\n          className={keyClass}\n        >\n          <Plus size={15} strokeWidth={2.5} aria-hidden className={iconClass} />\n        </button>\n      </div>\n    );\n  },\n);\n\nQuantityStepperButton.displayName = \"QuantityStepperButton\";\n",
+      "type": "registry:component",
+      "target": "components/nam/quantity-stepper-button/components/buttons/quantity-stepper-button.tsx"
+    },
+    {
+      "path": "registry-collection/quantity-stepper-button/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/quantity-stepper-button/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/quantity-stepper-button/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/quantity-stepper-button/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "forms"
+  ],
+  "type": "registry:component"
+}

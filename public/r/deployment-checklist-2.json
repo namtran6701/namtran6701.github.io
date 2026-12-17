@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "deployment-checklist-2",
+  "title": "Deployment Checklist",
+  "description": "Deployment Checklist, Components.",
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/deployment-checklist.json"
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

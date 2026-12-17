@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ink-stamp-document",
+  "title": "Ink Stamp Document",
+  "description": "Ink Stamp Document, Files.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.45.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/ink-stamp-document/entries/ink-stamp-document.tsx",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/ink-stamp-document\";\n",
+      "type": "registry:component",
+      "target": "components/nam/ink-stamp-document/entries/ink-stamp-document.tsx"
+    },
+    {
+      "path": "registry-collection/ink-stamp-document/demo/ink-stamp-document.tsx",
+      "content": "// @ts-nocheck\nimport { InkStampDocumentCard } from \"../components/files/ink-stamp-document-card\";\nexport default function Demo() { return (<InkStampDocumentCard />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/ink-stamp-document/demo/ink-stamp-document.tsx"
+    },
+    {
+      "path": "registry-collection/ink-stamp-document/components/files/ink-stamp-document-card.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport { forwardRef, type ComponentPropsWithoutRef } from \"react\";\n\nimport { cn } from \"../../lib/cn\";\nimport { FileText } from \"lucide-react\";\n\nexport type InkStampDocumentCardProps = Readonly<\n  {\n    title?: string;\n    reference?: string;\n    submittedBy?: string;\n    submittedOn?: string;\n    stampLabel?: string;\n    status?: string;\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\nexport const InkStampDocumentCard = forwardRef<\n  HTMLDivElement,\n  InkStampDocumentCardProps\n>(\n  (\n    {\n      className,\n      title = \"Vendor Agreement\",\n      reference = \"DOC-2026-118\",\n      submittedBy = \"Northline Studio\",\n      submittedOn = \"12 Jun 2026\",\n      stampLabel = \"Approved\",\n      status = \"Signed & filed\",\n      ...props\n    },\n    ref,\n  ) => {\n    return (\n      <div\n        ref={ref}\n        data-slot=\"ink-stamp-document-card\"\n        className={cn(\n          \"relative w-80 overflow-hidden rounded-xl border border-neutral-200 bg-[#fffef9] p-5 font-sans shadow-sm\",\n          className,\n        )}\n        {...props}\n      >\n        <div className=\"flex items-start justify-between gap-3\">\n          <div className=\"min-w-0\">\n            <p className=\"font-mono text-[10px] tracking-[0.18em] text-neutral-400 uppercase\">\n              {reference}\n            </p>\n            <h3 className=\"mt-2 text-base font-semibold text-neutral-900\">\n              {title}\n            </h3>\n          </div>\n          <div className=\"flex size-9 shrink-0 items-center justify-center rounded-lg bg-neutral-100 text-neutral-500\">\n            <FileText size={16} aria-hidden />\n          </div>\n        </div>\n\n        <div className=\"mt-4 space-y-2 text-xs text-neutral-600\">\n          <p>\n            <span className=\"text-neutral-400\">Submitted by</span> ·{\" \"}\n            {submittedBy}\n          </p>\n          <p>\n            <span className=\"text-neutral-400\">Date</span> · {submittedOn}\n          </p>\n        </div>\n\n        <div className=\"mt-5 h-px bg-neutral-200\" />\n\n        <p className=\"mt-4 text-xs text-neutral-500\">{status}</p>\n\n        <div\n          data-layer=\"ink-stamp\"\n          className=\"pointer-events-none absolute right-4 bottom-4 -rotate-12 rounded-md border-2 border-rose-500 px-3 py-1.5 text-center\"\n          aria-hidden\n        >\n          <p className=\"text-[10px] font-bold tracking-[0.28em] text-rose-600 uppercase\">\n            {stampLabel}\n          </p>\n        </div>\n      </div>\n    );\n  },\n);\n\nInkStampDocumentCard.displayName = \"InkStampDocumentCard\";\n",
+      "type": "registry:component",
+      "target": "components/nam/ink-stamp-document/components/files/ink-stamp-document-card.tsx"
+    },
+    {
+      "path": "registry-collection/ink-stamp-document/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/ink-stamp-document/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/ink-stamp-document/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/ink-stamp-document/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

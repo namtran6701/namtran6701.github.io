@@ -1,0 +1,55 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "team-member-profile-grid",
+  "title": "Team Member Profile Grid",
+  "description": "Team Member Profile Grid, Profile.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/team-member-profile-grid/entries/team-member-profile-grid.tsx",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/team-member-profile-grid\";\n",
+      "type": "registry:component",
+      "target": "components/nam/team-member-profile-grid/entries/team-member-profile-grid.tsx"
+    },
+    {
+      "path": "registry-collection/team-member-profile-grid/demo/team-member-profile-grid.tsx",
+      "content": "// @ts-nocheck\nimport { TeamMemberProfileGrid } from \"../components/profile/team-member-profile-grid\";\nexport default function Demo() { return (<TeamMemberProfileGrid />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/team-member-profile-grid/demo/team-member-profile-grid.tsx"
+    },
+    {
+      "path": "registry-collection/team-member-profile-grid/lib/nam-utils.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { clsx, type ClassValue } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport { createPortal } from \"react-dom\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n\ntype ImageProps = Omit<ComponentProps<\"img\">, \"src\"> & {\n  src?: string | { src: string };\n  fill?: boolean;\n  priority?: boolean;\n  preload?: boolean;\n  unoptimized?: boolean;\n  quality?: number;\n};\n\n// Plain <img> with the next/image props these components pass.\nexport function PreviewImage({\n  src,\n  fill,\n  style,\n  priority,\n  preload,\n  unoptimized: _unoptimized,\n  quality: _quality,\n  alt = \"\",\n  ...props\n}: ImageProps) {\n  return (\n    <img\n      {...props}\n      alt={alt}\n      src={typeof src === \"object\" ? src.src : src}\n      loading={priority || preload ? \"eager\" : (props.loading ?? \"lazy\")}\n      style={\n        fill\n          ? { position: \"absolute\", inset: 0, width: \"100%\", height: \"100%\", ...style }\n          : style\n      }\n    />\n  );\n}\n\nexport function PreviewLink(props: ComponentProps<\"a\">) {\n  return <a {...props} />;\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/team-member-profile-grid/lib/nam-utils.tsx"
+    },
+    {
+      "path": "registry-collection/team-member-profile-grid/components/profile/team-member-profile-grid.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport { forwardRef, type ComponentPropsWithoutRef } from \"react\";\n\nimport { PreviewLink as Link } from \"../../lib/nam-utils\";\n\nimport { cn } from \"../../lib/cn\";\n\nexport type TeamMemberProfile = Readonly<{\n  id?: string;\n  name: string;\n  role: string;\n  bio: string;\n  image: string;\n  imageAlt?: string;\n  profileHref?: string;\n}>;\n\nexport type TeamMemberProfileGridProps = Readonly<\n  {\n    title?: string;\n    subtitle?: string;\n    members?: readonly TeamMemberProfile[];\n    profileLabel?: string;\n  } & ComponentPropsWithoutRef<\"section\">\n>;\n\nconst DEFAULT_MEMBERS: readonly TeamMemberProfile[] = [\n  {\n    id: \"bidyut-kundu\",\n    name: \"Bidyut Kundu\",\n    role: \"Founder & engineer\",\n    bio: \"Building open-source UI for developers who care about craft, speed, and copy-paste simplicity.\",\n    image: \"https://opensourceui.in/profile-picture.png\",\n    profileHref: \"#\",\n  },\n  {\n    id: \"team-placeholder-1\",\n    name: \"Team member\",\n    role: \"Role\",\n    bio: \"Add your next hire here when the team grows.\",\n    image: \"https://opensourceui.in/profile-picture.png\",\n    profileHref: \"#\",\n  },\n  {\n    id: \"team-placeholder-2\",\n    name: \"Team member\",\n    role: \"Role\",\n    bio: \"Swap this placeholder with a real profile.\",\n    image: \"https://opensourceui.in/profile-picture.png\",\n    profileHref: \"#\",\n  },\n];\n\nfunction MemberProfileLink({\n  href,\n  label,\n  className,\n}: Readonly<{\n  href: string;\n  label: string;\n  className?: string;\n}>) {\n  const linkClassName = cn(\n    \"text-xs font-medium text-neutral-900 underline-offset-4 transition-colors hover:underline\",\n    className,\n  );\n\n  if (!href || href === \"#\") {\n    return (\n      <button type=\"button\" className={linkClassName}>\n        {label}\n      </button>\n    );\n  }\n\n  return (\n    <Link href={href} className={linkClassName}>\n      {label}\n    </Link>\n  );\n}\n\n// Team member profile grid — equal-height cards with compact portraits for about pages.\nexport const TeamMemberProfileGrid = forwardRef<\n  HTMLElement,\n  TeamMemberProfileGridProps\n>(\n  (\n    {\n      className,\n      title = \"The team\",\n      subtitle = \"People behind the product\",\n      members = DEFAULT_MEMBERS,\n      profileLabel = \"View profile\",\n      ...props\n    },\n    ref,\n  ) => (\n    <section\n      ref={ref}\n      data-slot=\"team-member-profile-grid\"\n      className={cn(\"w-full max-w-4xl font-sans\", className)}\n      {...props}\n    >\n      <header className=\"mb-8 border-b border-neutral-200 pb-4\">\n        <p className=\"font-mono text-[10px] font-semibold tracking-[0.2em] text-neutral-500 uppercase\">\n          {subtitle}\n        </p>\n        <h2 className=\"mt-2 font-serif text-3xl leading-none tracking-tight text-neutral-950\">\n          {title}\n        </h2>\n      </header>\n\n      <ul className=\"grid grid-cols-1 gap-6 md:grid-cols-3\">\n        {members.map((member, index) => {\n          const alt = member.imageAlt ?? member.name;\n          const key = member.id ?? `${member.name}-${index}`;\n\n          return (\n            <li key={key} className=\"min-w-0\">\n              <article className=\"flex h-full flex-col border border-neutral-200 bg-white p-5\">\n                <div className=\"size-16 shrink-0 overflow-hidden border border-neutral-200 bg-neutral-100\">\n                  {/* eslint-disable-next-line @next/next/no-img-element */}\n                  <img\n                    src={member.image}\n                    alt={alt}\n                    className=\"size-full object-cover\"\n                  />\n                </div>\n\n                <h3 className=\"mt-4 font-serif text-xl leading-none tracking-tight text-neutral-950\">\n                  {member.name}\n                </h3>\n                <p className=\"mt-2 text-[10px] font-semibold tracking-[0.16em] text-neutral-500 uppercase\">\n                  {member.role}\n                </p>\n                <p className=\"mt-3 text-xs leading-relaxed text-neutral-600\">\n                  {member.bio}\n                </p>\n\n                {member.profileHref ? (\n                  <div className=\"mt-auto border-t border-neutral-100 pt-4\">\n                    <MemberProfileLink\n                      href={member.profileHref}\n                      label={profileLabel}\n                    />\n                  </div>\n                ) : null}\n              </article>\n            </li>\n          );\n        })}\n      </ul>\n    </section>\n  ),\n);\n\nTeamMemberProfileGrid.displayName = \"TeamMemberProfileGrid\";\n",
+      "type": "registry:component",
+      "target": "components/nam/team-member-profile-grid/components/profile/team-member-profile-grid.tsx"
+    },
+    {
+      "path": "registry-collection/team-member-profile-grid/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/team-member-profile-grid/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/team-member-profile-grid/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/team-member-profile-grid/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

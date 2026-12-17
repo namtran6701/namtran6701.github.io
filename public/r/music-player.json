@@ -1,0 +1,56 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "music-player",
+  "title": "Music Player",
+  "description": "Music Player, Audio.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.45.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/music-player/entries/music-player.tsx",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/music-player\";\n",
+      "type": "registry:component",
+      "target": "components/nam/music-player/entries/music-player.tsx"
+    },
+    {
+      "path": "registry-collection/music-player/demo/music-player.tsx",
+      "content": "// @ts-nocheck\nimport { MusicPlayerCard } from \"../components/audio/music-player-card\";\nexport default function Demo() { return (<MusicPlayerCard />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/music-player/demo/music-player.tsx"
+    },
+    {
+      "path": "registry-collection/music-player/lib/nam-utils.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { clsx, type ClassValue } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport { createPortal } from \"react-dom\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n\ntype ImageProps = Omit<ComponentProps<\"img\">, \"src\"> & {\n  src?: string | { src: string };\n  fill?: boolean;\n  priority?: boolean;\n  preload?: boolean;\n  unoptimized?: boolean;\n  quality?: number;\n};\n\n// Plain <img> with the next/image props these components pass.\nexport function PreviewImage({\n  src,\n  fill,\n  style,\n  priority,\n  preload,\n  unoptimized: _unoptimized,\n  quality: _quality,\n  alt = \"\",\n  ...props\n}: ImageProps) {\n  return (\n    <img\n      {...props}\n      alt={alt}\n      src={typeof src === \"object\" ? src.src : src}\n      loading={priority || preload ? \"eager\" : (props.loading ?? \"lazy\")}\n      style={\n        fill\n          ? { position: \"absolute\", inset: 0, width: \"100%\", height: \"100%\", ...style }\n          : style\n      }\n    />\n  );\n}\n\nexport function PreviewLink(props: ComponentProps<\"a\">) {\n  return <a {...props} />;\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/music-player/lib/nam-utils.tsx"
+    },
+    {
+      "path": "registry-collection/music-player/components/audio/music-player-card.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport { forwardRef, useState, type ComponentPropsWithoutRef } from \"react\";\n\nimport { PreviewImage as Image } from \"../../lib/nam-utils\";\n\nimport { cn } from \"../../lib/cn\";\n\nimport { Play, Pause, SkipForward, SkipBack } from \"lucide-react\";\n\nexport type MusicPlayerCardProps = Readonly<\n  {\n    coverImage?: string;\n    title?: string;\n    artist?: string;\n    album?: string;\n    currentTime?: string;\n    duration?: string;\n    progress?: number;\n    defaultPlaying?: boolean;\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\n// Production-ready Music Player component — styled with Tailwind CSS.\nexport const MusicPlayerCard = forwardRef<HTMLDivElement, MusicPlayerCardProps>(\n  (\n    {\n      className,\n      coverImage = \"https://opensourceui.in/background5.webp\",\n      title = \"Midnight Dreams\",\n      artist = \"The Weekend\",\n      album = \"After Hours\",\n      currentTime = \"1:24\",\n      duration = \"3:42\",\n      progress = 42,\n      defaultPlaying = true,\n      ...props\n    },\n    ref,\n  ) => {\n    const [playing, setPlaying] = useState(defaultPlaying);\n\n    return (\n      <div\n        ref={ref}\n        data-slot=\"music-player-card\"\n        className={cn(\n          \"w-72 overflow-hidden rounded-2xl bg-neutral-950 font-sans shadow-lg\",\n          className,\n        )}\n        {...props}\n      >\n        {/* Cover */}\n        <div data-slot=\"music-player-card-cover\" className=\"relative h-36\">\n          <Image\n            src={coverImage}\n            alt={title}\n            fill\n            sizes=\"288px\"\n            className=\"object-cover opacity-80\"\n          />\n\n          <div\n            data-slot=\"music-player-card-overlay\"\n            className=\"absolute inset-0 bg-linear-to-t from-neutral-950 via-neutral-950/40 to-transparent\"\n          />\n        </div>\n\n        <div\n          data-slot=\"music-player-card-content\"\n          className=\"relative -mt-6 p-4\"\n        >\n          {/* Track Info */}\n          <div data-slot=\"music-player-card-info\">\n            <h3 className=\"text-sm font-semibold text-white\">{title}</h3>\n\n            <p className=\"text-[11px] text-neutral-500\">\n              {artist} · {album}\n            </p>\n          </div>\n\n          {/* Progress */}\n          <div data-slot=\"music-player-card-progress\" className=\"mt-4\">\n            <div className=\"h-1 overflow-hidden rounded-full bg-neutral-800\">\n              <div\n                className=\"relative h-full rounded-full bg-emerald-500\"\n                style={{\n                  width: `${Math.min(Math.max(progress, 0), 100)}%`,\n                }}\n              >\n                <div className=\"absolute top-1/2 right-0 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-white shadow\" />\n              </div>\n            </div>\n\n            <div className=\"mt-1 flex justify-between\">\n              <span className=\"font-mono text-[9px] text-neutral-600\">\n                {currentTime}\n              </span>\n\n              <span className=\"font-mono text-[9px] text-neutral-600\">\n                {duration}\n              </span>\n            </div>\n          </div>\n\n          {/* Controls */}\n          <div\n            data-slot=\"music-player-card-controls\"\n            className=\"mt-3 flex items-center justify-center gap-5\"\n          >\n            <button\n              type=\"button\"\n              aria-label=\"Previous track\"\n              className=\"cursor-pointer text-lg text-neutral-500 transition-colors hover:text-white\"\n            >\n              <SkipBack size={14} />\n            </button>\n\n            <button\n              type=\"button\"\n              aria-label={playing ? \"Pause\" : \"Play\"}\n              onClick={() => setPlaying((prev) => !prev)}\n              className=\"flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white transition-transform hover:scale-105\"\n            >\n              {playing ? (\n                <Pause size={14} fill=\"black\" />\n              ) : (\n                <Play size={14} fill=\"black\" />\n              )}\n            </button>\n\n            <button\n              type=\"button\"\n              aria-label=\"Next track\"\n              className=\"cursor-pointer text-lg text-neutral-500 transition-colors hover:text-white\"\n            >\n              <SkipForward size={14} />\n            </button>\n          </div>\n        </div>\n      </div>\n    );\n  },\n);\n\nMusicPlayerCard.displayName = \"MusicPlayerCard\";\n",
+      "type": "registry:component",
+      "target": "components/nam/music-player/components/audio/music-player-card.tsx"
+    },
+    {
+      "path": "registry-collection/music-player/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/music-player/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/music-player/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/music-player/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

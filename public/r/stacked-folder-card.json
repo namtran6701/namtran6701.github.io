@@ -1,0 +1,55 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stacked-folder-card",
+  "title": "Stacked Folder Card",
+  "description": "Stacked Folder Card, Files.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/stacked-folder-card/entries/stacked-folder-card.tsx",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/stacked-folder-card\";\n",
+      "type": "registry:component",
+      "target": "components/nam/stacked-folder-card/entries/stacked-folder-card.tsx"
+    },
+    {
+      "path": "registry-collection/stacked-folder-card/demo/stacked-folder-card.tsx",
+      "content": "// @ts-nocheck\nimport { StackedFolderCard } from \"../components/files/stacked-folder-card\";\nexport default function Demo() { return (<StackedFolderCard\n        imageSrc=\"https://opensourceui.in/background1.webp\"\n        backImageSrc=\"https://opensourceui.in/wallpaper-2.png\"\n        middleImageSrc=\"https://opensourceui.in/wallpaper-11.png\"\n      />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/stacked-folder-card/demo/stacked-folder-card.tsx"
+    },
+    {
+      "path": "registry-collection/stacked-folder-card/lib/nam-utils.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { clsx, type ClassValue } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport { createPortal } from \"react-dom\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n\ntype ImageProps = Omit<ComponentProps<\"img\">, \"src\"> & {\n  src?: string | { src: string };\n  fill?: boolean;\n  priority?: boolean;\n  preload?: boolean;\n  unoptimized?: boolean;\n  quality?: number;\n};\n\n// Plain <img> with the next/image props these components pass.\nexport function PreviewImage({\n  src,\n  fill,\n  style,\n  priority,\n  preload,\n  unoptimized: _unoptimized,\n  quality: _quality,\n  alt = \"\",\n  ...props\n}: ImageProps) {\n  return (\n    <img\n      {...props}\n      alt={alt}\n      src={typeof src === \"object\" ? src.src : src}\n      loading={priority || preload ? \"eager\" : (props.loading ?? \"lazy\")}\n      style={\n        fill\n          ? { position: \"absolute\", inset: 0, width: \"100%\", height: \"100%\", ...style }\n          : style\n      }\n    />\n  );\n}\n\nexport function PreviewLink(props: ComponentProps<\"a\">) {\n  return <a {...props} />;\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/stacked-folder-card/lib/nam-utils.tsx"
+    },
+    {
+      "path": "registry-collection/stacked-folder-card/components/files/stacked-folder-card.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport { PreviewImage as Image } from \"../../lib/nam-utils\";\nimport {\n  forwardRef,\n  useCallback,\n  useState,\n  type ComponentPropsWithoutRef,\n} from \"react\";\n\nimport { cn } from \"../../lib/cn\";\n\ntype LayerIndex = 0 | 1 | 2;\ntype StackPosition = \"front\" | \"middle\" | \"back\";\n\nconst TRANSITION =\n  \"transition-[top,left,width,height,transform,box-shadow] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]\";\n\nconst POSITION_LAYOUT: Record<StackPosition, string> = {\n  front:\n    \"top-0 left-9 z-30 h-[17rem] w-[15.75rem] rotate-0 shadow-[0_20px_44px_-14px_rgba(0,0,0,0.38)]\",\n  middle:\n    \"top-4 left-4 z-20 h-[16rem] w-[15rem] -rotate-[3.5deg] shadow-[0_12px_28px_-10px_rgba(0,0,0,0.3)]\",\n  back: \"top-9 left-0.5 z-10 h-[15.5rem] w-[14.5rem] -rotate-[7deg] shadow-[0_10px_24px_-10px_rgba(0,0,0,0.28)]\",\n};\n\n// [front, middle, back] — hovered card goes front, previous front goes back, other stays middle.\nconst STACK_ORDER: Record<\n  LayerIndex,\n  readonly [LayerIndex, LayerIndex, LayerIndex]\n> = {\n  0: [0, 1, 2],\n  1: [1, 0, 2],\n  2: [2, 1, 0],\n};\n\nfunction positionForLayer(\n  layer: LayerIndex,\n  active: LayerIndex,\n): StackPosition {\n  const [front, middle] = STACK_ORDER[active];\n  if (layer === front) return \"front\";\n  if (layer === middle) return \"middle\";\n  return \"back\";\n}\n\ntype LayerConfig = Readonly<{\n  index: LayerIndex;\n  src?: string;\n  alt: string;\n  surfaceClassName: string;\n}>;\n\nexport type StackedFolderCardProps = Readonly<\n  {\n    imageSrc?: string;\n    imageAlt?: string;\n    backImageSrc?: string;\n    middleImageSrc?: string;\n    backClassName?: string;\n    middleClassName?: string;\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\n// Three-layer folder stack · fixed hit zones · hover rotates front → back.\nexport const StackedFolderCard = forwardRef<\n  HTMLDivElement,\n  StackedFolderCardProps\n>(function StackedFolderCard(\n  {\n    className,\n    imageSrc = \"https://opensourceui.in/background1.webp\",\n    imageAlt = \"Folder cover\",\n    backImageSrc,\n    middleImageSrc,\n    backClassName = \"bg-[#e28a8a]\",\n    middleClassName = \"bg-[#5a675e]\",\n    ...props\n  },\n  ref,\n) {\n  const [active, setActive] = useState<LayerIndex>(2);\n\n  const [frontLayer, middleLayer, backLayer] = STACK_ORDER[active];\n\n  const bringToFront = useCallback((layer: LayerIndex) => {\n    setActive((current) => (current === layer ? current : layer));\n  }, []);\n\n  const layers: LayerConfig[] = [\n    {\n      index: 0,\n      src: backImageSrc,\n      alt: \"\",\n      surfaceClassName: backClassName,\n    },\n    {\n      index: 1,\n      src: middleImageSrc,\n      alt: \"\",\n      surfaceClassName: middleClassName,\n    },\n    {\n      index: 2,\n      src: imageSrc,\n      alt: imageAlt,\n      surfaceClassName: \"\",\n    },\n  ];\n\n  return (\n    <div\n      ref={ref}\n      data-slot=\"stacked-folder-card\"\n      className={cn(\"relative h-[20rem] w-[19rem] font-sans\", className)}\n      {...props}\n    >\n      {layers.map((layer) => {\n        const position = positionForLayer(layer.index, active);\n\n        return (\n          <div\n            key={layer.index}\n            aria-hidden\n            className={cn(\n              \"pointer-events-none absolute overflow-hidden rounded-[2rem] border-[7px] border-white\",\n              TRANSITION,\n              POSITION_LAYOUT[position],\n              layer.surfaceClassName,\n            )}\n          >\n            {layer.src ? (\n              <Image\n                src={layer.src}\n                alt={layer.alt}\n                fill\n                sizes=\"280px\"\n                className=\"object-cover\"\n                draggable={false}\n              />\n            ) : null}\n          </div>\n        );\n      })}\n\n      <button\n        type=\"button\"\n        tabIndex={-1}\n        aria-label=\"Show back card\"\n        onMouseEnter={() => bringToFront(backLayer)}\n        onFocus={() => bringToFront(backLayer)}\n        className=\"absolute top-0 bottom-0 left-0 z-40 w-4 cursor-default border-0 bg-transparent p-0\"\n      />\n\n      <button\n        type=\"button\"\n        tabIndex={-1}\n        aria-label=\"Show middle card\"\n        onMouseEnter={() => bringToFront(middleLayer)}\n        onFocus={() => bringToFront(middleLayer)}\n        className=\"absolute top-0 bottom-0 left-4 z-40 w-5 cursor-default border-0 bg-transparent p-0\"\n      />\n\n      <button\n        type=\"button\"\n        tabIndex={-1}\n        aria-label=\"Show front card\"\n        onMouseEnter={() => bringToFront(frontLayer)}\n        onFocus={() => bringToFront(frontLayer)}\n        className=\"absolute top-0 right-0 bottom-0 left-9 z-40 cursor-default border-0 bg-transparent p-0\"\n      />\n    </div>\n  );\n});\n\nStackedFolderCard.displayName = \"StackedFolderCard\";\n",
+      "type": "registry:component",
+      "target": "components/nam/stacked-folder-card/components/files/stacked-folder-card.tsx"
+    },
+    {
+      "path": "registry-collection/stacked-folder-card/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/stacked-folder-card/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/stacked-folder-card/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/stacked-folder-card/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,79 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "thinking-shimmer",
+  "title": "Thinking Shimmer",
+  "description": "Thinking Shimmer, AI agents.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/thinking-shimmer/entries/thinking-shimmer.tsx",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/thinking-shimmer\";\n",
+      "type": "registry:component",
+      "target": "components/nam/thinking-shimmer/entries/thinking-shimmer.tsx"
+    },
+    {
+      "path": "registry-collection/thinking-shimmer/demo/thinking-shimmer.tsx",
+      "content": "// @ts-nocheck\nexport { ThinkingShimmerPreview as default } from \"../components/previews/agents/thinking-shimmer.preview\";\n",
+      "type": "registry:component",
+      "target": "components/nam/thinking-shimmer/demo/thinking-shimmer.tsx"
+    },
+    {
+      "path": "registry-collection/thinking-shimmer/components/previews/agents/thinking-shimmer.preview.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport { ThinkingShimmer } from \"../../agents/loading-states/thinking-shimmer\";\n\nexport function ThinkingShimmerPreview() {\n  return (\n    <ThinkingShimmer className=\"text-lg\" duration={1.8}>\n      Thinking…\n    </ThinkingShimmer>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/thinking-shimmer/components/previews/agents/thinking-shimmer.preview.tsx"
+    },
+    {
+      "path": "registry-collection/thinking-shimmer/components/agents/loading-states/thinking-shimmer.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport { TextShimmer } from \"../../motion/text-shimmer\";\nimport { useMessages } from \"../../../lib/i18n\";\nimport { cn } from \"../../../lib/utils\";\nimport { type LoadingStatesMessages, loadingStatesMessages } from \"./messages\";\n\nexport interface ThinkingShimmerProps {\n  /** Loading message shown to the user. */\n  children?: ReactNode;\n  /** Seconds taken for one shimmer pass. */\n  duration?: number;\n  /** Override any built-in string. */\n  labels?: Partial<LoadingStatesMessages>;\n  /** Classes merged onto the shimmering text. */\n  className?: string;\n}\n\nexport function ThinkingShimmer({\n  children,\n  duration = 1.8,\n  labels,\n  className,\n}: ThinkingShimmerProps) {\n  const t = useMessages(\"loadingStates\", loadingStatesMessages, labels);\n\n  return (\n    <TextShimmer\n      as=\"span\"\n      duration={duration}\n      className={cn(\"font-medium\", className)}\n    >\n      {children ?? t(\"thinking\")}\n    </TextShimmer>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/thinking-shimmer/components/agents/loading-states/thinking-shimmer.tsx"
+    },
+    {
+      "path": "registry-collection/thinking-shimmer/components/motion/text-shimmer.tsx",
+      "content": "// @ts-nocheck\nimport { cn } from \"../../lib/utils\";\nimport type { ElementType, ReactNode } from \"react\";\nimport {\n  TEXT_SHIMMER_CLASS_NAME,\n  TEXT_SHIMMER_KEYFRAMES,\n  textShimmerStyle,\n} from \"../../lib/text-shimmer\";\n\nexport interface TextShimmerProps {\n  children: ReactNode;\n  /** Element to render the text as. Default: \"span\" */\n  as?: ElementType;\n  /** Length of one shimmer sweep (s). Default: 2.5 */\n  duration?: number;\n  /** Classes merged onto the text element. */\n  className?: string;\n}\n\nexport function TextShimmer({ children, as: Comp = \"span\", duration = 2.5, className }: TextShimmerProps) {\n  return (\n    <>\n      <style>\n        {TEXT_SHIMMER_KEYFRAMES}\n      </style>\n      <Comp\n        style={textShimmerStyle(duration)}\n        className={cn(\n          \"inline-block\",\n          TEXT_SHIMMER_CLASS_NAME,\n          className,\n        )}\n      >\n        {children}\n      </Comp>\n    </>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/thinking-shimmer/components/motion/text-shimmer.tsx"
+    },
+    {
+      "path": "registry-collection/thinking-shimmer/lib/i18n.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport {\n  createContext,\n  type ReactNode,\n  useCallback,\n  useContext,\n  useMemo,\n} from \"react\";\n\n/**\n * A component's messages. Plain strings with `{name}` placeholders, so a\n * dictionary stays JSON-serializable and can be passed from a server layout.\n * There are no plural forms: write messages that read correctly for any count.\n */\nexport type Messages = Record<string, string>;\n\n/** A language file: component namespace → any subset of that component's messages. */\nexport type LocaleMessages = Record<string, Partial<Messages>>;\n\ntype LocaleContextValue = {\n  locale?: string;\n  messages: LocaleMessages;\n};\n\nconst NO_MESSAGES: LocaleMessages = {};\n\nconst LocaleContext = createContext<LocaleContextValue>({ messages: NO_MESSAGES });\n\n/** Without a locale, digits stay plain so server and client render the same text. */\nexport function formatNumber(value: number, locale?: string) {\n  return locale ? new Intl.NumberFormat(locale).format(value) : String(value);\n}\n\nexport interface LocaleProviderProps {\n  /** BCP 47 tag, e.g. `de`, `pt-BR`. Drives `Intl` number formatting. */\n  locale: string;\n  /**\n   * Component namespace → translated strings. Missing keys fall back to English.\n   * Pass a stable object (a module constant, imported JSON or a memoized value):\n   * a new object each render gives every translated component a new `t`.\n   */\n  messages?: LocaleMessages;\n  children: ReactNode;\n}\n\nexport function LocaleProvider({ locale, messages = NO_MESSAGES, children }: LocaleProviderProps) {\n  const value = useMemo(() => ({ locale, messages }), [locale, messages]);\n  return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>;\n}\n\nexport function useLocale(): { locale?: string } {\n  return { locale: useContext(LocaleContext).locale };\n}\n\n/**\n * Resolves a component's strings: `labels` prop, then the provider's\n * messages for `namespace`, then the component's English `defaults`.\n * Numbers passed as values are formatted for the provider's locale.\n */\nexport function useMessages<T extends Messages>(\n  namespace: string,\n  defaults: T,\n  labels?: Partial<T>,\n) {\n  const { locale, messages } = useContext(LocaleContext);\n  const provided = messages[namespace];\n  // Inline `labels={{ … }}` is a new object every render. Keying it by content\n  // keeps `t` one identity until a label changes, so effects and memos that\n  // depend on `t` don't re-run per render, and render-time reads never lag.\n  const labelsKey = labels ? JSON.stringify(labels) : \"\";\n  const stableLabels = useMemo(\n    () => (labelsKey ? (JSON.parse(labelsKey) as Partial<T>) : undefined),\n    [labelsKey],\n  );\n\n  return useCallback(\n    (key: keyof T & string, values?: Record<string, string | number>) => {\n      const template = stableLabels?.[key] ?? provided?.[key] ?? defaults[key];\n      if (!values) return template;\n      return template.replace(/\\{(\\w+)\\}/g, (match, name: string) => {\n        const value = values[name];\n        if (value === undefined) return match;\n        return typeof value === \"number\" ? formatNumber(value, locale) : value;\n      });\n    },\n    [defaults, stableLabels, locale, provided],\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/thinking-shimmer/lib/i18n.tsx"
+    },
+    {
+      "path": "registry-collection/thinking-shimmer/lib/utils.ts",
+      "content": "// @ts-nocheck\nimport { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/thinking-shimmer/lib/utils.ts"
+    },
+    {
+      "path": "registry-collection/thinking-shimmer/components/agents/loading-states/messages.ts",
+      "content": "// @ts-nocheck\n/** English defaults. Override per instance with `labels`, or app-wide with `LocaleProvider`. */\nexport const loadingStatesMessages = {\n  thinking: \"Thinking…\",\n  churning: \"Churning\",\n  inProgress: \"{label}, in progress\",\n  reasoning: \"Reasoning\",\n  phraseThinking: \"Thinking\",\n  phraseReading: \"Reading the context\",\n  phraseConnecting: \"Connecting the details\",\n  phraseForming: \"Forming a response\",\n};\n\nexport type LoadingStatesMessages = typeof loadingStatesMessages;\n",
+      "type": "registry:component",
+      "target": "components/nam/thinking-shimmer/components/agents/loading-states/messages.ts"
+    },
+    {
+      "path": "registry-collection/thinking-shimmer/lib/text-shimmer.ts",
+      "content": "// @ts-nocheck\nimport type { CSSProperties } from \"react\";\n\n// The reduced-motion rule travels with the component. The site's globals.css calms CSS\n// animation globally, but the registry bundles imports only, so an installed\n// copy never receives that reset.\n//\n// `!important` because the sweep is an inline style, which outranks a plain rule\n// in a media query. It selects a marker class carried by TEXT_SHIMMER_CLASS_NAME\n// so it also reaches consumers that build their own span out of these exports.\nexport const TEXT_SHIMMER_KEYFRAMES =\n  \"@keyframes beui-text-shimmer{from{background-position:200% 0}to{background-position:-200% 0}}\" +\n  \"@media (prefers-reduced-motion: reduce){.beui-text-shimmer{animation:none !important}}\";\n\nexport const TEXT_SHIMMER_CLASS_NAME =\n  \"beui-text-shimmer bg-[length:200%_100%] bg-clip-text text-transparent bg-[linear-gradient(110deg,var(--muted-foreground)_30%,var(--foreground)_50%,var(--muted-foreground)_70%)]\";\n\n/**\n * Only the moving highlight band, transparent elsewhere. Laid over text drawn\n * in pieces (a letter cascade), so one band sweeps the whole phrase instead\n * of every piece carrying, and flashing, its own gradient.\n */\nexport const TEXT_SHIMMER_HIGHLIGHT_CLASS_NAME =\n  \"beui-text-shimmer bg-[length:200%_100%] bg-clip-text text-transparent bg-[linear-gradient(110deg,transparent_30%,var(--foreground)_50%,transparent_70%)]\";\n\nexport function textShimmerStyle(duration: number): CSSProperties {\n  return {\n    animation: `beui-text-shimmer ${duration}s linear infinite`,\n  };\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/thinking-shimmer/lib/text-shimmer.ts"
+    },
+    {
+      "path": "registry-collection/thinking-shimmer/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/motion/\n\nMIT License\n\nCopyright (c) 2026 Saurabh Chauhan\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/thinking-shimmer/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "ai"
+  ],
+  "type": "registry:component"
+}

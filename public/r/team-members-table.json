@@ -1,0 +1,56 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "team-members-table",
+  "title": "Team Members Table",
+  "description": "Team Members Table, Table.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.45.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/team-members-table/entries/team-members-table.tsx",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/team-members-table\";\n",
+      "type": "registry:component",
+      "target": "components/nam/team-members-table/entries/team-members-table.tsx"
+    },
+    {
+      "path": "registry-collection/team-members-table/demo/team-members-table.tsx",
+      "content": "// @ts-nocheck\nimport { TeamMembersTable } from \"../components/table/team-members-table\";\nexport default function Demo() { return (<TeamMembersTable />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/team-members-table/demo/team-members-table.tsx"
+    },
+    {
+      "path": "registry-collection/team-members-table/lib/nam-utils.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { clsx, type ClassValue } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport { createPortal } from \"react-dom\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n\ntype ImageProps = Omit<ComponentProps<\"img\">, \"src\"> & {\n  src?: string | { src: string };\n  fill?: boolean;\n  priority?: boolean;\n  preload?: boolean;\n  unoptimized?: boolean;\n  quality?: number;\n};\n\n// Plain <img> with the next/image props these components pass.\nexport function PreviewImage({\n  src,\n  fill,\n  style,\n  priority,\n  preload,\n  unoptimized: _unoptimized,\n  quality: _quality,\n  alt = \"\",\n  ...props\n}: ImageProps) {\n  return (\n    <img\n      {...props}\n      alt={alt}\n      src={typeof src === \"object\" ? src.src : src}\n      loading={priority || preload ? \"eager\" : (props.loading ?? \"lazy\")}\n      style={\n        fill\n          ? { position: \"absolute\", inset: 0, width: \"100%\", height: \"100%\", ...style }\n          : style\n      }\n    />\n  );\n}\n\nexport function PreviewLink(props: ComponentProps<\"a\">) {\n  return <a {...props} />;\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/team-members-table/lib/nam-utils.tsx"
+    },
+    {
+      "path": "registry-collection/team-members-table/components/table/team-members-table.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport { PreviewImage as Image } from \"../../lib/nam-utils\";\nimport { forwardRef, type ComponentPropsWithoutRef } from \"react\";\n\nimport { cn } from \"../../lib/cn\";\nimport { MoreHorizontal } from \"lucide-react\";\n\ntype Member = Readonly<{\n  id: string;\n  name: string;\n  email: string;\n  role: string;\n  avatar: string;\n  status: \"active\" | \"invited\";\n}>;\n\nconst MEMBERS: Member[] = [\n  {\n    id: \"m1\",\n    name: \"Bidyut Kundu\",\n    email: \"bidyut@studio.dev\",\n    role: \"Lead Engineer\",\n    avatar: \"https://opensourceui.in/profile-picture.png\",\n    status: \"active\",\n  },\n  {\n    id: \"m2\",\n    name: \"Rupam Sen\",\n    email: \"rupam@studio.dev\",\n    role: \"Design Lead\",\n    avatar: \"https://opensourceui.in/woman.png\",\n    status: \"active\",\n  },\n  {\n    id: \"m3\",\n    name: \"Ava Chen\",\n    email: \"ava@studio.dev\",\n    role: \"Product\",\n    avatar: \"https://opensourceui.in/profile-picture.png\",\n    status: \"active\",\n  },\n  {\n    id: \"m4\",\n    name: \"Sofia Ortiz\",\n    email: \"sofia@studio.dev\",\n    role: \"Research\",\n    avatar: \"https://opensourceui.in/woman.png\",\n    status: \"invited\",\n  },\n];\n\ntype TeamMembersTableProps = ComponentPropsWithoutRef<\"div\">;\n\n// Team members table — avatar, name, email, role, and status. Uses /profile-picture.png and /woman.png.\nexport const TeamMembersTable = forwardRef<\n  HTMLDivElement,\n  TeamMembersTableProps\n>(function TeamMembersTable({ className, ...props }, ref) {\n  return (\n    <div\n      ref={ref}\n      className={cn(\n        \"w-full max-w-lg overflow-hidden rounded-xl border border-neutral-200 bg-white\",\n        className,\n      )}\n      {...props}\n    >\n      <div className=\"flex items-center justify-between border-b border-neutral-100 px-4 py-3\">\n        <div>\n          <p className=\"text-sm font-semibold text-neutral-900\">Team members</p>\n          <p className=\"text-xs text-neutral-500\">\n            {`${MEMBERS.length} people`}\n          </p>\n        </div>\n        <button\n          type=\"button\"\n          className=\"rounded-lg px-2.5 py-1.5 text-xs font-medium text-neutral-600 transition-colors hover:bg-neutral-100\"\n        >\n          Invite\n        </button>\n      </div>\n\n      <div className=\"overflow-x-auto\">\n        <table className=\"w-full min-w-[320px] border-collapse text-left text-sm\">\n          <thead>\n            <tr className=\"text-xs text-neutral-500\">\n              <th className=\"px-4 py-2.5 font-medium\">Member</th>\n              <th className=\"hidden px-3 py-2.5 font-medium md:table-cell\">\n                Role\n              </th>\n              <th className=\"px-3 py-2.5 font-medium\">Status</th>\n              <th className=\"w-10 px-2 py-2.5\" aria-label=\"Actions\" />\n            </tr>\n          </thead>\n          <tbody>\n            {MEMBERS.map((member) => (\n              <tr\n                key={member.id}\n                className=\"border-t border-neutral-100 transition-colors hover:bg-neutral-50/80\"\n              >\n                <td className=\"px-4 py-3\">\n                  <div className=\"flex items-center gap-3\">\n                    <Image\n                      src={member.avatar}\n                      alt={member.name}\n                      width={32}\n                      height={32}\n                      className=\"size-8 shrink-0 rounded-full object-cover\"\n                    />\n                    <div className=\"min-w-0\">\n                      <p className=\"truncate font-medium text-neutral-900\">\n                        {member.name}\n                      </p>\n                      <p className=\"truncate text-xs text-neutral-500\">\n                        {member.email}\n                      </p>\n                    </div>\n                  </div>\n                </td>\n                <td className=\"hidden px-3 py-3 text-neutral-600 md:table-cell\">\n                  {member.role}\n                </td>\n                <td className=\"px-3 py-3\">\n                  <span className=\"inline-flex items-center gap-1.5 text-xs text-neutral-600\">\n                    <span\n                      className={cn(\n                        \"size-1.5 rounded-full\",\n                        member.status === \"active\"\n                          ? \"bg-emerald-500\"\n                          : \"bg-neutral-300\",\n                      )}\n                    />\n                    {member.status === \"active\" ? \"Active\" : \"Invited\"}\n                  </span>\n                </td>\n                <td className=\"px-2 py-3\">\n                  <button\n                    type=\"button\"\n                    aria-label={`Actions for ${member.name}`}\n                    className=\"flex size-7 items-center justify-center rounded-md text-neutral-400 transition-colors hover:bg-neutral-100 hover:text-neutral-600\"\n                  >\n                    <MoreHorizontal className=\"size-4\" strokeWidth={1.75} />\n                  </button>\n                </td>\n              </tr>\n            ))}\n          </tbody>\n        </table>\n      </div>\n    </div>\n  );\n});\n\nTeamMembersTable.displayName = \"TeamMembersTable\";\n",
+      "type": "registry:component",
+      "target": "components/nam/team-members-table/components/table/team-members-table.tsx"
+    },
+    {
+      "path": "registry-collection/team-members-table/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/team-members-table/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/team-members-table/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/team-members-table/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "data"
+  ],
+  "type": "registry:component"
+}

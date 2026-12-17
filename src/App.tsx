@@ -38,7 +38,7 @@ import {
 } from "./components/MotionPreviews";
 import { CopyButton } from "./components/CopyButton";
 import { CatalogBrowser } from "./components/CatalogBrowser";
-import { CollectionPreview } from "./components/CollectionPreview";
+import { DirectDemo } from "./components/DirectDemo";
 
 const SkillBrowser = lazy(() => import("./components/SkillBrowser"));
 import {
@@ -52,66 +52,71 @@ import { NamButton } from "../registry/nam-button";
 import { FeedbackWidget } from "../registry/feedback-widget";
 import { EmptyState } from "../registry/empty-state";
 
-const sources = import.meta.glob<string>("../registry/*.tsx", {
-  query: "?raw",
-  import: "default",
-});
-
 const repo = "https://github.com/namtran6701/namtran6701.github.io";
 const profile = "https://github.com/namtran6701";
 
 function command(item: CatalogItem) {
-  return `npx shadcn@latest add ${new URL(`r/${item.collection ? "collection/" : ""}${item.name}.json`, new URL(".", window.location.href)).href}`;
+  return `npx shadcn@latest add ${new URL(`r/${item.name}.json`, new URL(".", window.location.href)).href}`;
 }
 
-function sourcesFor(item: CatalogItem) {
-  return item.files
-    .map((file) => ({ path: file.path, load: sources[`../${file.path}`] }))
-    .filter((file) => typeof file.load === "function");
-}
-
-function SourcePanel({
-  path,
-  load,
-}: {
+interface SourceFile {
   path: string;
-  load: () => Promise<string>;
-}) {
-  const [code, setCode] = useState<string | null>();
+  content: string;
+}
+
+async function loadSource(name: string): Promise<SourceFile[]> {
+  const response = await fetch(`r/${name}.json`);
+  if (!response.ok) throw new Error(`Source for ${name} unavailable`);
+  const item: { files?: SourceFile[]; registryDependencies?: string[] } =
+    await response.json();
+  if (item.files?.length) return item.files;
+  // Some designs only install another one; show that source.
+  const target = item.registryDependencies?.[0]?.match(/([^/]+)\.json$/)?.[1];
+  return target ? loadSource(target) : [];
+}
+
+function SourcePanels({ name }: { name: string }) {
+  const [files, setFiles] = useState<SourceFile[] | null>();
 
   useEffect(() => {
     let current = true;
-    load().then(
-      (source) => {
-        if (current) setCode(source);
+    loadSource(name).then(
+      (files) => {
+        if (current) setFiles(files);
       },
       () => {
-        if (current) setCode(null);
+        if (current) setFiles(null);
       },
     );
     return () => {
       current = false;
     };
-  }, [load]);
+  }, [name]);
 
-  if (code == null) {
+  if (!files) {
     return (
       <p role="status" className="dialog-description">
-        {code === null
-          ? `Could not load ${path}. Reopen Code to try again.`
+        {files === null
+          ? "Could not load the source. Reopen Code to try again."
           : "Loading source…"}
       </p>
     );
   }
 
-  return (
-    <div className="source-panel">
-      <CopyButton label="Copy source code" text={code} />
-      <pre tabIndex={0} aria-label={path}>
-        <code>{code}</code>
-      </pre>
-    </div>
-  );
+  return files.map(({ path, content }) => {
+    const label = path.replace(/^registry-collection\/[^/]+\//, "");
+    return (
+      <div key={path}>
+        {files.length > 1 && <h3 className="source-path">{label}</h3>}
+        <div className="source-panel">
+          <CopyButton label={`Copy ${label}`} text={content} />
+          <pre tabIndex={0} aria-label={label}>
+            <code>{content}</code>
+          </pre>
+        </div>
+      </div>
+    );
+  });
 }
 
 function Modal({
@@ -349,7 +354,7 @@ export default function App() {
         <Modal
           key={selected.name}
           labelledBy="design-title"
-          className={`detail-dialog${selected.collection ? " collection-dialog" : ""}`}
+          className="detail-dialog"
           onClose={closeDesign}
         >
           <div className="dialog-heading">
@@ -365,85 +370,71 @@ export default function App() {
               <X size={20} />
             </button>
           </div>
-          {selected.collection ? (
-            <CollectionPreview item={selected} />
-          ) : (
-            <>
-              <p className="dialog-description">{selected.description}</p>
-              <div className="view-tabs">
-                {(
-                  [
-                    ["Preview", Grid2X2],
-                    ["Guidelines", BookOpen],
-                    ["Code", Code2],
-                  ] as const
-                )
-                  .filter(([label]) => label !== "Guidelines" || selectedGuide)
-                  .map(([label, Icon]) => (
-                    <button
-                      aria-pressed={tab === label}
-                      key={label}
-                      onClick={() => setTab(label)}
-                    >
-                      <Icon size={16} aria-hidden="true" />
-                      {label}
-                    </button>
-                  ))}
-              </div>
-              {tab === "Guidelines" && selectedGuide ? (
-                <div className="guidelines">
-                  {(
-                    [
-                      ["When to use", "use", CircleCheck, "do"],
-                      ["When not to use", "avoid", CircleX, "avoid"],
-                      ["States", "states", Layers, ""],
-                      ["Accessibility", "a11y", Check, ""],
-                    ] as const
-                  )
-                    .filter(([, key]) => selectedGuide[key]?.length)
-                    .map(([heading, key, Icon, tone]) => (
-                      <section key={key} className={`guideline-block ${tone}`}>
-                        <h3>
-                          <Icon size={17} aria-hidden="true" />
-                          {heading}
-                        </h3>
-                        {key === "states" ? (
-                          <div className="state-chips">
-                            {selectedGuide.states.map((state) => (
-                              <span key={state}>{state}</span>
-                            ))}
-                          </div>
-                        ) : (
-                          <ul>
-                            {selectedGuide[key]?.map((line) => (
-                              <li key={line}>{line}</li>
-                            ))}
-                          </ul>
-                        )}
-                      </section>
-                    ))}
-                </div>
-              ) : tab === "Preview" ? (
-                <div
-                  className={`detail-preview ${selected.name}`}
-                  data-motion={
-                    selected.categories?.includes("motion") || undefined
-                  }
+          <p className="dialog-description">{selected.description}</p>
+          <div className="view-tabs">
+            {(
+              [
+                ["Preview", Grid2X2],
+                ["Guidelines", BookOpen],
+                ["Code", Code2],
+              ] as const
+            )
+              .filter(([label]) => label !== "Guidelines" || selectedGuide)
+              .map(([label, Icon]) => (
+                <button
+                  aria-pressed={tab === label}
+                  key={label}
+                  onClick={() => setTab(label)}
                 >
-                  {previewFor(selected, true)}
-                </div>
-              ) : (
-                sourcesFor(selected).map((file) => (
-                  <SourcePanel key={file.path} {...file} />
-                ))
-              )}
-              {tab === "Code" && !sourcesFor(selected).length && (
-                <p className="dialog-description">
-                  No source found for this design. Registry files must live
-                  directly in <code>registry/</code> to appear here.
-                </p>
-              )}
-            </>
+                  <Icon size={16} aria-hidden="true" />
+                  {label}
+                </button>
+              ))}
+          </div>
+          {tab === "Guidelines" && selectedGuide ? (
+            <div className="guidelines">
+              {(
+                [
+                  ["When to use", "use", CircleCheck, "do"],
+                  ["When not to use", "avoid", CircleX, "avoid"],
+                  ["States", "states", Layers, ""],
+                  ["Accessibility", "a11y", Check, ""],
+                ] as const
+              )
+                .filter(([, key]) => selectedGuide[key]?.length)
+                .map(([heading, key, Icon, tone]) => (
+                  <section key={key} className={`guideline-block ${tone}`}>
+                    <h3>
+                      <Icon size={17} aria-hidden="true" />
+                      {heading}
+                    </h3>
+                    {key === "states" ? (
+                      <div className="state-chips">
+                        {selectedGuide.states.map((state) => (
+                          <span key={state}>{state}</span>
+                        ))}
+                      </div>
+                    ) : (
+                      <ul>
+                        {selectedGuide[key]?.map((line) => (
+                          <li key={line}>{line}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </section>
+                ))}
+            </div>
+          ) : tab === "Preview" && selected.collection ? (
+            <DirectDemo item={selected} />
+          ) : tab === "Preview" ? (
+            <div
+              className={`detail-preview ${selected.name}`}
+              data-motion={selected.categories?.includes("motion") || undefined}
+            >
+              {previewFor(selected, true)}
+            </div>
+          ) : (
+            <SourcePanels name={selected.name} />
           )}
           <div className="install">
             <h3>

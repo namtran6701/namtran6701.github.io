@@ -1,0 +1,49 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "step-count",
+  "title": "Step Count",
+  "description": "Step Count, Widgets.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/step-count/entries/step-count.tsx",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/step-count\";\n",
+      "type": "registry:component",
+      "target": "components/nam/step-count/entries/step-count.tsx"
+    },
+    {
+      "path": "registry-collection/step-count/demo/step-count.tsx",
+      "content": "// @ts-nocheck\nimport { StepCountWidget } from \"../components/widgets/step-count-widget\";\nexport default function Demo() { return (<StepCountWidget />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/step-count/demo/step-count.tsx"
+    },
+    {
+      "path": "registry-collection/step-count/components/widgets/step-count-widget.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport { forwardRef, type ComponentPropsWithoutRef } from \"react\";\n\nimport { cn } from \"../../lib/cn\";\n\nexport type StepCountWidgetProps = Readonly<\n  {\n    steps?: number;\n    goal?: number;\n    label?: string;\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\n// Daily steps — editorial stat card, typography-led.\nexport const StepCountWidget = forwardRef<HTMLDivElement, StepCountWidgetProps>(\n  (\n    { className, steps = 8432, goal = 10_000, label = \"steps today\", ...props },\n    ref,\n  ) => {\n    const progress = Math.min(100, Math.round((steps / goal) * 100));\n\n    return (\n      <div\n        ref={ref}\n        data-slot=\"step-count-widget\"\n        className={cn(\n          \"w-64 rounded-3xl border border-neutral-200/80 bg-white p-6 font-sans shadow-lg shadow-black/5 select-none\",\n          className,\n        )}\n        {...props}\n      >\n        <p className=\"text-[11px] text-neutral-400\">Today</p>\n\n        <p className=\"mt-4 text-5xl leading-none font-light tracking-tight text-neutral-900 tabular-nums\">\n          {steps.toLocaleString()}\n        </p>\n        <p className=\"mt-2 text-sm text-neutral-500\">{label}</p>\n\n        <div className=\"mt-8 flex items-center justify-between border-t border-neutral-100 pt-4\">\n          <span className=\"text-xs text-neutral-400\">\n            Goal {goal.toLocaleString()}\n          </span>\n          <span className=\"text-xs font-medium text-neutral-700 tabular-nums\">\n            {progress}%\n          </span>\n        </div>\n      </div>\n    );\n  },\n);\n\nStepCountWidget.displayName = \"StepCountWidget\";\n",
+      "type": "registry:component",
+      "target": "components/nam/step-count/components/widgets/step-count-widget.tsx"
+    },
+    {
+      "path": "registry-collection/step-count/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/step-count/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/step-count/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/step-count/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

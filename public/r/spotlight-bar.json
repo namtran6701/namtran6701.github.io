@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spotlight-bar",
+  "title": "Spotlight Bar",
+  "description": "Spotlight Bar, Docks.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.45.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/spotlight-bar/entries/spotlight-bar.tsx",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/spotlight-bar\";\n",
+      "type": "registry:component",
+      "target": "components/nam/spotlight-bar/entries/spotlight-bar.tsx"
+    },
+    {
+      "path": "registry-collection/spotlight-bar/demo/spotlight-bar.tsx",
+      "content": "// @ts-nocheck\nimport { SpotlightBar } from \"../components/docks/spotlight-bar\";\nexport default function Demo() { return (<SpotlightBar />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/spotlight-bar/demo/spotlight-bar.tsx"
+    },
+    {
+      "path": "registry-collection/spotlight-bar/components/docks/spotlight-bar.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport {\n  forwardRef,\n  useId,\n  useState,\n  type ComponentPropsWithoutRef,\n  type FormEvent,\n  type KeyboardEvent,\n} from \"react\";\n\nimport { Command, Search, Sparkles } from \"lucide-react\";\n\nimport { cn } from \"../../lib/cn\";\n\nexport type SpotlightSuggestion = Readonly<{\n  id: string;\n  label: string;\n  hint?: string;\n}>;\n\nexport type SpotlightBarProps = Readonly<\n  {\n    placeholder?: string;\n    suggestions?: readonly SpotlightSuggestion[];\n    showShortcut?: boolean;\n    onSubmit?: (value: string) => void;\n    onSelectSuggestion?: (id: string) => void;\n  } & Omit<ComponentPropsWithoutRef<\"form\">, \"onSubmit\">\n>;\n\nconst DEFAULT_SUGGESTIONS: readonly SpotlightSuggestion[] = [\n  { id: \"new-page\", label: \"Create page\", hint: \"P\" },\n  { id: \"invite\", label: \"Invite teammate\", hint: \"I\" },\n  { id: \"analytics\", label: \"Open analytics\", hint: \"A\" },\n];\n\n// Spotlight bar — frosted command search bar aligned with MacDock shell.\nexport const SpotlightBar = forwardRef<HTMLFormElement, SpotlightBarProps>(\n  (\n    {\n      className,\n      placeholder = \"Search actions, pages, people…\",\n      suggestions = DEFAULT_SUGGESTIONS,\n      showShortcut = true,\n      onSubmit,\n      onSelectSuggestion,\n      ...props\n    },\n    ref,\n  ) => {\n    const inputId = useId();\n    const [value, setValue] = useState(\"\");\n    const [open, setOpen] = useState(false);\n    const [activeIndex, setActiveIndex] = useState(0);\n\n    const filtered = suggestions.filter((item) =>\n      item.label.toLowerCase().includes(value.trim().toLowerCase()),\n    );\n\n    const run = (event?: FormEvent) => {\n      event?.preventDefault();\n      const target = filtered[activeIndex];\n      if (target) {\n        onSelectSuggestion?.(target.id);\n        setValue(\"\");\n        setOpen(false);\n        return;\n      }\n      if (value.trim()) {\n        onSubmit?.(value.trim());\n        setValue(\"\");\n        setOpen(false);\n      }\n    };\n\n    const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {\n      if (!open && (event.key === \"ArrowDown\" || event.key === \"ArrowUp\")) {\n        setOpen(true);\n        return;\n      }\n      if (event.key === \"ArrowDown\") {\n        event.preventDefault();\n        setActiveIndex((index) =>\n          filtered.length === 0 ? 0 : (index + 1) % filtered.length,\n        );\n      }\n      if (event.key === \"ArrowUp\") {\n        event.preventDefault();\n        setActiveIndex((index) =>\n          filtered.length === 0\n            ? 0\n            : (index - 1 + filtered.length) % filtered.length,\n        );\n      }\n      if (event.key === \"Escape\") setOpen(false);\n    };\n\n    return (\n      <form\n        ref={ref}\n        data-slot=\"spotlight-bar\"\n        onSubmit={run}\n        className={cn(\"relative w-sm font-sans\", className)}\n        {...props}\n      >\n        <div className=\"flex items-center gap-2.5 rounded-2xl border border-neutral-50 bg-white/50 p-3 shadow-xl shadow-black/10 backdrop-blur-md\">\n          <label htmlFor={inputId} className=\"sr-only\">\n            Spotlight search\n          </label>\n          <Search\n            size={16}\n            aria-hidden\n            className=\"ml-1 shrink-0 text-neutral-400\"\n          />\n          <input\n            id={inputId}\n            value={value}\n            onChange={(event) => {\n              setValue(event.target.value);\n              setOpen(true);\n              setActiveIndex(0);\n            }}\n            onFocus={() => setOpen(true)}\n            onKeyDown={onKeyDown}\n            placeholder={placeholder}\n            className=\"min-w-0 flex-1 bg-transparent text-sm text-neutral-900 ring-0 outline-none placeholder:text-neutral-400 focus:border-transparent focus:ring-0\"\n          />\n          {showShortcut ? (\n            <kbd className=\"hidden items-center gap-0.5 rounded-md border border-neutral-100 bg-neutral-50 px-1.5 py-0.5 text-[10px] font-medium text-neutral-500 md:inline-flex\">\n              <Command size={10} aria-hidden />K\n            </kbd>\n          ) : null}\n        </div>\n\n        <ul\n          role=\"listbox\"\n          className={cn(\n            \"ease-smooth absolute top-[calc(100%+0.5rem)] left-0 z-10 w-full origin-top overflow-hidden rounded-2xl border border-neutral-50 bg-white/90 p-2 shadow-xl shadow-black/10 backdrop-blur-md transition-[opacity,transform] duration-200\",\n            open && filtered.length > 0\n              ? \"pointer-events-auto scale-100 opacity-100\"\n              : \"pointer-events-none scale-95 opacity-0\",\n          )}\n        >\n          {filtered.map((item, index) => (\n            <li key={item.id}>\n              <button\n                type=\"button\"\n                role=\"option\"\n                aria-selected={index === activeIndex}\n                onMouseEnter={() => setActiveIndex(index)}\n                onClick={() => {\n                  onSelectSuggestion?.(item.id);\n                  setValue(\"\");\n                  setOpen(false);\n                }}\n                className={cn(\n                  \"ease-smooth flex w-full items-center justify-between gap-3 rounded-lg px-2.5 py-2.5 text-left transition-colors duration-150\",\n                  index === activeIndex\n                    ? \"bg-neutral-100 text-neutral-900\"\n                    : \"text-neutral-700 hover:bg-neutral-50\",\n                )}\n              >\n                <span className=\"flex min-w-0 items-center gap-2\">\n                  <Sparkles\n                    size={14}\n                    aria-hidden\n                    className=\"shrink-0 text-neutral-400\"\n                  />\n                  <span className=\"truncate text-sm font-medium\">\n                    {item.label}\n                  </span>\n                </span>\n                {item.hint ? (\n                  <kbd className=\"rounded-md border border-neutral-100 bg-white px-1.5 py-0.5 text-[10px] font-medium text-neutral-500\">\n                    {item.hint}\n                  </kbd>\n                ) : null}\n              </button>\n            </li>\n          ))}\n        </ul>\n      </form>\n    );\n  },\n);\n\nSpotlightBar.displayName = \"SpotlightBar\";\n",
+      "type": "registry:component",
+      "target": "components/nam/spotlight-bar/components/docks/spotlight-bar.tsx"
+    },
+    {
+      "path": "registry-collection/spotlight-bar/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/spotlight-bar/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/spotlight-bar/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/spotlight-bar/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "navigation"
+  ],
+  "type": "registry:component"
+}

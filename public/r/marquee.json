@@ -1,0 +1,55 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marquee",
+  "title": "Marquee",
+  "description": "Marquee, Motion.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/marquee/entries/marquee.tsx",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/marquee\";\n",
+      "type": "registry:component",
+      "target": "components/nam/marquee/entries/marquee.tsx"
+    },
+    {
+      "path": "registry-collection/marquee/demo/marquee.tsx",
+      "content": "// @ts-nocheck\nexport { MarqueePreview as default } from \"../components/previews/motion/marquee.preview\";\n",
+      "type": "registry:component",
+      "target": "components/nam/marquee/demo/marquee.tsx"
+    },
+    {
+      "path": "registry-collection/marquee/components/previews/motion/marquee.preview.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport { Marquee } from \"../../motion/marquee\";\n\nconst logos = [\"Vercel\", \"Linear\", \"Stripe\", \"Figma\", \"GitHub\", \"Notion\", \"Loom\", \"Raycast\"];\n\nexport function MarqueePreview() {\n  return (\n    <div className=\"w-full\">\n      <Marquee speed={25}>\n        {logos.map((l) => (\n          <div\n            key={l}\n            className=\"mx-4 flex h-12 items-center justify-center rounded-full border border-border bg-card px-6 text-sm font-medium text-foreground\"\n          >\n            {l}\n          </div>\n        ))}\n      </Marquee>\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/marquee/components/previews/motion/marquee.preview.tsx"
+    },
+    {
+      "path": "registry-collection/marquee/components/motion/marquee.tsx",
+      "content": "// @ts-nocheck\nimport { Children, type ReactNode } from \"react\";\nimport { cn } from \"../../lib/utils\";\n\nexport interface MarqueeProps {\n  children: ReactNode;\n  /** Direction the content scrolls. Default: \"left\" */\n  direction?: \"left\" | \"right\" | \"up\" | \"down\";\n  /** Seconds for one full loop, so higher is slower. Default: 30 */\n  speed?: number;\n  /** Pauses scrolling while the pointer is over it. Default: true */\n  pauseOnHover?: boolean;\n  /** CSS length between items and between the repeated tracks. Default: \"1rem\" */\n  gap?: string;\n  /** Classes merged onto the root element. */\n  className?: string;\n  /** Fades the leading and trailing edges with a mask. Default: true */\n  fade?: boolean;\n}\n\nexport function Marquee({\n  children,\n  direction = \"left\",\n  speed = 30,\n  pauseOnHover = true,\n  gap = \"1rem\",\n  className,\n  fade = true,\n}: MarqueeProps) {\n  const vertical = direction === \"up\" || direction === \"down\";\n  const reverse = direction === \"right\" || direction === \"down\";\n  const items = Children.toArray(children);\n\n  return (\n    <div\n      className={cn(\n        \"group relative flex overflow-hidden\",\n        vertical ? \"flex-col\" : \"flex-row\",\n        fade && !vertical && \"[mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]\",\n        fade && vertical && \"[mask-image:linear-gradient(to_bottom,transparent,black_12%,black_88%,transparent)]\",\n        className,\n      )}\n      // gap on the wrapper too, so the seam between the two tracks matches the\n      // spacing between items and the loop stays even.\n      style={{ \"--gap\": gap, gap } as React.CSSProperties}\n    >\n      {[0, 1].map((dup) => (\n        <div\n          key={dup}\n          aria-hidden={dup === 1}\n          inert={dup === 1}\n          style={{\n            animationDuration: `${speed}s`,\n            animationDirection: reverse ? \"reverse\" : \"normal\",\n            gap,\n          }}\n          className={cn(\n            \"flex shrink-0 items-center\",\n            vertical ? \"flex-col animate-marquee-vertical\" : \"flex-row animate-marquee\",\n            pauseOnHover && \"group-hover:[animation-play-state:paused]\",\n          )}\n        >\n          {items.map((child, i) => (\n            // biome-ignore lint/suspicious/noArrayIndexKey: Marquee duplicates static child slots; item order is not mutated.\n            <div key={i} className=\"shrink-0\">\n              {child}\n            </div>\n          ))}\n        </div>\n      ))}\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/marquee/components/motion/marquee.tsx"
+    },
+    {
+      "path": "registry-collection/marquee/lib/utils.ts",
+      "content": "// @ts-nocheck\nimport { clsx, type ClassValue } from \"clsx\"\nimport { twMerge } from \"tailwind-merge\"\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs))\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/marquee/lib/utils.ts"
+    },
+    {
+      "path": "registry-collection/marquee/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/motion/\n\nMIT License\n\nCopyright (c) 2026 Saurabh Chauhan\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/marquee/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "motion"
+  ],
+  "type": "registry:component"
+}

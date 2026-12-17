@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "download-button-2",
+  "title": "Download with States",
+  "description": "Download with States, Buttons.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.45.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/download-button-2/entries/download-button-2.tsx",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/download-button\";\n",
+      "type": "registry:component",
+      "target": "components/nam/download-button-2/entries/download-button-2.tsx"
+    },
+    {
+      "path": "registry-collection/download-button-2/demo/download-button.tsx",
+      "content": "// @ts-nocheck\nimport { DownloadButton } from \"../components/buttons/download-button\";\nexport default function Demo() { return (<DownloadButton />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/download-button-2/demo/download-button.tsx"
+    },
+    {
+      "path": "registry-collection/download-button-2/components/buttons/download-button.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport {\n  forwardRef,\n  useEffect,\n  useRef,\n  useState,\n  type ComponentPropsWithoutRef,\n} from \"react\";\n\nimport { cn } from \"../../lib/cn\";\nimport { ArrowDownToLine, Check, Loader2 } from \"lucide-react\";\n\ntype Phase = \"idle\" | \"downloading\" | \"done\";\n\nexport type DownloadButtonProps = Readonly<\n  {\n    label?: string;\n    downloadingLabel?: string;\n    doneLabel?: string;\n    downloadMs?: number;\n    resetMs?: number;\n    onDownload?: () => void;\n  } & Omit<ComponentPropsWithoutRef<\"button\">, \"onDownload\">\n>;\n\n// Icons stack in one fixed slot and crossfade, so nothing shifts.\nconst ICON_LAYER =\n  \"absolute inset-0 grid place-items-center transition-opacity duration-300 ease-out motion-reduce:transition-none\";\n\n// Labels stack in one grid cell; outgoing fades out, incoming fades in after.\nconst LABEL_LAYER =\n  \"col-start-1 row-start-1 text-left transition-opacity ease-out motion-reduce:transition-none\";\n\n// Download — raised key sinks while downloading, then settles into a green\n// done state; icon morphs arrow → spinner → check in place.\nexport const DownloadButton = forwardRef<\n  HTMLButtonElement,\n  DownloadButtonProps\n>(\n  (\n    {\n      className,\n      label = \"Download File\",\n      downloadingLabel = \"Downloading...\",\n      doneLabel = \"Downloaded\",\n      downloadMs = 1400,\n      resetMs = 1800,\n      onDownload,\n      onClick,\n      ...props\n    },\n    ref,\n  ) => {\n    const [phase, setPhase] = useState<Phase>(\"idle\");\n    const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);\n\n    useEffect(() => {\n      return () => {\n        if (timerRef.current !== null)\n          globalThis.clearTimeout(timerRef.current);\n      };\n    }, []);\n\n    const schedule = (fn: () => void, ms: number) => {\n      if (timerRef.current !== null) globalThis.clearTimeout(timerRef.current);\n      timerRef.current = globalThis.setTimeout(fn, ms);\n    };\n\n    const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {\n      onClick?.(event);\n      if (phase !== \"idle\") return;\n\n      setPhase(\"downloading\");\n      onDownload?.();\n\n      schedule(() => {\n        setPhase(\"done\");\n        schedule(() => setPhase(\"idle\"), resetMs);\n      }, downloadMs);\n    };\n\n    const idle = phase === \"idle\";\n    const downloading = phase === \"downloading\";\n    const done = phase === \"done\";\n\n    return (\n      <button\n        ref={ref}\n        type=\"button\"\n        data-slot=\"download-button\"\n        data-phase={phase}\n        aria-busy={downloading || undefined}\n        onClick={handleClick}\n        className={cn(\n          \"inline-flex h-10 items-center gap-2 rounded-lg px-4 font-sans text-sm font-medium outline-none select-none\",\n          \"transition-[background-color,box-shadow,color] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none\",\n          \"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900\",\n          // Soft 3D key; sinks in while pressed or downloading.\n          \"shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_1px_1px_rgba(0,0,0,0.1),0_2px_4px_rgba(0,0,0,0.08),inset_0_1px_2px_rgba(255,255,255,0.4),inset_0_-2px_4px_rgba(0,0,0,0.08)]\",\n          downloading &&\n            \"shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_1px_1px_rgba(0,0,0,0.06),inset_0_1px_2px_rgba(0,0,0,0.08),inset_0_2px_4px_rgba(0,0,0,0.04),inset_0_-1px_2px_rgba(0,0,0,0.05)]\",\n          idle &&\n            \"cursor-pointer bg-neutral-50 text-neutral-700 hover:text-neutral-900 active:bg-neutral-100 active:shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_1px_1px_rgba(0,0,0,0.06),inset_0_1px_2px_rgba(0,0,0,0.08),inset_0_2px_4px_rgba(0,0,0,0.04),inset_0_-1px_2px_rgba(0,0,0,0.05)]\",\n          downloading && \"cursor-default bg-neutral-100 text-neutral-500\",\n          // Done: emerald 3D key — soft sheen + deep lift (no hard white rim).\n          done &&\n            \"cursor-default bg-emerald-600 text-white shadow-[0_1px_1px_rgba(0,0,0,0.25),0_3px_6px_rgba(0,0,0,0.2),0_6px_12px_rgba(0,0,0,0.15),inset_0_1px_2px_rgba(255,255,255,0.22),inset_0_-3px_6px_rgba(0,0,0,0.35)]\",\n          className,\n        )}\n        {...props}\n      >\n        <span className=\"sr-only\" aria-live=\"polite\">\n          {downloading ? downloadingLabel : done ? doneLabel : \"\"}\n        </span>\n\n        {/* Fixed icon slot keeps the icon and label aligned in every phase. */}\n        <span className=\"relative size-4 shrink-0\">\n          <span\n            aria-hidden\n            className={cn(ICON_LAYER, idle ? \"opacity-100\" : \"opacity-0\")}\n          >\n            <ArrowDownToLine size={15} strokeWidth={2} />\n          </span>\n          <span\n            aria-hidden\n            className={cn(\n              ICON_LAYER,\n              downloading ? \"opacity-100\" : \"opacity-0\",\n            )}\n          >\n            <Loader2\n              size={15}\n              strokeWidth={2}\n              className=\"animate-spin motion-reduce:animate-none\"\n            />\n          </span>\n          <span\n            aria-hidden\n            className={cn(ICON_LAYER, done ? \"opacity-100\" : \"opacity-0\")}\n          >\n            <Check size={15} strokeWidth={2.5} />\n          </span>\n        </span>\n\n        <span className=\"grid\">\n          <span\n            aria-hidden={!idle}\n            className={cn(\n              LABEL_LAYER,\n              idle\n                ? \"opacity-100 delay-200 duration-300\"\n                : \"opacity-0 duration-200\",\n            )}\n          >\n            {label}\n          </span>\n          <span\n            aria-hidden={!downloading}\n            className={cn(\n              LABEL_LAYER,\n              downloading\n                ? \"opacity-100 delay-200 duration-300\"\n                : \"opacity-0 duration-200\",\n            )}\n          >\n            {downloadingLabel}\n          </span>\n          <span\n            aria-hidden={!done}\n            className={cn(\n              LABEL_LAYER,\n              done\n                ? \"opacity-100 delay-200 duration-300\"\n                : \"opacity-0 duration-200\",\n            )}\n          >\n            {doneLabel}\n          </span>\n        </span>\n      </button>\n    );\n  },\n);\n\nDownloadButton.displayName = \"DownloadButton\";\n",
+      "type": "registry:component",
+      "target": "components/nam/download-button-2/components/buttons/download-button.tsx"
+    },
+    {
+      "path": "registry-collection/download-button-2/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/download-button-2/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/download-button-2/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/download-button-2/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

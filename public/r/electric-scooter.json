@@ -1,0 +1,56 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "electric-scooter",
+  "title": "Electric Scooter",
+  "description": "Electric Scooter, Widgets.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.45.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/electric-scooter/entries/electric-scooter.tsx",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/electric-scooter\";\n",
+      "type": "registry:component",
+      "target": "components/nam/electric-scooter/entries/electric-scooter.tsx"
+    },
+    {
+      "path": "registry-collection/electric-scooter/demo/electric-scooter.tsx",
+      "content": "// @ts-nocheck\nimport { ElectricScooterWidget } from \"../components/widgets/electric-scooter-widget\";\nexport default function Demo() { return (<ElectricScooterWidget />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/electric-scooter/demo/electric-scooter.tsx"
+    },
+    {
+      "path": "registry-collection/electric-scooter/lib/nam-utils.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { clsx, type ClassValue } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport { createPortal } from \"react-dom\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n\ntype ImageProps = Omit<ComponentProps<\"img\">, \"src\"> & {\n  src?: string | { src: string };\n  fill?: boolean;\n  priority?: boolean;\n  preload?: boolean;\n  unoptimized?: boolean;\n  quality?: number;\n};\n\n// Plain <img> with the next/image props these components pass.\nexport function PreviewImage({\n  src,\n  fill,\n  style,\n  priority,\n  preload,\n  unoptimized: _unoptimized,\n  quality: _quality,\n  alt = \"\",\n  ...props\n}: ImageProps) {\n  return (\n    <img\n      {...props}\n      alt={alt}\n      src={typeof src === \"object\" ? src.src : src}\n      loading={priority || preload ? \"eager\" : (props.loading ?? \"lazy\")}\n      style={\n        fill\n          ? { position: \"absolute\", inset: 0, width: \"100%\", height: \"100%\", ...style }\n          : style\n      }\n    />\n  );\n}\n\nexport function PreviewLink(props: ComponentProps<\"a\">) {\n  return <a {...props} />;\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/electric-scooter/lib/nam-utils.tsx"
+    },
+    {
+      "path": "registry-collection/electric-scooter/components/widgets/electric-scooter-widget.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport { forwardRef, type ComponentPropsWithoutRef } from \"react\";\nimport { PreviewImage as Image } from \"../../lib/nam-utils\";\n\nimport { cn } from \"../../lib/cn\";\nimport { Leaf, Bike } from \"lucide-react\";\n\nexport type ElectricScooterWidgetProps = Readonly<\n  {\n    title?: string;\n    date?: string;\n    distance?: string;\n    avgSpeed?: string;\n    duration?: string;\n    image?: string;\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\n// Production-ready Electric Scooter component — styled with Tailwind CSS.\nexport const ElectricScooterWidget = forwardRef<\n  HTMLDivElement,\n  ElectricScooterWidgetProps\n>(\n  (\n    {\n      className,\n      title = \"Electric Scooter\",\n      date = \"12 Aug 2024\",\n      distance = \"3.2km\",\n      avgSpeed = \"18.4km/h\",\n      duration = \"22 min\",\n      image = \"https://opensourceui.in/scooter.png\",\n      ...props\n    },\n    ref,\n  ) => (\n    <div\n      ref={ref}\n      data-slot=\"electric-scooter-widget\"\n      className={cn(\n        \"flex w-72 items-stretch gap-3 rounded-3xl border border-neutral-100 bg-white p-3 font-sans shadow-lg\",\n        className,\n      )}\n      {...props}\n    >\n      <div className=\"relative h-28 w-24 shrink-0 overflow-hidden rounded-2xl bg-neutral-50\">\n        <Image\n          src={image}\n          alt={title}\n          fill\n          className=\"object-contain p-2\"\n          sizes=\"96px\"\n        />\n      </div>\n\n      <div className=\"flex min-w-0 flex-1 flex-col justify-between py-1\">\n        <div className=\"flex items-start justify-between\">\n          <div>\n            <p className=\"text-sm font-bold text-neutral-900\">{title}</p>\n            <p className=\"text-[10px] text-neutral-500\">{date}</p>\n          </div>\n          <Leaf size={14} className=\"text-emerald-500\" aria-hidden />\n        </div>\n\n        <div className=\"grid grid-cols-3 gap-1 border-t border-neutral-100 pt-2\">\n          <div>\n            <p className=\"text-[9px] text-neutral-400\">Distance</p>\n            <p className=\"text-[10px] font-semibold\">{distance}</p>\n          </div>\n          <div>\n            <p className=\"text-[9px] text-neutral-400\">Avg speed</p>\n            <p className=\"text-[10px] font-semibold\">{avgSpeed}</p>\n          </div>\n          <div>\n            <p className=\"text-[9px] text-neutral-400\">Duration</p>\n            <p className=\"flex items-center gap-0.5 text-[10px] font-semibold\">\n              <Bike size={8} />\n              {duration}\n            </p>\n          </div>\n        </div>\n      </div>\n    </div>\n  ),\n);\n\nElectricScooterWidget.displayName = \"ElectricScooterWidget\";\n",
+      "type": "registry:component",
+      "target": "components/nam/electric-scooter/components/widgets/electric-scooter-widget.tsx"
+    },
+    {
+      "path": "registry-collection/electric-scooter/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/electric-scooter/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/electric-scooter/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/electric-scooter/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

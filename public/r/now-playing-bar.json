@@ -1,0 +1,56 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "now-playing-bar",
+  "title": "Now Playing Bar",
+  "description": "Now Playing Bar, Audio.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.45.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/now-playing-bar/entries/now-playing-bar.tsx",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/now-playing-bar\";\n",
+      "type": "registry:component",
+      "target": "components/nam/now-playing-bar/entries/now-playing-bar.tsx"
+    },
+    {
+      "path": "registry-collection/now-playing-bar/demo/now-playing-bar.tsx",
+      "content": "// @ts-nocheck\nimport { NowPlayingBar } from \"../components/audio/now-playing-bar\";\nexport default function Demo() { return (<NowPlayingBar />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/now-playing-bar/demo/now-playing-bar.tsx"
+    },
+    {
+      "path": "registry-collection/now-playing-bar/lib/nam-utils.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { clsx, type ClassValue } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport { createPortal } from \"react-dom\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n\ntype ImageProps = Omit<ComponentProps<\"img\">, \"src\"> & {\n  src?: string | { src: string };\n  fill?: boolean;\n  priority?: boolean;\n  preload?: boolean;\n  unoptimized?: boolean;\n  quality?: number;\n};\n\n// Plain <img> with the next/image props these components pass.\nexport function PreviewImage({\n  src,\n  fill,\n  style,\n  priority,\n  preload,\n  unoptimized: _unoptimized,\n  quality: _quality,\n  alt = \"\",\n  ...props\n}: ImageProps) {\n  return (\n    <img\n      {...props}\n      alt={alt}\n      src={typeof src === \"object\" ? src.src : src}\n      loading={priority || preload ? \"eager\" : (props.loading ?? \"lazy\")}\n      style={\n        fill\n          ? { position: \"absolute\", inset: 0, width: \"100%\", height: \"100%\", ...style }\n          : style\n      }\n    />\n  );\n}\n\nexport function PreviewLink(props: ComponentProps<\"a\">) {\n  return <a {...props} />;\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/now-playing-bar/lib/nam-utils.tsx"
+    },
+    {
+      "path": "registry-collection/now-playing-bar/components/audio/now-playing-bar.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport { forwardRef, type ComponentPropsWithoutRef, useState } from \"react\";\n\nimport { PreviewImage as Image } from \"../../lib/nam-utils\";\n\nimport { cn } from \"../../lib/cn\";\n\nimport { Play, Pause, SkipForward, SkipBack } from \"lucide-react\";\n\nexport type NowPlayingBarProps = Readonly<\n  {\n    title?: string;\n    artist?: string;\n    progress?: number;\n    artwork?: string;\n    defaultPlaying?: boolean;\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\n// Production-ready Now Playing component — styled with Tailwind CSS.\nexport const NowPlayingBar = forwardRef<HTMLDivElement, NowPlayingBarProps>(\n  (\n    {\n      className,\n      title = \"Midnight Dreams\",\n      artist = \"The Weekend\",\n      progress = 60,\n      artwork = \"https://opensourceui.in/background1.webp\",\n      defaultPlaying = true,\n      ...props\n    },\n    ref,\n  ) => {\n    const [playing, setPlaying] = useState(defaultPlaying);\n\n    return (\n      <div\n        ref={ref}\n        data-slot=\"now-playing-bar\"\n        className={cn(\n          \"flex w-80 items-center gap-3 rounded-2xl border border-neutral-800 bg-neutral-950 px-3 py-3 font-sans shadow-lg\",\n          className,\n        )}\n        {...props}\n      >\n        <div\n          data-slot=\"now-playing-bar-artwork\"\n          className=\"relative h-10 w-10 shrink-0 overflow-hidden rounded-lg\"\n        >\n          <Image\n            src={artwork}\n            alt={title}\n            fill\n            sizes=\"40px\"\n            className=\"object-cover\"\n          />\n        </div>\n\n        <div data-slot=\"now-playing-bar-info\" className=\"min-w-0 flex-1\">\n          <p className=\"truncate text-xs font-medium text-white\">{title}</p>\n\n          <p className=\"truncate text-[10px] text-neutral-500\">{artist}</p>\n        </div>\n\n        <div\n          data-slot=\"now-playing-bar-controls\"\n          className=\"flex items-center gap-2\"\n        >\n          <button\n            type=\"button\"\n            aria-label=\"Previous track\"\n            className=\"cursor-pointer text-sm text-neutral-500 transition-colors hover:text-white\"\n          >\n            <SkipBack size={14} />\n          </button>\n\n          <button\n            type=\"button\"\n            aria-label={playing ? \"Pause\" : \"Play\"}\n            onClick={() => setPlaying(!playing)}\n            className=\"flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white text-xs text-neutral-900 transition-transform hover:scale-105\"\n          >\n            {playing ? (\n              <Pause size={14} fill=\"black\" />\n            ) : (\n              <Play size={14} fill=\"black\" />\n            )}\n          </button>\n\n          <button\n            type=\"button\"\n            aria-label=\"Next track\"\n            className=\"cursor-pointer text-sm text-neutral-500 transition-colors hover:text-white\"\n          >\n            <SkipForward size={14} />\n          </button>\n        </div>\n\n        <div\n          data-slot=\"now-playing-bar-progress\"\n          className=\"hidden h-1 w-16 overflow-hidden rounded-full bg-neutral-800 md:block\"\n        >\n          <div\n            className=\"h-full rounded-full bg-emerald-500\"\n            style={{\n              width: `${Math.min(Math.max(progress, 0), 100)}%`,\n            }}\n          />\n        </div>\n      </div>\n    );\n  },\n);\n\nNowPlayingBar.displayName = \"NowPlayingBar\";\n",
+      "type": "registry:component",
+      "target": "components/nam/now-playing-bar/components/audio/now-playing-bar.tsx"
+    },
+    {
+      "path": "registry-collection/now-playing-bar/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/now-playing-bar/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/now-playing-bar/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/now-playing-bar/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

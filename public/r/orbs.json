@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "orbs",
+  "title": "Thinking Orbs",
+  "description": "Thinking Orbs, AI & voice.",
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/agent-status.json"
+  ],
+  "categories": [
+    "ai"
+  ],
+  "type": "registry:component"
+}

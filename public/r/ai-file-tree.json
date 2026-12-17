@@ -1,0 +1,58 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-file-tree",
+  "title": "File Tree",
+  "description": "File Tree, AI agents.",
+  "dependencies": [
+    "class-variance-authority@^0.7.1",
+    "clsx@^2.1.1",
+    "lucide-react@^1.45.0",
+    "radix-ui@^1.8.4",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/ai-file-tree/entries/ai-file-tree.tsx",
+      "content": "\"use client\";\n\nimport { Tooltip } from \"radix-ui\";\nimport { FileTreeDemo as Demo } from \"../faithful/ai-file-tree\";\n\nexport default function Preview() {\n  return <Tooltip.Provider><Demo /></Tooltip.Provider>;\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/ai-file-tree/entries/ai-file-tree.tsx"
+    },
+    {
+      "path": "registry-collection/ai-file-tree/faithful/ai-file-tree.tsx",
+      "content": "// @ts-nocheck\n\"use client\"\n\nimport * as React from \"react\"\nimport { ChevronRightIcon, FileIcon, FolderIcon } from \"lucide-react\"\n\nimport { Button } from \"../styles/radix-rhea/ui/button\"\nimport {\n  Collapsible,\n  CollapsibleContent,\n  CollapsibleTrigger,\n} from \"../styles/radix-rhea/ui/collapsible\"\n\ntype FileNode =\n  | { type: \"file\"; name: string; path: string }\n  | { type: \"folder\"; name: string; path: string; children: FileNode[] }\n\nconst files: FileNode[] = [\n  {\n    type: \"folder\",\n    name: \"app\",\n    path: \"app\",\n    children: [\n      { type: \"file\", name: \"layout.tsx\", path: \"app/layout.tsx\" },\n      { type: \"file\", name: \"page.tsx\", path: \"app/page.tsx\" },\n    ],\n  },\n  {\n    type: \"folder\",\n    name: \"components\",\n    path: \"components\",\n    children: [\n      {\n        type: \"folder\",\n        name: \"ui\",\n        path: \"components/ui\",\n        children: [\n          {\n            type: \"file\",\n            name: \"button.tsx\",\n            path: \"components/ui/button.tsx\",\n          },\n        ],\n      },\n      {\n        type: \"file\",\n        name: \"login-form.tsx\",\n        path: \"components/login-form.tsx\",\n      },\n    ],\n  },\n]\n\nfunction FileTreeNode({\n  node,\n  selected,\n  onSelect,\n}: {\n  node: FileNode\n  selected: string\n  onSelect: (path: string) => void\n}) {\n  switch (node.type) {\n    case \"folder\":\n      return (\n        <Collapsible defaultOpen className=\"group/folder\">\n          <CollapsibleTrigger asChild>\n            <Button\n              variant=\"ghost\"\n              size=\"sm\"\n              className=\"w-full justify-start font-normal aria-expanded:bg-transparent aria-expanded:hover:bg-muted dark:aria-expanded:hover:bg-muted/50\"\n            >\n              <ChevronRightIcon className=\"transition-transform group-data-[state=open]/folder:rotate-90\" />\n              <FolderIcon />\n              {node.name}\n            </Button>\n          </CollapsibleTrigger>\n          <CollapsibleContent>\n            <div className=\"ml-4 flex flex-col\">\n              {node.children.map((child) => (\n                <FileTreeNode\n                  key={child.path}\n                  node={child}\n                  selected={selected}\n                  onSelect={onSelect}\n                />\n              ))}\n            </div>\n          </CollapsibleContent>\n        </Collapsible>\n      )\n    case \"file\":\n      return (\n        <Button\n          variant=\"ghost\"\n          size=\"sm\"\n          className={`w-full justify-start font-normal ${\n            selected === node.path ? \"bg-muted text-accent-foreground\" : \"\"\n          }`}\n          aria-current={selected === node.path ? \"true\" : undefined}\n          onClick={() => onSelect(node.path)}\n        >\n          <FileIcon />\n          {node.name}\n        </Button>\n      )\n    default: {\n      const unreachable: never = node\n      return unreachable\n    }\n  }\n}\n\nexport function FileTreeDemo() {\n  const [selected, setSelected] = React.useState(\"components/ui/button.tsx\")\n\n  return (\n    <div className=\"flex w-full max-w-xs flex-col py-6 text-sm\">\n      {files.map((node) => (\n        <FileTreeNode\n          key={node.path}\n          node={node}\n          selected={selected}\n          onSelect={setSelected}\n        />\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/ai-file-tree/faithful/ai-file-tree.tsx"
+    },
+    {
+      "path": "registry-collection/ai-file-tree/lib/nam-utils.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { clsx, type ClassValue } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport { createPortal } from \"react-dom\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n\ntype ImageProps = Omit<ComponentProps<\"img\">, \"src\"> & {\n  src?: string | { src: string };\n  fill?: boolean;\n  priority?: boolean;\n  preload?: boolean;\n  unoptimized?: boolean;\n  quality?: number;\n};\n\n// Plain <img> with the next/image props these components pass.\nexport function PreviewImage({\n  src,\n  fill,\n  style,\n  priority,\n  preload,\n  unoptimized: _unoptimized,\n  quality: _quality,\n  alt = \"\",\n  ...props\n}: ImageProps) {\n  return (\n    <img\n      {...props}\n      alt={alt}\n      src={typeof src === \"object\" ? src.src : src}\n      loading={priority || preload ? \"eager\" : (props.loading ?? \"lazy\")}\n      style={\n        fill\n          ? { position: \"absolute\", inset: 0, width: \"100%\", height: \"100%\", ...style }\n          : style\n      }\n    />\n  );\n}\n\nexport function PreviewLink(props: ComponentProps<\"a\">) {\n  return <a {...props} />;\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/ai-file-tree/lib/nam-utils.tsx"
+    },
+    {
+      "path": "registry-collection/ai-file-tree/styles/radix-rhea/ui/button.tsx",
+      "content": "// @ts-nocheck\nimport * as React from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { cn } from \"../../../lib/nam-utils\"\nimport { Slot } from \"radix-ui\"\n\nconst buttonVariants = cva(\n  \"nam-button group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap transition-all outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0\",\n  {\n    variants: {\n      variant: {\n        default: \"nam-button-variant-default\",\n        outline: \"nam-button-variant-outline\",\n        secondary: \"nam-button-variant-secondary\",\n        ghost: \"nam-button-variant-ghost\",\n        destructive: \"nam-button-variant-destructive\",\n        link: \"nam-button-variant-link\",\n      },\n      size: {\n        default: \"nam-button-size-default\",\n        xs: \"nam-button-size-xs\",\n        sm: \"nam-button-size-sm\",\n        lg: \"nam-button-size-lg\",\n        icon: \"nam-button-size-icon\",\n        \"icon-xs\": \"nam-button-size-icon-xs\",\n        \"icon-sm\": \"nam-button-size-icon-sm\",\n        \"icon-lg\": \"nam-button-size-icon-lg\",\n      },\n    },\n    defaultVariants: {\n      variant: \"default\",\n      size: \"default\",\n    },\n  }\n)\n\nfunction Button({\n  className,\n  variant = \"default\",\n  size = \"default\",\n  asChild = false,\n  ...props\n}: React.ComponentProps<\"button\"> &\n  VariantProps<typeof buttonVariants> & {\n    asChild?: boolean\n  }) {\n  const Comp = asChild ? Slot.Root : \"button\"\n\n  return (\n    <Comp\n      data-slot=\"button\"\n      data-variant={variant}\n      data-size={size}\n      className={cn(buttonVariants({ variant, size, className }))}\n      {...props}\n    />\n  )\n}\n\nexport { Button, buttonVariants }\n",
+      "type": "registry:component",
+      "target": "components/nam/ai-file-tree/styles/radix-rhea/ui/button.tsx"
+    },
+    {
+      "path": "registry-collection/ai-file-tree/styles/radix-rhea/ui/collapsible.tsx",
+      "content": "// @ts-nocheck\n\"use client\"\n\nimport { Collapsible as CollapsiblePrimitive } from \"radix-ui\"\n\nfunction Collapsible({\n  ...props\n}: React.ComponentProps<typeof CollapsiblePrimitive.Root>) {\n  return <CollapsiblePrimitive.Root data-slot=\"collapsible\" {...props} />\n}\n\nfunction CollapsibleTrigger({\n  ...props\n}: React.ComponentProps<typeof CollapsiblePrimitive.CollapsibleTrigger>) {\n  return (\n    <CollapsiblePrimitive.CollapsibleTrigger\n      data-slot=\"collapsible-trigger\"\n      {...props}\n    />\n  )\n}\n\nfunction CollapsibleContent({\n  ...props\n}: React.ComponentProps<typeof CollapsiblePrimitive.CollapsibleContent>) {\n  return (\n    <CollapsiblePrimitive.CollapsibleContent\n      data-slot=\"collapsible-content\"\n      {...props}\n    />\n  )\n}\n\nexport { Collapsible, CollapsibleTrigger, CollapsibleContent }\n",
+      "type": "registry:component",
+      "target": "components/nam/ai-file-tree/styles/radix-rhea/ui/collapsible.tsx"
+    },
+    {
+      "path": "registry-collection/ai-file-tree/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/core/\n\nMIT License\n\nCopyright (c) 2023 shadcn\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/ai-file-tree/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "ai"
+  ],
+  "type": "registry:block"
+}

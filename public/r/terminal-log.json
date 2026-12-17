@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "terminal-log",
+  "title": "Terminal Log",
+  "description": "Terminal Log, Others.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.45.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/terminal-log/entries/terminal-log.tsx",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/terminal-log\";\n",
+      "type": "registry:component",
+      "target": "components/nam/terminal-log/entries/terminal-log.tsx"
+    },
+    {
+      "path": "registry-collection/terminal-log/demo/terminal-log.tsx",
+      "content": "// @ts-nocheck\nimport { TerminalLogCard } from \"../components/others/terminal-log-card\";\nexport default function Demo() { return (<TerminalLogCard />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/terminal-log/demo/terminal-log.tsx"
+    },
+    {
+      "path": "registry-collection/terminal-log/components/others/terminal-log-card.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport { forwardRef, type ComponentPropsWithoutRef } from \"react\";\n\nimport { cn } from \"../../lib/cn\";\n\nimport { Command } from \"lucide-react\";\n\nexport type TerminalLogLine = {\n  type: \"cmd\" | \"out\" | \"ok\" | \"err\";\n  text: string;\n};\n\nexport type TerminalLogCardProps = Readonly<\n  {\n    title?: string;\n    prompt?: string;\n    lines?: TerminalLogLine[];\n    status?: string;\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\nconst defaultLines: TerminalLogLine[] = [\n  { type: \"cmd\", text: \"npx appui add metric-card\" },\n  { type: \"out\", text: \"Resolving dependencies...\" },\n  { type: \"ok\", text: \"✓ Copied MetricCard.tsx\" },\n  { type: \"ok\", text: \"✓ Updated tailwind.config\" },\n  { type: \"out\", text: \"Done in 1.8s\" },\n];\n\nconst lineColors: Record<TerminalLogLine[\"type\"], string> = {\n  cmd: \"text-emerald-400\",\n  out: \"text-neutral-500\",\n  ok: \"text-sky-400\",\n  err: \"text-rose-400\",\n};\n\n// Production-ready Terminal Log component — styled with Tailwind CSS.\nexport const TerminalLogCard = forwardRef<HTMLDivElement, TerminalLogCardProps>(\n  (\n    {\n      className,\n      title = \"appui — zsh\",\n      prompt = \"~\",\n      lines = defaultLines,\n      status = \"ready\",\n      ...props\n    },\n    ref,\n  ) => (\n    <div\n      ref={ref}\n      data-slot=\"terminal-log-card\"\n      className={cn(\n        \"w-sm overflow-hidden rounded-xl border border-neutral-800 bg-[#0d0d0d] font-mono text-[11px] shadow-2xl shadow-black/40 md:max-w-xs\",\n        className,\n      )}\n      {...props}\n    >\n      <div\n        data-slot=\"terminal-log-card-header\"\n        className=\"flex items-center gap-2 border-b border-neutral-800 px-3 py-2\"\n      >\n        <div className=\"flex gap-1.5\">\n          <span className=\"h-2.5 w-2.5 rounded-full bg-[#ff5f57]\" />\n          <span className=\"h-2.5 w-2.5 rounded-full bg-[#febc2e]\" />\n          <span className=\"h-2.5 w-2.5 rounded-full bg-[#28c840]\" />\n        </div>\n        <span className=\"flex-1 truncate text-center text-[10px] text-neutral-600\">\n          {title}\n        </span>\n        <Command size={10} className=\"text-neutral-700\" />\n      </div>\n\n      <div\n        data-slot=\"terminal-log-card-body\"\n        className=\"space-y-1 px-3 py-3 leading-relaxed\"\n      >\n        {lines.map((line) => (\n          <p\n            key={`${line.type}-${line.text}`}\n            data-slot=\"terminal-log-card-line\"\n            className={cn(\"break-all\", lineColors[line.type])}\n          >\n            {line.type === \"cmd\" && (\n              <span className=\"text-neutral-600\">{prompt} </span>\n            )}\n            {line.text}\n          </p>\n        ))}\n        <p className=\"text-neutral-600\">\n          <span className=\"text-emerald-500\">{prompt}</span>\n          <span className=\"ml-1 inline-block h-3 w-1.5 animate-pulse bg-emerald-400\" />\n        </p>\n      </div>\n\n      <div\n        data-slot=\"terminal-log-card-footer\"\n        className=\"border-t border-neutral-800/80 px-3 py-1.5 text-[9px] text-neutral-600\"\n      >\n        {status}\n      </div>\n    </div>\n  ),\n);\n\nTerminalLogCard.displayName = \"TerminalLogCard\";\n",
+      "type": "registry:component",
+      "target": "components/nam/terminal-log/components/others/terminal-log-card.tsx"
+    },
+    {
+      "path": "registry-collection/terminal-log/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/terminal-log/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/terminal-log/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/terminal-log/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "data"
+  ],
+  "type": "registry:component"
+}

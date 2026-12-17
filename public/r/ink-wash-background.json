@@ -1,0 +1,49 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ink-wash-background",
+  "title": "Ink Wash",
+  "description": "Ink Wash, Gradient backgrounds.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/ink-wash-background/entries/ink-wash-background.tsx",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/ink-wash-background\";\n",
+      "type": "registry:component",
+      "target": "components/nam/ink-wash-background/entries/ink-wash-background.tsx"
+    },
+    {
+      "path": "registry-collection/ink-wash-background/demo/ink-wash-background.tsx",
+      "content": "// @ts-nocheck\nimport { InkWashBackground } from \"../components/background-gradient/ink-wash-background\";\nexport default function Demo() { return (<InkWashBackground className=\"flex h-full min-h-96 w-full items-center justify-center md:min-h-120\">\n        <p className=\"font-serif text-2xl text-neutral-900\">Your content</p>\n      </InkWashBackground>); }\n",
+      "type": "registry:component",
+      "target": "components/nam/ink-wash-background/demo/ink-wash-background.tsx"
+    },
+    {
+      "path": "registry-collection/ink-wash-background/components/background-gradient/ink-wash-background.tsx",
+      "content": "// @ts-nocheck\nimport { forwardRef, type HTMLAttributes, type ReactNode } from \"react\";\n\nimport { cn } from \"../../lib/cn\";\n\nexport interface InkWashBackgroundProps extends HTMLAttributes<HTMLDivElement> {\n  children?: ReactNode;\n}\n\nconst InkWashBackground = forwardRef<HTMLDivElement, InkWashBackgroundProps>(\n  ({ children, className, ...props }, ref) => {\n    return (\n      <div\n        ref={ref}\n        data-slot=\"ink-wash-background\"\n        className={cn(\n          \"relative isolate overflow-hidden bg-[#FAFAF8]\",\n          className,\n        )}\n        {...props}\n      >\n        <div\n          aria-hidden=\"true\"\n          className=\"pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_0%,#FFFFFF_0%,#FAFAF8_55%,#F5F5F2_100%)]\"\n        />\n\n        <div\n          aria-hidden=\"true\"\n          className=\"pointer-events-none absolute -inset-4 -z-10 blur-2xl\"\n        >\n          <div className=\"absolute top-[6%] left-[8%] h-[48%] w-[56%] rounded-[42%_58%_64%_36%] bg-[#A8A29E] opacity-18\" />\n          <div className=\"absolute top-[28%] right-[6%] h-[42%] w-[50%] rounded-[58%_42%_38%_62%] bg-[#78716C] opacity-14\" />\n          <div className=\"absolute bottom-[4%] left-[24%] h-[46%] w-[54%] rounded-[36%_64%_58%_42%] bg-[#57534E] opacity-12\" />\n          <div className=\"absolute right-[22%] bottom-[18%] h-[32%] w-[38%] rounded-[64%_36%_42%_58%] bg-[#A8A29E] opacity-16\" />\n        </div>\n\n        <div\n          aria-hidden=\"true\"\n          className=\"pointer-events-none absolute inset-0 -z-10 [background-image:radial-gradient(circle_at_center,#292524_1px,transparent_1px)] [background-size:5px_5px] opacity-[0.025]\"\n        />\n\n        {children}\n      </div>\n    );\n  },\n);\n\nInkWashBackground.displayName = \"InkWashBackground\";\n\nexport { InkWashBackground };\n",
+      "type": "registry:component",
+      "target": "components/nam/ink-wash-background/components/background-gradient/ink-wash-background.tsx"
+    },
+    {
+      "path": "registry-collection/ink-wash-background/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/ink-wash-background/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/ink-wash-background/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/ink-wash-background/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

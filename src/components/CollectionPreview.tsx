@@ -30,18 +30,3 @@ export function LivePreviewCard({ item }: { item: CatalogItem }) {
     </div>
   );
 }
-
-export function CollectionPreview({ item }: { item: CatalogItem }) {
-  const entry = item.collection;
-  if (!entry) return null;
-
-  return (
-    <>
-      <div className="collection-preview-bar">
-        <span>{entry.topic}</span>
-      </div>
-
-      <DirectDemo item={item} />
-    </>
-  );
-}

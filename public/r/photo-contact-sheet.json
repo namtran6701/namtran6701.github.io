@@ -1,0 +1,55 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "photo-contact-sheet",
+  "title": "Photo Contact Sheet",
+  "description": "Photo Contact Sheet, Gallery.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/photo-contact-sheet/entries/photo-contact-sheet.tsx",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/photo-contact-sheet\";\n",
+      "type": "registry:component",
+      "target": "components/nam/photo-contact-sheet/entries/photo-contact-sheet.tsx"
+    },
+    {
+      "path": "registry-collection/photo-contact-sheet/demo/photo-contact-sheet.tsx",
+      "content": "// @ts-nocheck\nimport { PhotoContactSheetCard } from \"../components/gallery/photo-contact-sheet-card\";\nexport default function Demo() { return (<PhotoContactSheetCard />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/photo-contact-sheet/demo/photo-contact-sheet.tsx"
+    },
+    {
+      "path": "registry-collection/photo-contact-sheet/lib/nam-utils.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { clsx, type ClassValue } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport { createPortal } from \"react-dom\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n\ntype ImageProps = Omit<ComponentProps<\"img\">, \"src\"> & {\n  src?: string | { src: string };\n  fill?: boolean;\n  priority?: boolean;\n  preload?: boolean;\n  unoptimized?: boolean;\n  quality?: number;\n};\n\n// Plain <img> with the next/image props these components pass.\nexport function PreviewImage({\n  src,\n  fill,\n  style,\n  priority,\n  preload,\n  unoptimized: _unoptimized,\n  quality: _quality,\n  alt = \"\",\n  ...props\n}: ImageProps) {\n  return (\n    <img\n      {...props}\n      alt={alt}\n      src={typeof src === \"object\" ? src.src : src}\n      loading={priority || preload ? \"eager\" : (props.loading ?? \"lazy\")}\n      style={\n        fill\n          ? { position: \"absolute\", inset: 0, width: \"100%\", height: \"100%\", ...style }\n          : style\n      }\n    />\n  );\n}\n\nexport function PreviewLink(props: ComponentProps<\"a\">) {\n  return <a {...props} />;\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/photo-contact-sheet/lib/nam-utils.tsx"
+    },
+    {
+      "path": "registry-collection/photo-contact-sheet/components/gallery/photo-contact-sheet-card.tsx",
+      "content": "// @ts-nocheck\nimport { PreviewImage as Image } from \"../../lib/nam-utils\";\nimport { forwardRef, type ComponentPropsWithoutRef } from \"react\";\n\nimport { cn } from \"../../lib/cn\";\n\nexport type ContactSheetFrame = {\n  src: string;\n  number: string;\n};\n\nexport type PhotoContactSheetCardProps = Readonly<\n  {\n    rollLabel?: string;\n    frames?: ContactSheetFrame[];\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\nconst defaultFrames: ContactSheetFrame[] = [\n  { src: \"https://opensourceui.in/background5.webp\", number: \"01\" },\n  { src: \"https://opensourceui.in/background1.webp\", number: \"03\" },\n  { src: \"https://opensourceui.in/wallpaper-11.png\", number: \"04\" },\n  { src: \"https://opensourceui.in/wallpaper-2.png\", number: \"02\" },\n];\n\n// Production-ready Photo Contact Sheet component — styled with Tailwind CSS.\nexport const PhotoContactSheetCard = forwardRef<\n  HTMLDivElement,\n  PhotoContactSheetCardProps\n>(\n  (\n    {\n      className,\n      rollLabel = \"Contact sheet — Roll 12A\",\n      frames = defaultFrames,\n      ...props\n    },\n    ref,\n  ) => (\n    <div\n      ref={ref}\n      data-slot=\"photo-contact-sheet-card\"\n      className={cn(\"w-xs bg-neutral-100 p-3 font-mono\", className)}\n      {...props}\n    >\n      <p className=\"mb-2 text-[9px] tracking-wider text-neutral-500 uppercase\">\n        {rollLabel}\n      </p>\n      <div className=\"grid grid-cols-2 gap-2\">\n        {frames.map((frame) => (\n          <div\n            key={frame.number}\n            className=\"group relative aspect-4/5 overflow-hidden border border-neutral-300 bg-white\"\n          >\n            <Image\n              src={frame.src}\n              alt={`Frame ${frame.number}`}\n              fill\n              sizes=\"160px\"\n              className=\"object-cover transition-transform duration-500 group-hover:scale-105\"\n            />\n            <span className=\"absolute top-1 left-1 bg-white/90 px-1 py-px text-[8px] font-bold text-neutral-800\">\n              {frame.number}\n            </span>\n          </div>\n        ))}\n      </div>\n    </div>\n  ),\n);\n\nPhotoContactSheetCard.displayName = \"PhotoContactSheetCard\";\n",
+      "type": "registry:component",
+      "target": "components/nam/photo-contact-sheet/components/gallery/photo-contact-sheet-card.tsx"
+    },
+    {
+      "path": "registry-collection/photo-contact-sheet/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/photo-contact-sheet/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/photo-contact-sheet/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/photo-contact-sheet/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

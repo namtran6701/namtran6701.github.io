@@ -1,0 +1,49 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hard-shadow-polaroid-frame",
+  "title": "Hard Shadow Polaroid Frame",
+  "description": "Hard Shadow Polaroid Frame, Frames.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/hard-shadow-polaroid-frame/entries/hard-shadow-polaroid-frame.tsx",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/hard-shadow-polaroid-frame\";\n",
+      "type": "registry:component",
+      "target": "components/nam/hard-shadow-polaroid-frame/entries/hard-shadow-polaroid-frame.tsx"
+    },
+    {
+      "path": "registry-collection/hard-shadow-polaroid-frame/demo/hard-shadow-polaroid-frame.tsx",
+      "content": "// @ts-nocheck\nimport { HardShadowPolaroidFrame } from \"../components/frames/hard-shadow-polaroid-frame\";\nexport default function Demo() { return (<HardShadowPolaroidFrame\n        skeleton\n        caption=\"Bidyut Kundu\"\n        className=\"max-w-none\"\n      />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/hard-shadow-polaroid-frame/demo/hard-shadow-polaroid-frame.tsx"
+    },
+    {
+      "path": "registry-collection/hard-shadow-polaroid-frame/components/frames/hard-shadow-polaroid-frame.tsx",
+      "content": "// @ts-nocheck\nimport {\n  forwardRef,\n  type ComponentPropsWithoutRef,\n  type CSSProperties,\n  type ReactNode,\n} from \"react\";\n\nimport { cn } from \"../../lib/cn\";\n\nconst MEDIA_SLOT =\n  \"[&_img]:block [&_img]:size-full [&_img]:object-cover [&_video]:block [&_video]:size-full [&_video]:object-cover [&_iframe]:block [&_iframe]:size-full [&_iframe]:border-0\";\n\nfunction toCssSize(value: string | number) {\n  return typeof value === \"number\" ? `${value}px` : value;\n}\n\nfunction MediaSkeleton() {\n  return (\n    <div className=\"absolute inset-0 overflow-hidden bg-neutral-100\">\n      <div className=\"absolute inset-0 bg-neutral-200/45 motion-safe:animate-pulse\" />\n\n      <div className=\"absolute inset-0 flex items-center justify-center\">\n        <svg\n          viewBox=\"0 0 48 48\"\n          aria-hidden\n          className=\"size-14 text-neutral-300\"\n          fill=\"none\"\n          stroke=\"currentColor\"\n          strokeWidth=\"1.5\"\n        >\n          <rect x=\"4\" y=\"8\" width=\"40\" height=\"32\" rx=\"2\" />\n          <circle cx=\"16\" cy=\"18\" r=\"3\" fill=\"currentColor\" stroke=\"none\" />\n          <path\n            d=\"M8 34l10-9 7 6 6-5 9 8\"\n            strokeLinecap=\"round\"\n            strokeLinejoin=\"round\"\n          />\n        </svg>\n      </div>\n    </div>\n  );\n}\n\nfunction MediaPlaceholder() {\n  return (\n    <div className=\"flex size-full items-center justify-center bg-neutral-100\">\n      <svg\n        viewBox=\"0 0 20 20\"\n        aria-hidden\n        className=\"size-5 text-neutral-300\"\n        fill=\"none\"\n        stroke=\"currentColor\"\n        strokeWidth=\"1.5\"\n      >\n        <rect x=\"2.5\" y=\"4\" width=\"15\" height=\"12\" rx=\"1.5\" />\n        <circle cx=\"7\" cy=\"8.5\" r=\"1.25\" fill=\"currentColor\" stroke=\"none\" />\n        <path\n          d=\"M5.5 14l3.5-3 2.5 2 2-1.5 3 2.5\"\n          strokeLinecap=\"round\"\n          strokeLinejoin=\"round\"\n        />\n      </svg>\n    </div>\n  );\n}\n\nexport type HardShadowPolaroidFrameProps = Readonly<\n  {\n    children?: ReactNode;\n    caption?: string;\n    width?: string | number;\n    mediaClassName?: string;\n    skeleton?: boolean;\n    shadowOffset?: number;\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\nexport const HardShadowPolaroidFrame = forwardRef<\n  HTMLDivElement,\n  HardShadowPolaroidFrameProps\n>(\n  (\n    {\n      className,\n      children,\n      caption,\n      width,\n      mediaClassName,\n      skeleton = false,\n      shadowOffset = 10,\n      style,\n      ...props\n    },\n    ref,\n  ) => {\n    const frameStyle: CSSProperties = {\n      ...(width !== undefined ? { width: toCssSize(width) } : undefined),\n      ...style,\n    };\n\n    const shadowStyle: CSSProperties = {\n      boxShadow: `${shadowOffset}px ${shadowOffset}px 0 0 #171717`,\n    };\n\n    return (\n      <div\n        ref={ref}\n        data-slot=\"hard-shadow-polaroid-frame\"\n        className={cn(\n          \"font-sans\",\n          width === undefined && \"w-64 max-w-full\",\n          className,\n        )}\n        style={frameStyle}\n        {...props}\n      >\n        <div\n          style={{\n            paddingRight: shadowOffset + 2,\n            paddingBottom: shadowOffset + 2,\n          }}\n        >\n          <div\n            className=\"border border-neutral-900 bg-white\"\n            style={shadowStyle}\n          >\n            <div className=\"px-3.5 pt-3.5\">\n              <div\n                className={cn(\n                  \"relative overflow-hidden border border-neutral-900 bg-neutral-50\",\n                  mediaClassName ?? \"aspect-3/4\",\n                )}\n              >\n                <div className={cn(\"absolute inset-0\", MEDIA_SLOT)}>\n                  {skeleton ? (\n                    <MediaSkeleton />\n                  ) : (\n                    (children ?? <MediaPlaceholder />)\n                  )}\n                </div>\n              </div>\n            </div>\n\n            {caption ? (\n              <p className=\"px-3.5 pt-4 pb-9 text-center font-mono text-[13px] tracking-wide text-neutral-900\">\n                {caption}\n              </p>\n            ) : (\n              <div aria-hidden className=\"pb-9\" />\n            )}\n          </div>\n        </div>\n      </div>\n    );\n  },\n);\n\nHardShadowPolaroidFrame.displayName = \"HardShadowPolaroidFrame\";\n",
+      "type": "registry:component",
+      "target": "components/nam/hard-shadow-polaroid-frame/components/frames/hard-shadow-polaroid-frame.tsx"
+    },
+    {
+      "path": "registry-collection/hard-shadow-polaroid-frame/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/hard-shadow-polaroid-frame/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/hard-shadow-polaroid-frame/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/hard-shadow-polaroid-frame/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

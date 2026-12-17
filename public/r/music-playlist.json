@@ -1,0 +1,56 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "music-playlist",
+  "title": "Music Playlist",
+  "description": "Music Playlist, Audio.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.45.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/music-playlist/entries/music-playlist.tsx",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/music-playlist\";\n",
+      "type": "registry:component",
+      "target": "components/nam/music-playlist/entries/music-playlist.tsx"
+    },
+    {
+      "path": "registry-collection/music-playlist/demo/music-playlist.tsx",
+      "content": "// @ts-nocheck\nimport { MusicPlaylistCard } from \"../components/audio/music-playlist-card\";\nexport default function Demo() { return (<MusicPlaylistCard />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/music-playlist/demo/music-playlist.tsx"
+    },
+    {
+      "path": "registry-collection/music-playlist/lib/nam-utils.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { clsx, type ClassValue } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport { createPortal } from \"react-dom\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n\ntype ImageProps = Omit<ComponentProps<\"img\">, \"src\"> & {\n  src?: string | { src: string };\n  fill?: boolean;\n  priority?: boolean;\n  preload?: boolean;\n  unoptimized?: boolean;\n  quality?: number;\n};\n\n// Plain <img> with the next/image props these components pass.\nexport function PreviewImage({\n  src,\n  fill,\n  style,\n  priority,\n  preload,\n  unoptimized: _unoptimized,\n  quality: _quality,\n  alt = \"\",\n  ...props\n}: ImageProps) {\n  return (\n    <img\n      {...props}\n      alt={alt}\n      src={typeof src === \"object\" ? src.src : src}\n      loading={priority || preload ? \"eager\" : (props.loading ?? \"lazy\")}\n      style={\n        fill\n          ? { position: \"absolute\", inset: 0, width: \"100%\", height: \"100%\", ...style }\n          : style\n      }\n    />\n  );\n}\n\nexport function PreviewLink(props: ComponentProps<\"a\">) {\n  return <a {...props} />;\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/music-playlist/lib/nam-utils.tsx"
+    },
+    {
+      "path": "registry-collection/music-playlist/components/audio/music-playlist-card.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport { forwardRef, useState, type ComponentPropsWithoutRef } from \"react\";\n\nimport { PreviewImage as Image } from \"../../lib/nam-utils\";\n\nimport { cn } from \"../../lib/cn\";\n\nimport { Pause, Play } from \"lucide-react\";\n\nexport type PlaylistTrack = {\n  title: string;\n  artist: string;\n  duration: string;\n};\n\nexport type MusicPlaylistCardProps = Readonly<\n  {\n    coverImage?: string;\n    playlistType?: string;\n    title?: string;\n    songCount?: string;\n    totalDuration?: string;\n    tracks?: PlaylistTrack[];\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\n// Production-ready Music Playlist component — styled with Tailwind CSS.\nexport const MusicPlaylistCard = forwardRef<\n  HTMLDivElement,\n  MusicPlaylistCardProps\n>(\n  (\n    {\n      className,\n      coverImage = \"https://opensourceui.in/background1.webp\",\n      playlistType = \"Playlist\",\n      title = \"Chill Vibes\",\n      songCount = \"24 songs\",\n      totalDuration = \"1h 32m\",\n      tracks = [\n        {\n          title: \"Blinding Lights\",\n          artist: \"The Weekend\",\n          duration: \"3:20\",\n        },\n        {\n          title: \"Save Your Tears\",\n          artist: \"The Weekend\",\n          duration: \"3:35\",\n        },\n        {\n          title: \"Starboy\",\n          artist: \"The Weekend\",\n          duration: \"3:50\",\n        },\n      ],\n      ...props\n    },\n    ref,\n  ) => {\n    const [playingIndex, setPlayingIndex] = useState<number | null>(null);\n\n    const toggleTrack = (index: number) => {\n      setPlayingIndex((prev) => (prev === index ? null : index));\n    };\n\n    return (\n      <div\n        ref={ref}\n        data-slot=\"music-playlist-card\"\n        className={cn(\n          \"w-72 overflow-hidden rounded-2xl border border-neutral-100 bg-white font-sans shadow-lg\",\n          className,\n        )}\n        {...props}\n      >\n        <div data-slot=\"music-playlist-card-header\" className=\"flex gap-3 p-4\">\n          <div\n            data-slot=\"music-playlist-card-cover\"\n            className=\"relative h-16 w-16 shrink-0 overflow-hidden rounded-xl shadow-sm\"\n          >\n            <Image\n              src={coverImage}\n              alt={title}\n              fill\n              sizes=\"64px\"\n              className=\"object-cover\"\n            />\n          </div>\n\n          <div data-slot=\"music-playlist-card-info\">\n            <p className=\"font-mono text-[10px] tracking-wider text-neutral-400 uppercase\">\n              {playlistType}\n            </p>\n\n            <h3 className=\"mt-0.5 text-sm font-semibold text-neutral-900\">\n              {title}\n            </h3>\n\n            <p className=\"mt-0.5 text-[11px] text-neutral-500\">\n              {songCount} · {totalDuration}\n            </p>\n          </div>\n        </div>\n\n        <div\n          data-slot=\"music-playlist-card-tracks\"\n          className=\"divide-y divide-neutral-50\"\n        >\n          {tracks.map((track, index) => {\n            const isPlaying = playingIndex === index;\n\n            return (\n              <button\n                key={`${track.title}-${track.artist}`}\n                type=\"button\"\n                onClick={() => toggleTrack(index)}\n                data-slot=\"music-playlist-card-track\"\n                className={cn(\n                  \"group flex w-full cursor-pointer items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-neutral-50\",\n                  isPlaying && \"bg-emerald-50/80\",\n                )}\n              >\n                <span\n                  className={cn(\n                    \"w-4 font-mono text-[10px] text-neutral-400\",\n                    isPlaying ? \"hidden\" : \"group-hover:hidden\",\n                  )}\n                >\n                  {index + 1}\n                </span>\n\n                <span\n                  className={cn(\n                    \"w-4 text-[10px] text-emerald-600\",\n                    isPlaying ? \"block\" : \"hidden group-hover:block\",\n                  )}\n                >\n                  {isPlaying ? (\n                    <Pause size={12} fill=\"green\" />\n                  ) : (\n                    <Play size={12} fill=\"green\" />\n                  )}\n                </span>\n\n                <div className=\"min-w-0 flex-1\">\n                  <p\n                    className={cn(\n                      \"truncate text-xs font-medium\",\n                      isPlaying ? \"text-emerald-700\" : \"text-neutral-800\",\n                    )}\n                  >\n                    {track.title}\n                  </p>\n\n                  <p className=\"text-[10px] text-neutral-400\">{track.artist}</p>\n                </div>\n\n                <span className=\"font-mono text-[10px] text-neutral-400\">\n                  {track.duration}\n                </span>\n              </button>\n            );\n          })}\n        </div>\n      </div>\n    );\n  },\n);\n\nMusicPlaylistCard.displayName = \"MusicPlaylistCard\";\n",
+      "type": "registry:component",
+      "target": "components/nam/music-playlist/components/audio/music-playlist-card.tsx"
+    },
+    {
+      "path": "registry-collection/music-playlist/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/music-playlist/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/music-playlist/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/music-playlist/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

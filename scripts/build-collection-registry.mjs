@@ -1,7 +1,7 @@
-// Generate registry-collection.json and its sources from every collection
-// design, using the same export as the gallery's copy button. Runs after the
-// main registry build, since designs that wrap a registry component read
-// public/r. Output is built with: shadcn build registry-collection.json
+// Generate registry-collection.json, the full collection: every item in
+// registry.json plus every design in collection/library. Runs after shadcn
+// build, since designs that wrap a registry component read public/r. Output is
+// built with: shadcn build registry-collection.json
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -61,6 +61,9 @@ const write = (file, content) => {
   return `${srcDir}/${file}`;
 };
 
+const registry = JSON.parse(
+  fs.readFileSync(path.join(root, "registry.json"), "utf8"),
+);
 const items = [];
 
 for (const design of catalog) {
@@ -72,7 +75,7 @@ for (const design of catalog) {
     name: design.slug,
     type: design.kind === "blocks" ? "registry:block" : "registry:component",
     title: design.title,
-    description: `${design.title} from the ${design.topic} collection. Not reviewed against the Nam design principles.`,
+    description: `${design.title}, ${design.topic}.`,
     categories: [design.group],
   };
 
@@ -111,7 +114,7 @@ for (const design of catalog) {
     dependencies: dependencyList(result.dependencies).filter(
       (dep) => !/^(tailwindcss|tw-animate-css|shadcn)(@|$)/.test(dep),
     ),
-    registryDependencies: [`${baseUrl}/collection/${stylesName}.json`],
+    registryDependencies: [`${baseUrl}/${stylesName}.json`],
   });
 }
 
@@ -170,7 +173,7 @@ items.unshift({
   type: "registry:theme",
   title: "Nam collection styles",
   description:
-    "Tokens, animations, and core component classes. Every collection design installs it.",
+    "Tokens, animations, and component classes that many designs build on.",
   dependencies: ["tw-animate-css", "shadcn"],
   registryDependencies: [`${baseUrl}/nam-theme.json`],
   cssVars: theme,
@@ -193,14 +196,11 @@ items.unshift({
 fs.writeFileSync(
   path.join(root, "registry-collection.json"),
   `${JSON.stringify(
-    {
-      $schema: "https://ui.shadcn.com/schema/registry.json",
-      name: "nam-design-system-collection",
-      homepage: "https://github.com/namtran6701",
-      items,
-    },
+    { ...registry, items: [...registry.items, ...items] },
     null,
     2,
   )}\n`,
 );
-console.log(`Generated ${items.length} collection registry items.`);
+console.log(
+  `Generated ${registry.items.length + items.length} registry items.`,
+);

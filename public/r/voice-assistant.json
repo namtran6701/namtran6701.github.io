@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "voice-assistant",
+  "title": "Voice Assistant",
+  "description": "Voice Assistant, Widgets.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.45.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/voice-assistant/entries/voice-assistant.tsx",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/voice-assistant\";\n",
+      "type": "registry:component",
+      "target": "components/nam/voice-assistant/entries/voice-assistant.tsx"
+    },
+    {
+      "path": "registry-collection/voice-assistant/demo/voice-assistant.tsx",
+      "content": "// @ts-nocheck\nimport { VoiceAssistantWidget } from \"../components/widgets/voice-assistant-widget\";\nexport default function Demo() { return (<VoiceAssistantWidget />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/voice-assistant/demo/voice-assistant.tsx"
+    },
+    {
+      "path": "registry-collection/voice-assistant/components/widgets/voice-assistant-widget.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport {\n  forwardRef,\n  useEffect,\n  useState,\n  type ComponentPropsWithoutRef,\n} from \"react\";\n\nimport { cn } from \"../../lib/cn\";\nimport { Mic } from \"lucide-react\";\n\nconst WAVEFORM_BAR_COUNT = 16;\n\n// Fixed bar ids (0–15) so list keys stay stable while heights animate.\nconst WAVEFORM_BAR_IDS = Array.from(\n  { length: WAVEFORM_BAR_COUNT },\n  (_, bar) => bar,\n);\n\nconst IDLE_BAR_HEIGHT = 12;\nconst RESTING_BAR_HEIGHT = 20;\n\nexport type VoiceAssistantWidgetProps = Readonly<\n  {\n    // Shown below the mic button while listening is active.\n    label?: string;\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\nexport const VoiceAssistantWidget = forwardRef<\n  HTMLDivElement,\n  VoiceAssistantWidgetProps\n>(({ className, label = \"Listening…\", ...props }, ref) => {\n  const [active, setActive] = useState(false);\n  const [levels, setLevels] = useState<number[]>(() =>\n    WAVEFORM_BAR_IDS.map(() => RESTING_BAR_HEIGHT),\n  );\n\n  // Simulate live mic levels while active; settle to short bars when idle.\n  useEffect(() => {\n    if (!active) {\n      setLevels(WAVEFORM_BAR_IDS.map(() => IDLE_BAR_HEIGHT));\n      return;\n    }\n\n    const timer = globalThis.setInterval(() => {\n      setLevels(WAVEFORM_BAR_IDS.map(() => 15 + Math.random() * 55));\n    }, 100);\n\n    return () => globalThis.clearInterval(timer);\n  }, [active]);\n\n  return (\n    <div\n      ref={ref}\n      data-slot=\"voice-assistant-widget\"\n      className={cn(\n        \"flex h-44 w-44 flex-col items-center justify-between overflow-hidden rounded-3xl border border-neutral-100 bg-white p-4 font-sans shadow-lg shadow-black/5 select-none\",\n        className,\n      )}\n      {...props}\n    >\n      <p className=\"text-[10px] font-semibold tracking-widest text-neutral-400 uppercase\">\n        Voice AI\n      </p>\n\n      {/* Equalizer bars — height animates to mimic incoming audio. */}\n      <div className=\"flex h-10 items-end justify-center gap-0.5\">\n        {WAVEFORM_BAR_IDS.map((bar) => (\n          <span\n            key={bar}\n            className={cn(\n              \"w-1 rounded-full transition-all duration-100\",\n              active ? \"bg-neutral-900\" : \"bg-neutral-200\",\n            )}\n            style={{ height: `${levels[bar]}%` }}\n          />\n        ))}\n      </div>\n\n      {/* Tap toggles listening; red = active, dark = idle. */}\n      <button\n        type=\"button\"\n        onClick={() => setActive(!active)}\n        aria-label={active ? \"Stop listening\" : \"Start listening\"}\n        aria-pressed={active}\n        className={cn(\n          \"flex h-12 w-12 cursor-pointer items-center justify-center rounded-full transition-colors active:scale-95\",\n          active ? \"bg-red-500 text-white\" : \"bg-neutral-900 text-white\",\n        )}\n      >\n        <Mic size={18} />\n      </button>\n\n      <p className=\"text-[11px] font-normal text-neutral-600\">\n        {active ? label : \"Tap to speak\"}\n      </p>\n    </div>\n  );\n});\n\nVoiceAssistantWidget.displayName = \"VoiceAssistantWidget\";\n",
+      "type": "registry:component",
+      "target": "components/nam/voice-assistant/components/widgets/voice-assistant-widget.tsx"
+    },
+    {
+      "path": "registry-collection/voice-assistant/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/voice-assistant/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/voice-assistant/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/voice-assistant/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "ai"
+  ],
+  "type": "registry:component"
+}

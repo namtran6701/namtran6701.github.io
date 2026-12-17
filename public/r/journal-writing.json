@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "journal-writing",
+  "title": "Journal Writing",
+  "description": "Journal Writing, Text.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.45.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/journal-writing/entries/journal-writing.tsx",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/journal-writing\";\n",
+      "type": "registry:component",
+      "target": "components/nam/journal-writing/entries/journal-writing.tsx"
+    },
+    {
+      "path": "registry-collection/journal-writing/demo/journal-writing.tsx",
+      "content": "// @ts-nocheck\nimport { JournalWritingCard } from \"../components/text/journal-writing-card\";\nexport default function Demo() { return (<JournalWritingCard />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/journal-writing/demo/journal-writing.tsx"
+    },
+    {
+      "path": "registry-collection/journal-writing/components/text/journal-writing-card.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport {\n  forwardRef,\n  useEffect,\n  useState,\n  type ComponentPropsWithoutRef,\n} from \"react\";\n\nimport { cn } from \"../../lib/cn\";\nimport { Signature } from \"lucide-react\";\n\nexport type JournalWritingCardProps = Readonly<\n  {\n    title?: string;\n    date?: string;\n    placeholder?: string;\n    defaultText?: string;\n    onChange?: (text: string) => void;\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\n// Production-ready Journal Writing component — styled with Tailwind CSS.\nexport const JournalWritingCard = forwardRef<\n  HTMLDivElement,\n  JournalWritingCardProps\n>(\n  (\n    {\n      className,\n      title = \"Morning pages\",\n      date = \"Saturday, Jun 6\",\n      placeholder = \"Write freely. No edits, no judgment…\",\n      defaultText = \"\",\n      onChange,\n      ...props\n    },\n    ref,\n  ) => {\n    const [text, setText] = useState(defaultText);\n    const [saveState, setSaveState] = useState<\"saved\" | \"saving\">(\"saved\");\n    const words = text.trim() ? text.trim().split(/\\s+/).length : 0;\n\n    useEffect(() => {\n      if (!text) {\n        setSaveState(\"saved\");\n        return;\n      }\n\n      setSaveState(\"saving\");\n      const timer = globalThis.setTimeout(() => setSaveState(\"saved\"), 900);\n      return () => globalThis.clearTimeout(timer);\n    }, [text]);\n\n    return (\n      <div\n        ref={ref}\n        data-slot=\"journal-writing-card\"\n        className={cn(\n          \"w-72 overflow-hidden rounded-2xl border border-neutral-100 bg-white font-sans shadow-lg\",\n          className,\n        )}\n        {...props}\n      >\n        <div className=\"flex items-start justify-between gap-3 border-b border-neutral-100 bg-[#f6f2eb] px-4 py-3\">\n          <div className=\"min-w-0\">\n            <p className=\"text-sm leading-tight font-semibold text-neutral-900\">\n              {title}\n            </p>\n            <p className=\"mt-0.5 text-[10px] leading-none text-neutral-700\">\n              {date}\n            </p>\n          </div>\n          <Signature size={14} className=\"mt-0.5 shrink-0 text-neutral-800\" />\n        </div>\n\n        <div\n          className=\"relative min-h-50 bg-white\"\n          style={{\n            backgroundImage:\n              \"repeating-linear-gradient(transparent, transparent 27px, #f0f0f0 27px, #f0f0f0 28px)\",\n            backgroundPosition: \"0 12px\",\n          }}\n        >\n          <textarea\n            value={text}\n            onChange={(e) => {\n              setText(e.target.value);\n              onChange?.(e.target.value);\n            }}\n            placeholder={placeholder}\n            aria-label=\"Journal entry\"\n            data-slot=\"journal-writing-card-input\"\n            className=\"relative z-10 h-50 w-full resize-none scrollbar-none bg-transparent px-4 pt-3 pb-2 font-serif text-[14px] leading-7 text-neutral-800 outline-none [-ms-overflow-style:none] placeholder:text-neutral-300 [&::-webkit-scrollbar]:hidden\"\n          />\n          <div className=\"absolute top-0 left-3 h-full w-px bg-rose-200/80\" />\n        </div>\n\n        <div className=\"flex h-9 items-center justify-between border-t border-neutral-100 px-4\">\n          <span className=\"text-[10px] leading-none text-neutral-400\">\n            {`${words} words`}\n          </span>\n          <div\n            className=\"flex h-4 items-center justify-end gap-1.5\"\n            role=\"status\"\n            aria-live=\"polite\"\n            aria-label={saveState === \"saving\" ? \"Saving\" : \"Saved\"}\n          >\n            {saveState === \"saving\" && (\n              <span className=\"text-[10px] leading-none text-neutral-400\">\n                Saving…\n              </span>\n            )}\n            <span className=\"relative inline-flex h-2 w-2 shrink-0\">\n              {saveState === \"saving\" ? (\n                <>\n                  <span className=\"absolute inset-0 animate-ping rounded-full bg-amber-400 opacity-60\" />\n                  <span className=\"relative inline-flex h-2 w-2 rounded-full bg-amber-500\" />\n                </>\n              ) : (\n                <span className=\"inline-flex h-2 w-2 rounded-full bg-emerald-500\" />\n              )}\n            </span>\n          </div>\n        </div>\n      </div>\n    );\n  },\n);\n\nJournalWritingCard.displayName = \"JournalWritingCard\";\n",
+      "type": "registry:component",
+      "target": "components/nam/journal-writing/components/text/journal-writing-card.tsx"
+    },
+    {
+      "path": "registry-collection/journal-writing/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/journal-writing/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/journal-writing/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/journal-writing/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

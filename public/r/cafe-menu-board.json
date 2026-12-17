@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cafe-menu-board",
+  "title": "Cafe Menu Board",
+  "description": "Cafe Menu Board, Text.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.45.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/cafe-menu-board/entries/cafe-menu-board.tsx",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/cafe-menu-board\";\n",
+      "type": "registry:component",
+      "target": "components/nam/cafe-menu-board/entries/cafe-menu-board.tsx"
+    },
+    {
+      "path": "registry-collection/cafe-menu-board/demo/cafe-menu-board.tsx",
+      "content": "// @ts-nocheck\nimport { CafeMenuBoardCard } from \"../components/text/cafe-menu-board-card\";\nexport default function Demo() { return (<CafeMenuBoardCard />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/cafe-menu-board/demo/cafe-menu-board.tsx"
+    },
+    {
+      "path": "registry-collection/cafe-menu-board/components/text/cafe-menu-board-card.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport { forwardRef, type ComponentPropsWithoutRef } from \"react\";\n\nimport { cn } from \"../../lib/cn\";\nimport { Coffee } from \"lucide-react\";\n\nexport type CafeMenuItem = Readonly<{\n  name: string;\n  price: string;\n  note?: string;\n}>;\n\nexport type CafeMenuBoardCardProps = Readonly<\n  {\n    cafeName?: string;\n    tagline?: string;\n    items?: readonly CafeMenuItem[];\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\nconst DEFAULT_ITEMS: readonly CafeMenuItem[] = [\n  { name: \"Flat White\", price: \"₹180\", note: \"Double shot\" },\n  { name: \"Cold Brew\", price: \"₹210\" },\n  { name: \"Almond Croissant\", price: \"₹160\", note: \"Baked daily\" },\n  { name: \"Matcha Latte\", price: \"₹220\" },\n];\n\nexport const CafeMenuBoardCard = forwardRef<\n  HTMLDivElement,\n  CafeMenuBoardCardProps\n>(\n  (\n    {\n      className,\n      cafeName = \"Corner & Steam\",\n      tagline = \"Small batch · Open till 8\",\n      items = DEFAULT_ITEMS,\n      ...props\n    },\n    ref,\n  ) => {\n    return (\n      <div\n        ref={ref}\n        data-slot=\"cafe-menu-board-card\"\n        className={cn(\n          \"w-80 overflow-hidden rounded-3xl border border-neutral-800 bg-neutral-950 font-sans text-neutral-100 shadow-[0_18px_40px_rgba(0,0,0,0.28)]\",\n          className,\n        )}\n        {...props}\n      >\n        <div className=\"border-b border-neutral-800 px-5 py-4\">\n          <div className=\"flex items-center gap-3\">\n            <div className=\"flex size-10 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-300\">\n              <Coffee size={18} aria-hidden />\n            </div>\n            <div>\n              <h3 className=\"text-base font-semibold tracking-tight\">\n                {cafeName}\n              </h3>\n              <p className=\"text-xs text-neutral-400\">{tagline}</p>\n            </div>\n          </div>\n        </div>\n\n        <ul className=\"space-y-0 px-5 py-4\">\n          {items.map((item, index) => (\n            <li\n              key={item.name}\n              className={cn(\n                \"py-3\",\n                index < items.length - 1\n                  ? \"border-b border-neutral-800/80\"\n                  : undefined,\n              )}\n            >\n              <div className=\"flex items-start justify-between gap-3\">\n                <div className=\"min-w-0\">\n                  <p className=\"text-sm font-medium text-neutral-100\">\n                    {item.name}\n                  </p>\n                  {item.note ? (\n                    <p className=\"mt-0.5 text-[11px] text-neutral-500\">\n                      {item.note}\n                    </p>\n                  ) : null}\n                </div>\n                <p className=\"shrink-0 text-sm font-semibold text-amber-300\">\n                  {item.price}\n                </p>\n              </div>\n            </li>\n          ))}\n        </ul>\n      </div>\n    );\n  },\n);\n\nCafeMenuBoardCard.displayName = \"CafeMenuBoardCard\";\n",
+      "type": "registry:component",
+      "target": "components/nam/cafe-menu-board/components/text/cafe-menu-board-card.tsx"
+    },
+    {
+      "path": "registry-collection/cafe-menu-board/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/cafe-menu-board/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/cafe-menu-board/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/cafe-menu-board/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "navigation"
+  ],
+  "type": "registry:component"
+}

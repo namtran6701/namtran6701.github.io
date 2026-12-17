@@ -1,0 +1,49 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "editorial-staff-profile",
+  "title": "Editorial Staff Profile",
+  "description": "Editorial Staff Profile, Profile.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/editorial-staff-profile/entries/editorial-staff-profile.tsx",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/editorial-staff-profile\";\n",
+      "type": "registry:component",
+      "target": "components/nam/editorial-staff-profile/entries/editorial-staff-profile.tsx"
+    },
+    {
+      "path": "registry-collection/editorial-staff-profile/demo/editorial-staff-profile.tsx",
+      "content": "// @ts-nocheck\nimport { EditorialStaffProfileCard } from \"../components/profile/editorial-staff-profile-card\";\nexport default function Demo() { return (<EditorialStaffProfileCard />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/editorial-staff-profile/demo/editorial-staff-profile.tsx"
+    },
+    {
+      "path": "registry-collection/editorial-staff-profile/components/profile/editorial-staff-profile-card.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport { forwardRef, type ComponentPropsWithoutRef } from \"react\";\n\nimport { cn } from \"../../lib/cn\";\n\nexport type EditorialStaffProfileCardProps = Readonly<\n  {\n    index?: string;\n    name?: string;\n    role?: string;\n    bio?: string;\n    image?: string;\n    imageAlt?: string;\n  } & ComponentPropsWithoutRef<\"article\">\n>;\n\n// Editorial staff index — numbered roster row, not another centered avatar card.\nexport const EditorialStaffProfileCard = forwardRef<\n  HTMLElement,\n  EditorialStaffProfileCardProps\n>(\n  (\n    {\n      className,\n      index = \"01\",\n      name = \"Bidyut Kundu\",\n      role = \"Design editor\",\n      bio = \"Typography, print systems, and the occasional long-form essay on slow tools.\",\n      image = \"https://opensourceui.in/profile-picture.png\",\n      imageAlt,\n      ...props\n    },\n    ref,\n  ) => {\n    const alt = imageAlt ?? name;\n\n    return (\n      <article\n        ref={ref}\n        data-slot=\"editorial-staff-profile-card\"\n        className={cn(\n          \"flex w-72 gap-4 border-l-2 border-neutral-900 bg-white py-4 pr-4 pl-5 font-sans\",\n          className,\n        )}\n        {...props}\n      >\n        <p\n          aria-hidden\n          className=\"w-8 shrink-0 pt-0.5 font-mono text-[11px] leading-none text-neutral-400\"\n        >\n          {index}\n        </p>\n\n        <div className=\"min-w-0 flex-1\">\n          <div className=\"flex items-start justify-between gap-3\">\n            <div className=\"min-w-0\">\n              <h3 className=\"font-serif text-2xl leading-none tracking-tight text-neutral-950\">\n                {name}\n              </h3>\n              <p className=\"mt-2 text-[10px] font-semibold tracking-[0.16em] text-neutral-500 uppercase\">\n                {role}\n              </p>\n            </div>\n\n            <div className=\"size-14 shrink-0 overflow-hidden border border-neutral-200 bg-neutral-100\">\n              {/* eslint-disable-next-line @next/next/no-img-element */}\n              <img src={image} alt={alt} className=\"size-full object-cover\" />\n            </div>\n          </div>\n\n          <p className=\"mt-3 text-xs leading-relaxed text-neutral-600\">{bio}</p>\n        </div>\n      </article>\n    );\n  },\n);\n\nEditorialStaffProfileCard.displayName = \"EditorialStaffProfileCard\";\n",
+      "type": "registry:component",
+      "target": "components/nam/editorial-staff-profile/components/profile/editorial-staff-profile-card.tsx"
+    },
+    {
+      "path": "registry-collection/editorial-staff-profile/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/editorial-staff-profile/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/editorial-staff-profile/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/editorial-staff-profile/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

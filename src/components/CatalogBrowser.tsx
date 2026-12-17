@@ -290,11 +290,7 @@ export function CatalogBrowser({
                                   <ArrowUpRight size={17} aria-hidden="true" />
                                 </a>
                               </h3>
-                              {(item.description || item.collection?.topic) && (
-                                <p>
-                                  {item.description || item.collection?.topic}
-                                </p>
-                              )}
+                              {item.description && <p>{item.description}</p>}
                             </div>
                           </article>
                         ))}
@@ -313,7 +309,7 @@ export function CatalogBrowser({
                               <div className="catalog-row-title">
                                 <h3>{item.title}</h3>
                                 <p id={item.name + "-summary"}>
-                                  {item.description || item.collection?.topic}
+                                  {item.description}
                                 </p>
                               </div>
                               <span className="catalog-meta">

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "workspace-switcher",
+  "title": "Workspace Switcher",
+  "description": "Workspace Switcher, Dropdowns.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.45.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/workspace-switcher/entries/workspace-switcher.tsx",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/workspace-switcher\";\n",
+      "type": "registry:component",
+      "target": "components/nam/workspace-switcher/entries/workspace-switcher.tsx"
+    },
+    {
+      "path": "registry-collection/workspace-switcher/demo/workspace-switcher.tsx",
+      "content": "// @ts-nocheck\nimport { WorkspaceSwitcherDropdown } from \"../components/dropdowns/workspace-switcher-dropdown\";\nexport default function Demo() { return (<WorkspaceSwitcherDropdown />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/workspace-switcher/demo/workspace-switcher.tsx"
+    },
+    {
+      "path": "registry-collection/workspace-switcher/components/dropdowns/workspace-switcher-dropdown.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport {\n  forwardRef,\n  useEffect,\n  useId,\n  useRef,\n  useState,\n  cloneElement,\n  type ComponentPropsWithoutRef,\n  type ReactElement,\n} from \"react\";\n\nimport { cn } from \"../../lib/cn\";\n\nimport { ChevronsUpDown, Plus } from \"lucide-react\";\nimport { NextJs } from \"../../icons/brands/next-js\";\nimport { Vercel } from \"../../icons/brands/vercel\";\nimport { Github } from \"../../icons/brands/github\";\n\nexport type WorkspaceItem = Readonly<{\n  id: string;\n  name?: string;\n  icon?: ReactElement;\n  plan?: string;\n  active?: boolean;\n  separator?: boolean;\n}>;\n\nexport type WorkspaceSwitcherDropdownProps = Readonly<\n  {\n    triggerAriaLabel?: string;\n    menuAriaLabel?: string;\n    createLabel?: string;\n    workspaces?: readonly WorkspaceItem[];\n    onWorkspaceChange?: (workspace: WorkspaceItem) => void;\n    onCreateWorkspace?: () => void;\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\nconst defaultWorkspaces: readonly WorkspaceItem[] = [\n  {\n    id: \"appui\",\n    name: \"App UI\",\n    icon: <NextJs />,\n    plan: \"Pro\",\n    active: true,\n  },\n  {\n    id: \"vercel\",\n    name: \"Vercel Team\",\n    icon: <Vercel />,\n    plan: \"Free\",\n  },\n  {\n    id: \"github\",\n    name: \"Open Source\",\n    icon: <Github />,\n    plan: \"Team\",\n  },\n  { id: \"separator-create\", separator: true },\n  { id: \"create\", name: \"Create workspace\" },\n];\n\ntype WorkspaceRowProps = Readonly<{\n  item: WorkspaceItem;\n  onSelect: (item: WorkspaceItem) => void;\n  createLabel: string;\n}>;\n\nfunction WorkspaceRow({ item, onSelect, createLabel }: WorkspaceRowProps) {\n  if (item.separator) {\n    return <hr className=\"border-0 border-t border-neutral-100\" />;\n  }\n\n  const isCreate = item.id === \"create\";\n\n  return (\n    <button\n      type=\"button\"\n      role=\"menuitem\"\n      aria-label={isCreate ? createLabel : item.name}\n      aria-current={item.active ? \"true\" : undefined}\n      onClick={() => onSelect(item)}\n      className={cn(\n        \"flex w-full cursor-pointer items-center gap-2.5 px-3 py-2 text-left text-[12px] font-medium transition-colors\",\n        item.active\n          ? \"bg-neutral-50 text-neutral-900\"\n          : \"text-neutral-700 hover:bg-neutral-50\",\n      )}\n    >\n      <span className=\"flex size-6 shrink-0 items-center justify-center text-neutral-500\">\n        {isCreate ? (\n          <Plus size={14} strokeWidth={2} />\n        ) : item.icon ? (\n          cloneElement(item.icon as ReactElement<{ size?: number }>, {\n            size: 14,\n          })\n        ) : null}\n      </span>\n      <span className=\"min-w-0 flex-1 truncate\">\n        {isCreate ? createLabel : item.name}\n      </span>\n      {!isCreate && item.plan ? (\n        <span className=\"shrink-0 text-[10px] text-neutral-400\">\n          {item.plan}\n        </span>\n      ) : null}\n    </button>\n  );\n}\n\n// Org switcher — rectangular bar trigger, inline expand menu (same width).\nexport const WorkspaceSwitcherDropdown = forwardRef<\n  HTMLDivElement,\n  WorkspaceSwitcherDropdownProps\n>(\n  (\n    {\n      triggerAriaLabel = \"Switch workspace\",\n      menuAriaLabel = \"Workspace list\",\n      createLabel = \"Create workspace\",\n      workspaces = defaultWorkspaces,\n      onWorkspaceChange,\n      onCreateWorkspace,\n      className,\n      ...props\n    },\n    ref,\n  ) => {\n    const [open, setOpen] = useState(false);\n    const rootRef = useRef<HTMLDivElement>(null);\n    const menuId = useId();\n\n    const activeWorkspace =\n      workspaces.find((w) => w.active && !w.separator) ??\n      workspaces.find((w) => !w.separator && w.id !== \"create\");\n\n    useEffect(() => {\n      const closeOnOutside = (event: globalThis.MouseEvent) => {\n        if (!rootRef.current?.contains(event.target as Node)) {\n          setOpen(false);\n        }\n      };\n\n      const closeOnEscape = (event: KeyboardEvent) => {\n        if (event.key === \"Escape\") setOpen(false);\n      };\n\n      document.addEventListener(\"mousedown\", closeOnOutside);\n      document.addEventListener(\"keydown\", closeOnEscape);\n      return () => {\n        document.removeEventListener(\"mousedown\", closeOnOutside);\n        document.removeEventListener(\"keydown\", closeOnEscape);\n      };\n    }, []);\n\n    const handleWorkspaceSelect = (item: WorkspaceItem) => {\n      setOpen(false);\n      if (item.id === \"create\") {\n        onCreateWorkspace?.();\n      } else {\n        onWorkspaceChange?.(item);\n      }\n    };\n\n    const toggleOpen = () => setOpen((prev) => !prev);\n\n    return (\n      <div\n        ref={ref}\n        data-slot=\"workspace-switcher-dropdown\"\n        className={cn(\"relative inline-block font-sans\", className)}\n        {...props}\n      >\n        <div\n          ref={rootRef}\n          className={cn(\n            \"w-56 overflow-hidden rounded-lg border border-neutral-200 bg-white\",\n            open && \"shadow-[0_12px_32px_-12px_rgba(0,0,0,0.1)]\",\n          )}\n        >\n          <button\n            type=\"button\"\n            aria-label={`${triggerAriaLabel}: ${activeWorkspace?.name ?? \"Workspace\"}`}\n            aria-expanded={open}\n            aria-haspopup=\"menu\"\n            aria-controls={open ? menuId : undefined}\n            onClick={toggleOpen}\n            onKeyDown={(event) => {\n              if (event.key === \"Enter\" || event.key === \" \") {\n                event.preventDefault();\n                toggleOpen();\n              }\n            }}\n            className=\"flex w-full cursor-pointer items-center gap-2.5 px-3 py-2.5 text-left\"\n          >\n            <span className=\"flex size-7 shrink-0 items-center justify-center rounded-md border border-neutral-100 bg-neutral-50\">\n              {activeWorkspace?.icon ? (\n                cloneElement(\n                  activeWorkspace.icon as ReactElement<{ size?: number }>,\n                  { size: 15 },\n                )\n              ) : (\n                <span className=\"text-[10px] font-semibold text-neutral-500\">\n                  {activeWorkspace?.name?.charAt(0) ?? \"W\"}\n                </span>\n              )}\n            </span>\n\n            <span className=\"min-w-0 flex-1\">\n              <span className=\"block truncate text-[12px] font-medium text-neutral-800\">\n                {activeWorkspace?.name ?? \"Workspace\"}\n              </span>\n              {activeWorkspace?.plan ? (\n                <span className=\"mt-0.5 block truncate text-[10px] text-neutral-400\">\n                  {activeWorkspace.plan} plan\n                </span>\n              ) : null}\n            </span>\n\n            <ChevronsUpDown size={14} className=\"shrink-0 text-neutral-400\" />\n          </button>\n\n          {open ? (\n            <div\n              id={menuId}\n              role=\"menu\"\n              aria-label={menuAriaLabel}\n              className=\"border-t border-neutral-100 py-1\"\n            >\n              {workspaces.map((item) => (\n                <WorkspaceRow\n                  key={item.id}\n                  item={item}\n                  createLabel={createLabel}\n                  onSelect={handleWorkspaceSelect}\n                />\n              ))}\n            </div>\n          ) : null}\n        </div>\n      </div>\n    );\n  },\n);\n\nWorkspaceSwitcherDropdown.displayName = \"WorkspaceSwitcherDropdown\";\n",
+      "type": "registry:component",
+      "target": "components/nam/workspace-switcher/components/dropdowns/workspace-switcher-dropdown.tsx"
+    },
+    {
+      "path": "registry-collection/workspace-switcher/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/workspace-switcher/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/workspace-switcher/icons/brands/next-js.tsx",
+      "content": "// @ts-nocheck\nimport { IconProps } from \"../../types/types\";\n\nexport const NextJs = ({\n  size = 14,\n  color = \"currentColor\",\n  className,\n  ...props\n}: IconProps) => (\n  <svg\n    xmlns=\"http://www.w3.org/2000/svg\"\n    viewBox=\"0 0 24 24\"\n    width={size}\n    height={size}\n    fill={color}\n    className={className}\n    {...props}\n  >\n    <path d=\"M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c2.05 0 3.95-.62 5.54-1.67L9.26 9.63v6.5H7.87V7.86h1.74l9.03 11.63A9.97 9.97 0 0 0 22.01 12c0-5.52-4.48-10-10-10Zm4.25 12.13-1.38-1.78V7.86h1.38z\" />\n  </svg>\n);\n",
+      "type": "registry:component",
+      "target": "components/nam/workspace-switcher/icons/brands/next-js.tsx"
+    },
+    {
+      "path": "registry-collection/workspace-switcher/icons/brands/vercel.tsx",
+      "content": "// @ts-nocheck\nimport { IconProps } from \"../../types/types\";\n\nexport const Vercel = ({\n  size = 24,\n  color = \"currentColor\",\n  className,\n  ...props\n}: IconProps) => (\n  <svg\n    xmlns=\"http://www.w3.org/2000/svg\"\n    width={size}\n    height={size}\n    viewBox=\"0 0 24 24\"\n    fill={color}\n    className={className}\n    {...props}\n  >\n    <path d=\"M24 22.525H0l12-21.05 12 21.05z\" />\n  </svg>\n);\n",
+      "type": "registry:component",
+      "target": "components/nam/workspace-switcher/icons/brands/vercel.tsx"
+    },
+    {
+      "path": "registry-collection/workspace-switcher/icons/brands/github.tsx",
+      "content": "// @ts-nocheck\nimport { IconProps } from \"../../types/types\";\n\nexport const Github = ({\n  size = 14,\n  color = \"currentColor\",\n  className,\n  ...props\n}: IconProps) => (\n  <svg\n    xmlns=\"http://www.w3.org/2000/svg\"\n    viewBox=\"0 0 24 24\"\n    width={size}\n    height={size}\n    fill={color}\n    className={className}\n    {...props}\n  >\n    <path d=\"M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z\" />\n  </svg>\n);\n",
+      "type": "registry:component",
+      "target": "components/nam/workspace-switcher/icons/brands/github.tsx"
+    },
+    {
+      "path": "registry-collection/workspace-switcher/types/types.tsx",
+      "content": "// @ts-nocheck\nexport type IconProps = {\n  size?: number | string;\n  color?: string;\n  className?: string;\n} & React.SVGProps<SVGSVGElement>;\n\nexport type RelatedIcon = { name: string; slug: string; category: string };\n\nexport type Props = { params: Promise<{ slug: string }> };\n\nexport type Row = readonly React.ReactNode[];\n",
+      "type": "registry:component",
+      "target": "components/nam/workspace-switcher/types/types.tsx"
+    },
+    {
+      "path": "registry-collection/workspace-switcher/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/workspace-switcher/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "forms"
+  ],
+  "type": "registry:component"
+}

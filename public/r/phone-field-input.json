@@ -1,0 +1,49 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "phone-field-input",
+  "title": "Phone Field Input",
+  "description": "Phone Field Input, Inputs.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/phone-field-input/entries/phone-field-input.tsx",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/phone-field-input\";\n",
+      "type": "registry:component",
+      "target": "components/nam/phone-field-input/entries/phone-field-input.tsx"
+    },
+    {
+      "path": "registry-collection/phone-field-input/demo/phone-field-input.tsx",
+      "content": "// @ts-nocheck\nimport { PhoneFieldInput } from \"../components/inputs/phone-field-input\";\nexport default function Demo() { return (<PhoneFieldInput />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/phone-field-input/demo/phone-field-input.tsx"
+    },
+    {
+      "path": "registry-collection/phone-field-input/components/inputs/phone-field-input.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport {\n  forwardRef,\n  useCallback,\n  useId,\n  useState,\n  type ChangeEvent,\n  type ComponentPropsWithoutRef,\n} from \"react\";\n\nimport { cn } from \"../../lib/cn\";\n\nexport type PhoneFieldInputProps = Readonly<\n  {\n    label?: string;\n    hint?: string;\n    error?: boolean;\n    errorMessage?: string;\n    dialCode?: string;\n    containerClassName?: string;\n  } & Omit<ComponentPropsWithoutRef<\"input\">, \"size\" | \"type\" | \"onChange\">\n> & {\n  onChange?: (value: string, event: ChangeEvent<HTMLInputElement>) => void;\n};\n\nfunction formatPhoneDisplay(raw: string, dialCode: string): string {\n  const digits = raw.replace(/\\D/g, \"\").slice(0, 15);\n  if (dialCode.replace(/\\s/g, \"\") !== \"+1\") return digits;\n  if (digits.length <= 3) return digits;\n  if (digits.length <= 6) {\n    return `(${digits.slice(0, 3)}) ${digits.slice(3)}`;\n  }\n  return `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;\n}\n\nfunction digitsOnly(raw: string): string {\n  return raw.replace(/\\D/g, \"\").slice(0, 15);\n}\n\nexport const PhoneFieldInput = forwardRef<\n  HTMLInputElement,\n  PhoneFieldInputProps\n>(function PhoneFieldInput(\n  {\n    className,\n    containerClassName,\n    id,\n    label = \"Phone number\",\n    hint = \"We will send a verification code by SMS.\",\n    error = false,\n    errorMessage = \"Enter a valid phone number.\",\n    dialCode = \"+1\",\n    disabled,\n    required,\n    value,\n    defaultValue = \"\",\n    autoComplete = \"tel-national\",\n    onChange,\n    ...props\n  },\n  ref,\n) {\n  const generatedId = useId();\n  const inputId = id ?? generatedId;\n  const hintId = `${inputId}-hint`;\n  const errorId = `${inputId}-error`;\n\n  const isControlled = value !== undefined;\n  const [internal, setInternal] = useState(() =>\n    digitsOnly(String(defaultValue)),\n  );\n  const display = isControlled\n    ? formatPhoneDisplay(String(value), dialCode)\n    : formatPhoneDisplay(internal, dialCode);\n\n  const handleChange = useCallback(\n    (event: ChangeEvent<HTMLInputElement>) => {\n      const nextRaw = digitsOnly(event.target.value);\n      if (!isControlled) setInternal(nextRaw);\n      onChange?.(nextRaw, event);\n    },\n    [isControlled, onChange],\n  );\n\n  return (\n    <div\n      data-slot=\"phone-field-input\"\n      data-error={error || undefined}\n      className={cn(\"w-full max-w-sm font-sans\", containerClassName)}\n    >\n      <label\n        htmlFor={inputId}\n        className=\"mb-1.5 block text-sm font-medium text-neutral-900\"\n      >\n        {label}\n        {required ? (\n          <span className=\"ml-0.5 text-rose-500\" aria-hidden>\n            *\n          </span>\n        ) : null}\n      </label>\n\n      <div\n        className={cn(\n          \"flex overflow-hidden rounded-lg border bg-white transition-[border-color] duration-200\",\n          error\n            ? \"border-rose-300 focus-within:border-rose-400\"\n            : \"border-neutral-200 focus-within:border-neutral-900\",\n          disabled && \"bg-neutral-50\",\n        )}\n      >\n        <span\n          aria-hidden\n          className={cn(\n            \"flex shrink-0 items-center border-r border-neutral-200 bg-neutral-50 px-3 font-mono text-sm text-neutral-600\",\n            disabled && \"text-neutral-400\",\n          )}\n        >\n          {dialCode}\n        </span>\n\n        <input\n          ref={ref}\n          id={inputId}\n          type=\"tel\"\n          inputMode=\"tel\"\n          autoComplete={autoComplete}\n          disabled={disabled}\n          required={required}\n          value={display}\n          aria-invalid={error || undefined}\n          aria-describedby={error ? errorId : hint ? hintId : undefined}\n          placeholder=\"(555) 000-0000\"\n          onChange={handleChange}\n          className={cn(\n            \"h-10 min-w-0 flex-1 bg-transparent px-3.5 font-sans text-sm text-neutral-900 ring-0 outline-none placeholder:text-neutral-400 focus:ring-0 disabled:cursor-not-allowed disabled:text-neutral-400\",\n            className,\n          )}\n          {...props}\n        />\n      </div>\n\n      {error ? (\n        <p id={errorId} role=\"alert\" className=\"mt-1.5 text-xs text-rose-600\">\n          {errorMessage}\n        </p>\n      ) : hint ? (\n        <p id={hintId} className=\"mt-1.5 text-xs text-neutral-500\">\n          {hint}\n        </p>\n      ) : null}\n    </div>\n  );\n});\n\nPhoneFieldInput.displayName = \"PhoneFieldInput\";\n",
+      "type": "registry:component",
+      "target": "components/nam/phone-field-input/components/inputs/phone-field-input.tsx"
+    },
+    {
+      "path": "registry-collection/phone-field-input/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/phone-field-input/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/phone-field-input/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/phone-field-input/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "forms"
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ios-map-location",
+  "title": "Ios Map Location",
+  "description": "Ios Map Location, Widgets.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/ios-map-location/entries/ios-map-location.tsx",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/ios-map-location\";\n",
+      "type": "registry:component",
+      "target": "components/nam/ios-map-location/entries/ios-map-location.tsx"
+    },
+    {
+      "path": "registry-collection/ios-map-location/demo/ios-map-location.tsx",
+      "content": "// @ts-nocheck\nimport { IosMapLocationWidget } from \"../components/widgets/ios-map-location-widget\";\nexport default function Demo() { return (<IosMapLocationWidget />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/ios-map-location/demo/ios-map-location.tsx"
+    },
+    {
+      "path": "registry-collection/ios-map-location/components/widgets/ios-map-location-widget.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport { forwardRef, type ComponentPropsWithoutRef } from \"react\";\n\nimport { cn } from \"../../lib/cn\";\n\ntype MapBackgroundProps = Readonly<{\n  className?: string;\n}>;\n\n// Simplified map tiles — water, parks, and roads\nfunction MapBackground({ className }: MapBackgroundProps) {\n  return (\n    <svg\n      viewBox=\"0 0 176 176\"\n      className={cn(\"h-full w-full\", className)}\n      preserveAspectRatio=\"xMidYMid slice\"\n      aria-hidden\n    >\n      <rect width=\"176\" height=\"176\" fill=\"#FAFAFA\" />\n\n      <path\n        d=\"M176 120 C130 108 95 130 55 118 C30 110 10 115 0 108 L0 176 L176 176 Z\"\n        fill=\"#E8F2FA\"\n      />\n      <path\n        d=\"M176 0 L100 0 C88 48 78 96 68 144 L62 176 L176 176 Z\"\n        fill=\"#F0F5EE\"\n      />\n\n      <path\n        d=\"M-10 52 C48 38 96 62 150 46 C168 40 178 44 186 38\"\n        stroke=\"#FFFFFF\"\n        strokeWidth=\"14\"\n        fill=\"none\"\n        strokeLinecap=\"round\"\n      />\n      <path\n        d=\"M-10 98 C42 84 88 108 138 92 C162 84 174 90 186 82\"\n        stroke=\"#FFFFFF\"\n        strokeWidth=\"12\"\n        fill=\"none\"\n        strokeLinecap=\"round\"\n      />\n      <path\n        d=\"M54 -10 C48 42 44 94 40 146 C38 164 36 176 34 186\"\n        stroke=\"#FFFFFF\"\n        strokeWidth=\"11\"\n        fill=\"none\"\n        strokeLinecap=\"round\"\n      />\n      <path\n        d=\"M118 -10 C122 50 126 98 130 146 C132 164 134 176 136 186\"\n        stroke=\"#FFFFFF\"\n        strokeWidth=\"10\"\n        fill=\"none\"\n        strokeLinecap=\"round\"\n      />\n      <path\n        d=\"M16 -10 C28 56 40 108 52 160 C58 172 62 180 66 186\"\n        stroke=\"#FFFFFF\"\n        strokeWidth=\"8\"\n        fill=\"none\"\n        strokeLinecap=\"round\"\n        opacity=\"0.95\"\n      />\n    </svg>\n  );\n}\n\ntype MapPinMarkerProps = Readonly<{\n  city: string;\n}>;\n\n// Centered iOS-blue pin with the city name below it\nfunction MapPinMarker({ city }: MapPinMarkerProps) {\n  return (\n    <div className=\"pointer-events-none absolute inset-0 flex items-center justify-center\">\n      <div className=\"flex flex-col items-center\">\n        <svg\n          width=\"24\"\n          height=\"32\"\n          viewBox=\"0 0 28 36\"\n          aria-hidden\n          className=\"drop-shadow-[0_1px_4px_rgba(0,0,0,0.12)]\"\n        >\n          <path\n            d=\"M14 36C14 36 26 20.5 26 12C26 5.4 20.6 0 14 0S2 5.4 2 12C2 20.5 14 36 14 36Z\"\n            fill=\"#007AFF\"\n          />\n          <circle cx=\"14\" cy=\"12\" r=\"4.5\" fill=\"white\" />\n        </svg>\n        <p className=\"mt-1 text-[11px] leading-none font-semibold text-neutral-800 text-shadow-sm\">\n          {city}\n        </p>\n      </div>\n    </div>\n  );\n}\n\n// city — label shown under the map pin (defaults to \"Kolkata\")\nexport type IosMapLocationWidgetProps = Readonly<\n  {\n    city?: string;\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\n// iOS Maps-style location card — light map background with a centered teardrop pin\nexport const IosMapLocationWidget = forwardRef<\n  HTMLDivElement,\n  IosMapLocationWidgetProps\n>(({ className, city = \"Kolkata\", ...props }, ref) => {\n  return (\n    <div\n      ref={ref}\n      data-slot=\"ios-map-location-widget\"\n      className={cn(\n        \"relative h-44 w-44 max-w-full overflow-hidden rounded-3xl border border-neutral-100 bg-white font-sans shadow-lg shadow-black/5 select-none\",\n        className,\n      )}\n      style={{\n        fontFamily:\n          '-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"SF Pro Display\", sans-serif',\n      }}\n      {...props}\n    >\n      <MapBackground />\n      <MapPinMarker city={city} />\n    </div>\n  );\n});\n\nIosMapLocationWidget.displayName = \"IosMapLocationWidget\";\n",
+      "type": "registry:component",
+      "target": "components/nam/ios-map-location/components/widgets/ios-map-location-widget.tsx"
+    },
+    {
+      "path": "registry-collection/ios-map-location/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/ios-map-location/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/ios-map-location/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/ios-map-location/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "layout"
+  ],
+  "type": "registry:component"
+}

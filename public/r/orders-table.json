@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "orders-table",
+  "title": "Orders Table",
+  "description": "Orders Table, Table.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.45.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://namtran6701.github.io/r/nam-collection-styles.json"
+  ],
+  "files": [
+    {
+      "path": "registry-collection/orders-table/entries/orders-table.tsx",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/orders-table\";\n",
+      "type": "registry:component",
+      "target": "components/nam/orders-table/entries/orders-table.tsx"
+    },
+    {
+      "path": "registry-collection/orders-table/demo/orders-table.tsx",
+      "content": "// @ts-nocheck\nimport { OrdersTable } from \"../components/table/orders-table\";\nexport default function Demo() { return (<OrdersTable />); }\n",
+      "type": "registry:component",
+      "target": "components/nam/orders-table/demo/orders-table.tsx"
+    },
+    {
+      "path": "registry-collection/orders-table/components/table/orders-table.tsx",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport {\n  forwardRef,\n  useMemo,\n  useState,\n  type ComponentPropsWithoutRef,\n} from \"react\";\n\nimport { cn } from \"../../lib/cn\";\nimport { ArrowDown, ArrowUp, ArrowUpDown } from \"lucide-react\";\n\ntype Order = Readonly<{\n  id: string;\n  customer: string;\n  date: string;\n  amount: number;\n  status: \"fulfilled\" | \"processing\" | \"cancelled\";\n}>;\n\nconst ORDERS: Order[] = [\n  {\n    id: \"#3210\",\n    customer: \"Northwind Studio\",\n    date: \"Mar 8\",\n    amount: 248,\n    status: \"fulfilled\",\n  },\n  {\n    id: \"#3209\",\n    customer: \"Harbor Labs\",\n    date: \"Mar 8\",\n    amount: 92,\n    status: \"processing\",\n  },\n  {\n    id: \"#3208\",\n    customer: \"Elm & Co.\",\n    date: \"Mar 7\",\n    amount: 156,\n    status: \"fulfilled\",\n  },\n  {\n    id: \"#3207\",\n    customer: \"Papertrail\",\n    date: \"Mar 6\",\n    amount: 64,\n    status: \"cancelled\",\n  },\n  {\n    id: \"#3206\",\n    customer: \"Studio Nine\",\n    date: \"Mar 5\",\n    amount: 312,\n    status: \"fulfilled\",\n  },\n];\n\ntype SortKey = \"date\" | \"amount\" | \"status\";\ntype SortDir = \"asc\" | \"desc\";\n\nconst STATUS_LABEL: Record<Order[\"status\"], string> = {\n  fulfilled: \"Fulfilled\",\n  processing: \"Processing\",\n  cancelled: \"Cancelled\",\n};\n\nfunction compareOrders(a: Order, b: Order, key: SortKey, dir: SortDir) {\n  const sign = dir === \"asc\" ? 1 : -1;\n  if (key === \"amount\") return (a.amount - b.amount) * sign;\n  if (key === \"status\") return a.status.localeCompare(b.status) * sign;\n  return a.date.localeCompare(b.date) * sign;\n}\n\ntype OrdersTableProps = ComponentPropsWithoutRef<\"div\">;\n\n// E-commerce orders table — sort by date, amount, or status. Common admin dashboard pattern.\nexport const OrdersTable = forwardRef<HTMLDivElement, OrdersTableProps>(\n  function OrdersTable({ className, ...props }, ref) {\n    const [sortKey, setSortKey] = useState<SortKey>(\"date\");\n    const [sortDir, setSortDir] = useState<SortDir>(\"desc\");\n\n    const sorted = useMemo(\n      () => [...ORDERS].sort((a, b) => compareOrders(a, b, sortKey, sortDir)),\n      [sortKey, sortDir],\n    );\n\n    function toggleSort(key: SortKey) {\n      if (sortKey === key) {\n        setSortDir((d) => (d === \"asc\" ? \"desc\" : \"asc\"));\n        return;\n      }\n      setSortKey(key);\n      setSortDir(\"desc\");\n    }\n\n    function SortIcon({ column }: { column: SortKey }) {\n      if (sortKey !== column) {\n        return (\n          <ArrowUpDown className=\"size-3 text-neutral-300\" strokeWidth={2} />\n        );\n      }\n      return sortDir === \"asc\" ? (\n        <ArrowUp className=\"size-3 text-neutral-600\" strokeWidth={2.5} />\n      ) : (\n        <ArrowDown className=\"size-3 text-neutral-600\" strokeWidth={2.5} />\n      );\n    }\n\n    return (\n      <div\n        ref={ref}\n        className={cn(\n          \"w-full max-w-lg overflow-hidden rounded-xl border border-neutral-200 bg-white\",\n          className,\n        )}\n        {...props}\n      >\n        <div className=\"border-b border-neutral-100 px-4 py-3\">\n          <p className=\"text-sm font-semibold text-neutral-900\">\n            Recent orders\n          </p>\n          <p className=\"text-xs text-neutral-500\">Last 7 days</p>\n        </div>\n\n        <div className=\"overflow-x-auto\">\n          <table className=\"w-full min-w-[300px] border-collapse text-left text-sm\">\n            <thead>\n              <tr className=\"text-xs text-neutral-500\">\n                <th className=\"px-4 py-2.5 font-medium\">Order</th>\n                <th className=\"hidden px-3 py-2.5 font-medium md:table-cell\">\n                  Customer\n                </th>\n                <th className=\"px-3 py-2.5 font-medium\">\n                  <button\n                    type=\"button\"\n                    onClick={() => toggleSort(\"date\")}\n                    className=\"inline-flex items-center gap-1 transition-colors hover:text-neutral-700\"\n                  >\n                    Date\n                    <SortIcon column=\"date\" />\n                  </button>\n                </th>\n                <th className=\"px-3 py-2.5 text-right font-medium\">\n                  <button\n                    type=\"button\"\n                    onClick={() => toggleSort(\"amount\")}\n                    className=\"ml-auto inline-flex items-center gap-1 transition-colors hover:text-neutral-700\"\n                  >\n                    Total\n                    <SortIcon column=\"amount\" />\n                  </button>\n                </th>\n                <th className=\"px-4 py-2.5 font-medium\">\n                  <button\n                    type=\"button\"\n                    onClick={() => toggleSort(\"status\")}\n                    className=\"inline-flex items-center gap-1 transition-colors hover:text-neutral-700\"\n                  >\n                    Status\n                    <SortIcon column=\"status\" />\n                  </button>\n                </th>\n              </tr>\n            </thead>\n            <tbody>\n              {sorted.map((order) => (\n                <tr\n                  key={order.id}\n                  className=\"border-t border-neutral-100 transition-colors hover:bg-neutral-50/80\"\n                >\n                  <td className=\"px-4 py-3 font-medium text-neutral-900\">\n                    {order.id}\n                  </td>\n                  <td className=\"hidden px-3 py-3 text-neutral-600 md:table-cell\">\n                    {order.customer}\n                  </td>\n                  <td className=\"px-3 py-3 text-neutral-500\">{order.date}</td>\n                  <td className=\"px-3 py-3 text-right text-neutral-900 tabular-nums\">\n                    ${order.amount.toFixed(2)}\n                  </td>\n                  <td className=\"px-4 py-3 text-xs text-neutral-600\">\n                    {STATUS_LABEL[order.status]}\n                  </td>\n                </tr>\n              ))}\n            </tbody>\n          </table>\n        </div>\n      </div>\n    );\n  },\n);\n\nOrdersTable.displayName = \"OrdersTable\";\n",
+      "type": "registry:component",
+      "target": "components/nam/orders-table/components/table/orders-table.tsx"
+    },
+    {
+      "path": "registry-collection/orders-table/lib/cn.ts",
+      "content": "// @ts-nocheck\nimport { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+      "type": "registry:component",
+      "target": "components/nam/orders-table/lib/cn.ts"
+    },
+    {
+      "path": "registry-collection/orders-table/THIRD_PARTY_NOTICE.txt",
+      "content": "collection/library/widgets/\n\nMIT License\n\nCopyright (c) 2026 Bidyut Kundu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+      "type": "registry:file",
+      "target": "components/nam/orders-table/THIRD_PARTY_NOTICE.txt"
+    }
+  ],
+  "categories": [
+    "data"
+  ],
+  "type": "registry:component"
+}
