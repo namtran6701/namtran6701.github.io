@@ -20,11 +20,17 @@ Underneath all three: clarity without clutter. Never add text to explain what th
 
 **Building UI**
 1. Check the project for an existing design system or component. Reuse before creating.
-2. Read [foundations.md](foundations.md) for tokens: color roles, type styles, spacing, motion.
-3. Read [patterns.md](patterns.md) for the flows involved: forms, loading, feedback, destructive actions, navigation.
-4. Read [components.md](components.md) for each component you build or use.
-5. Read [data.md](data.md) for any chart, KPI tile, data table, or dashboard, and [charts.md](charts.md) to pick the chart form.
-6. Run the checklist below before calling it done.
+2. If the project has nothing suitable, look in the Nam library before writing from scratch. Use the published site, not a local path:
+   - Search: `npx shadcn@latest search https://namtran6701.github.io/r/registry.json -q "<what you need>"`. Try a few short terms; many designs are listed only by name and category.
+   - Read the code: `npx shadcn@latest view https://namtran6701.github.io/r/<name>.json`.
+   - Copy it in: `npx shadcn@latest add https://namtran6701.github.io/r/<name>.json`. This needs shadcn set up in the project, and brings the theme tokens and npm packages along.
+   - The copied code belongs to the project. Adapt it to the project's design system and these principles.
+   - If nothing fits or the site is unavailable, build it from the principles.
+3. Read [foundations.md](foundations.md) for tokens: color roles, type styles, spacing, motion.
+4. Read [patterns.md](patterns.md) for the flows involved: forms, loading, feedback, destructive actions, navigation.
+5. Read [components.md](components.md) for each component you build or use.
+6. Read [data.md](data.md) for any chart, KPI tile, data table, or dashboard, and [charts.md](charts.md) to pick the chart form.
+7. Run the checklist below before calling it done.
 
 **Reviewing UI**
 1. Walk the checklist below, then check the Do/Don't lines in the relevant sections.
