@@ -12,7 +12,7 @@
   "files": [
     {
       "path": "registry-collection/typography/entries/typography.tsx",
-      "content": "import { Tooltip } from \"radix-ui\";\nimport Demo from \"../registry/new-york-v4/examples/typography-h1.tsx\";\n\nexport default function Preview() {\n  return <Tooltip.Provider><Demo /></Tooltip.Provider>;\n}\n",
+      "content": "\"use client\";\n\nimport { Tooltip } from \"radix-ui\";\nimport Demo from \"../registry/new-york-v4/examples/typography-h1\";\n\nexport default function Preview() {\n  return <Tooltip.Provider><Demo /></Tooltip.Provider>;\n}\n",
       "type": "registry:component",
       "target": "components/nam/typography/entries/typography.tsx"
     },

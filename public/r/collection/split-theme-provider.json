@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "registry-collection/split-theme-provider/entries/split-theme-provider.tsx",
-      "content": "import { ThemeTransitionDemo } from \"../TransitionDemo\";\n\nexport default function Demo() {\n  return <ThemeTransitionDemo slug=\"split-theme-provider\" />;\n}\n",
+      "content": "\"use client\";\n\nimport { ThemeTransitionDemo } from \"../TransitionDemo\";\n\nexport default function Demo() {\n  return <ThemeTransitionDemo slug=\"split-theme-provider\" />;\n}\n",
       "type": "registry:component",
       "target": "components/nam/split-theme-provider/entries/split-theme-provider.tsx"
     },

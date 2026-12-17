@@ -13,19 +13,19 @@
   "files": [
     {
       "path": "registry-collection/fine-grain-pattern/entries/fine-grain-pattern.tsx",
-      "content": "export { default } from \"../demo/fine-grain-pattern.tsx\";\n",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/fine-grain-pattern\";\n",
       "type": "registry:component",
       "target": "components/nam/fine-grain-pattern/entries/fine-grain-pattern.tsx"
     },
     {
       "path": "registry-collection/fine-grain-pattern/demo/fine-grain-pattern.tsx",
-      "content": "// @ts-nocheck\nimport { FineGrainPattern } from \"../components/background-pattern/fine-grain-pattern.tsx\";\nexport default function Demo() { return (<FineGrainPattern className=\"flex h-full min-h-96 w-full items-center justify-center md:min-h-120\">\n        <p className=\"font-serif text-2xl text-neutral-900\">Your content</p>\n      </FineGrainPattern>); }\n",
+      "content": "// @ts-nocheck\nimport { FineGrainPattern } from \"../components/background-pattern/fine-grain-pattern\";\nexport default function Demo() { return (<FineGrainPattern className=\"flex h-full min-h-96 w-full items-center justify-center md:min-h-120\">\n        <p className=\"font-serif text-2xl text-neutral-900\">Your content</p>\n      </FineGrainPattern>); }\n",
       "type": "registry:component",
       "target": "components/nam/fine-grain-pattern/demo/fine-grain-pattern.tsx"
     },
     {
       "path": "registry-collection/fine-grain-pattern/components/background-pattern/fine-grain-pattern.tsx",
-      "content": "// @ts-nocheck\nimport { forwardRef, type HTMLAttributes, type ReactNode } from \"react\";\n\nimport { cn } from \"../../lib/cn.ts\";\n\nexport interface FineGrainPatternProps extends HTMLAttributes<HTMLDivElement> {\n  children?: ReactNode;\n}\n\nconst FineGrainPattern = forwardRef<HTMLDivElement, FineGrainPatternProps>(\n  ({ children, className, ...props }, ref) => {\n    return (\n      <div\n        ref={ref}\n        data-slot=\"fine-grain-pattern\"\n        className={cn(\n          \"relative isolate overflow-hidden bg-[#FAFAFA]\",\n          className,\n        )}\n        {...props}\n      >\n        <div\n          aria-hidden=\"true\"\n          className=\"pointer-events-none absolute inset-0 -z-10 [background-image:radial-gradient(circle,#d4d4d4_1px,transparent_1px)] [background-size:3px_3px] opacity-55\"\n        />\n\n        <div\n          aria-hidden=\"true\"\n          className=\"pointer-events-none absolute inset-0 -z-10 [background-image:radial-gradient(circle,#e5e5e5_1px,transparent_1px)] [background-size:5px_5px] opacity-40\"\n        />\n\n        {children}\n      </div>\n    );\n  },\n);\n\nFineGrainPattern.displayName = \"FineGrainPattern\";\n\nexport { FineGrainPattern };\n",
+      "content": "// @ts-nocheck\nimport { forwardRef, type HTMLAttributes, type ReactNode } from \"react\";\n\nimport { cn } from \"../../lib/cn\";\n\nexport interface FineGrainPatternProps extends HTMLAttributes<HTMLDivElement> {\n  children?: ReactNode;\n}\n\nconst FineGrainPattern = forwardRef<HTMLDivElement, FineGrainPatternProps>(\n  ({ children, className, ...props }, ref) => {\n    return (\n      <div\n        ref={ref}\n        data-slot=\"fine-grain-pattern\"\n        className={cn(\n          \"relative isolate overflow-hidden bg-[#FAFAFA]\",\n          className,\n        )}\n        {...props}\n      >\n        <div\n          aria-hidden=\"true\"\n          className=\"pointer-events-none absolute inset-0 -z-10 [background-image:radial-gradient(circle,#d4d4d4_1px,transparent_1px)] [background-size:3px_3px] opacity-55\"\n        />\n\n        <div\n          aria-hidden=\"true\"\n          className=\"pointer-events-none absolute inset-0 -z-10 [background-image:radial-gradient(circle,#e5e5e5_1px,transparent_1px)] [background-size:5px_5px] opacity-40\"\n        />\n\n        {children}\n      </div>\n    );\n  },\n);\n\nFineGrainPattern.displayName = \"FineGrainPattern\";\n\nexport { FineGrainPattern };\n",
       "type": "registry:component",
       "target": "components/nam/fine-grain-pattern/components/background-pattern/fine-grain-pattern.tsx"
     },

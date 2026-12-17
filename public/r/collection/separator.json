@@ -14,13 +14,13 @@
   "files": [
     {
       "path": "registry-collection/separator/entries/separator.tsx",
-      "content": "import { Tooltip } from \"radix-ui\";\nimport Demo from \"../registry/new-york-v4/examples/separator-demo.tsx\";\n\nexport default function Preview() {\n  return <Tooltip.Provider><Demo /></Tooltip.Provider>;\n}\n",
+      "content": "\"use client\";\n\nimport { Tooltip } from \"radix-ui\";\nimport Demo from \"../registry/new-york-v4/examples/separator-demo\";\n\nexport default function Preview() {\n  return <Tooltip.Provider><Demo /></Tooltip.Provider>;\n}\n",
       "type": "registry:component",
       "target": "components/nam/separator/entries/separator.tsx"
     },
     {
       "path": "registry-collection/separator/registry/new-york-v4/examples/separator-demo.tsx",
-      "content": "// @ts-nocheck\nimport { Separator } from \"../ui/separator.tsx\"\n\nexport default function SeparatorDemo() {\n  return (\n    <div>\n      <div className=\"space-y-1\">\n        <h4 className=\"text-sm leading-none font-medium\">Radix Primitives</h4>\n        <p className=\"text-sm text-muted-foreground\">\n          An open-source UI component library.\n        </p>\n      </div>\n      <Separator className=\"my-4\" />\n      <div className=\"flex h-5 items-center space-x-4 text-sm\">\n        <div>Blog</div>\n        <Separator orientation=\"vertical\" />\n        <div>Docs</div>\n        <Separator orientation=\"vertical\" />\n        <div>Source</div>\n      </div>\n    </div>\n  )\n}\n",
+      "content": "// @ts-nocheck\nimport { Separator } from \"../ui/separator\"\n\nexport default function SeparatorDemo() {\n  return (\n    <div>\n      <div className=\"space-y-1\">\n        <h4 className=\"text-sm leading-none font-medium\">Radix Primitives</h4>\n        <p className=\"text-sm text-muted-foreground\">\n          An open-source UI component library.\n        </p>\n      </div>\n      <Separator className=\"my-4\" />\n      <div className=\"flex h-5 items-center space-x-4 text-sm\">\n        <div>Blog</div>\n        <Separator orientation=\"vertical\" />\n        <div>Docs</div>\n        <Separator orientation=\"vertical\" />\n        <div>Source</div>\n      </div>\n    </div>\n  )\n}\n",
       "type": "registry:component",
       "target": "components/nam/separator/registry/new-york-v4/examples/separator-demo.tsx"
     },

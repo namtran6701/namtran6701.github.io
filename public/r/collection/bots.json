@@ -12,7 +12,7 @@
   "files": [
     {
       "path": "registry-collection/bots/entries/bots.tsx",
-      "content": "import { useState } from \"react\";\nimport { BotAvatar } from \"bot-avatars\";\nimport { Action } from \"../EffectControls\";\n\nexport default function BotAvatarDemo() {\n  const [working, setWorking] = useState(false);\n  return (\n    <div className=\"grid justify-items-center gap-3\">\n      <BotAvatar type=\"clover\" state={working ? \"working\" : \"default\"} />\n      <Action onClick={() => setWorking(!working)}>\n        {working ? \"End work\" : \"Show working state\"}\n      </Action>\n    </div>\n  );\n}\n",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { BotAvatar } from \"bot-avatars\";\nimport { Action } from \"../EffectControls\";\n\nexport default function BotAvatarDemo() {\n  const [working, setWorking] = useState(false);\n  return (\n    <div className=\"grid justify-items-center gap-3\">\n      <BotAvatar type=\"clover\" state={working ? \"working\" : \"default\"} />\n      <Action onClick={() => setWorking(!working)}>\n        {working ? \"End work\" : \"Show working state\"}\n      </Action>\n    </div>\n  );\n}\n",
       "type": "registry:component",
       "target": "components/nam/bots/entries/bots.tsx"
     },

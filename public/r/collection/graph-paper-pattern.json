@@ -13,19 +13,19 @@
   "files": [
     {
       "path": "registry-collection/graph-paper-pattern/entries/graph-paper-pattern.tsx",
-      "content": "export { default } from \"../demo/graph-paper-pattern.tsx\";\n",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/graph-paper-pattern\";\n",
       "type": "registry:component",
       "target": "components/nam/graph-paper-pattern/entries/graph-paper-pattern.tsx"
     },
     {
       "path": "registry-collection/graph-paper-pattern/demo/graph-paper-pattern.tsx",
-      "content": "// @ts-nocheck\nimport { GraphPaperPattern } from \"../components/background-pattern/graph-paper-pattern.tsx\";\nexport default function Demo() { return (<GraphPaperPattern className=\"flex h-full min-h-96 w-full items-center justify-center md:min-h-120\">\n        <p className=\"font-serif text-2xl text-neutral-900\">Your content</p>\n      </GraphPaperPattern>); }\n",
+      "content": "// @ts-nocheck\nimport { GraphPaperPattern } from \"../components/background-pattern/graph-paper-pattern\";\nexport default function Demo() { return (<GraphPaperPattern className=\"flex h-full min-h-96 w-full items-center justify-center md:min-h-120\">\n        <p className=\"font-serif text-2xl text-neutral-900\">Your content</p>\n      </GraphPaperPattern>); }\n",
       "type": "registry:component",
       "target": "components/nam/graph-paper-pattern/demo/graph-paper-pattern.tsx"
     },
     {
       "path": "registry-collection/graph-paper-pattern/components/background-pattern/graph-paper-pattern.tsx",
-      "content": "// @ts-nocheck\nimport { forwardRef, type HTMLAttributes, type ReactNode } from \"react\";\n\nimport { cn } from \"../../lib/cn.ts\";\n\nexport interface GraphPaperPatternProps extends HTMLAttributes<HTMLDivElement> {\n  children?: ReactNode;\n}\n\nconst GraphPaperPattern = forwardRef<HTMLDivElement, GraphPaperPatternProps>(\n  ({ children, className, ...props }, ref) => {\n    return (\n      <div\n        ref={ref}\n        data-slot=\"graph-paper-pattern\"\n        className={cn(\n          \"relative isolate overflow-hidden bg-white [background-image:linear-gradient(to_right,rgba(0,0,0,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.05)_1px,transparent_1px)] [background-size:20px_20px]\",\n          className,\n        )}\n        {...props}\n      >\n        {children}\n      </div>\n    );\n  },\n);\n\nGraphPaperPattern.displayName = \"GraphPaperPattern\";\n\nexport { GraphPaperPattern };\n",
+      "content": "// @ts-nocheck\nimport { forwardRef, type HTMLAttributes, type ReactNode } from \"react\";\n\nimport { cn } from \"../../lib/cn\";\n\nexport interface GraphPaperPatternProps extends HTMLAttributes<HTMLDivElement> {\n  children?: ReactNode;\n}\n\nconst GraphPaperPattern = forwardRef<HTMLDivElement, GraphPaperPatternProps>(\n  ({ children, className, ...props }, ref) => {\n    return (\n      <div\n        ref={ref}\n        data-slot=\"graph-paper-pattern\"\n        className={cn(\n          \"relative isolate overflow-hidden bg-white [background-image:linear-gradient(to_right,rgba(0,0,0,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.05)_1px,transparent_1px)] [background-size:20px_20px]\",\n          className,\n        )}\n        {...props}\n      >\n        {children}\n      </div>\n    );\n  },\n);\n\nGraphPaperPattern.displayName = \"GraphPaperPattern\";\n\nexport { GraphPaperPattern };\n",
       "type": "registry:component",
       "target": "components/nam/graph-paper-pattern/components/background-pattern/graph-paper-pattern.tsx"
     },

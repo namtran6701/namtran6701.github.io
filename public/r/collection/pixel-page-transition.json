@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "registry-collection/pixel-page-transition/entries/pixel-page-transition.tsx",
-      "content": "import { PageTransitionDemo } from \"../TransitionDemo\";\n\nexport default function Demo() {\n  return <PageTransitionDemo slug=\"pixel-page-transition\" />;\n}\n",
+      "content": "\"use client\";\n\nimport { PageTransitionDemo } from \"../TransitionDemo\";\n\nexport default function Demo() {\n  return <PageTransitionDemo slug=\"pixel-page-transition\" />;\n}\n",
       "type": "registry:component",
       "target": "components/nam/pixel-page-transition/entries/pixel-page-transition.tsx"
     },

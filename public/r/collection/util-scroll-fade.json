@@ -12,7 +12,7 @@
   "files": [
     {
       "path": "registry-collection/util-scroll-fade/entries/util-scroll-fade.tsx",
-      "content": "import { Tooltip } from \"radix-ui\";\nimport { ScrollFadeDemo as Demo } from \"../faithful/util-scroll-fade.tsx\";\n\nexport default function Preview() {\n  return <Tooltip.Provider><Demo /></Tooltip.Provider>;\n}\n",
+      "content": "\"use client\";\n\nimport { Tooltip } from \"radix-ui\";\nimport { ScrollFadeDemo as Demo } from \"../faithful/util-scroll-fade\";\n\nexport default function Preview() {\n  return <Tooltip.Provider><Demo /></Tooltip.Provider>;\n}\n",
       "type": "registry:component",
       "target": "components/nam/util-scroll-fade/entries/util-scroll-fade.tsx"
     },

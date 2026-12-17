@@ -13,19 +13,19 @@
   "files": [
     {
       "path": "registry-collection/diagonal-box-pattern/entries/diagonal-box-pattern.tsx",
-      "content": "export { default } from \"../demo/diagonal-box-pattern.tsx\";\n",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/diagonal-box-pattern\";\n",
       "type": "registry:component",
       "target": "components/nam/diagonal-box-pattern/entries/diagonal-box-pattern.tsx"
     },
     {
       "path": "registry-collection/diagonal-box-pattern/demo/diagonal-box-pattern.tsx",
-      "content": "// @ts-nocheck\nimport { DiagonalBoxPattern } from \"../components/background-pattern/diagonal-box-pattern.tsx\";\nexport default function Demo() { return (<DiagonalBoxPattern className=\"flex h-full min-h-96 w-full items-center justify-center md:min-h-120\">\n        <p className=\"font-serif text-2xl text-neutral-900\">Your content</p>\n      </DiagonalBoxPattern>); }\n",
+      "content": "// @ts-nocheck\nimport { DiagonalBoxPattern } from \"../components/background-pattern/diagonal-box-pattern\";\nexport default function Demo() { return (<DiagonalBoxPattern className=\"flex h-full min-h-96 w-full items-center justify-center md:min-h-120\">\n        <p className=\"font-serif text-2xl text-neutral-900\">Your content</p>\n      </DiagonalBoxPattern>); }\n",
       "type": "registry:component",
       "target": "components/nam/diagonal-box-pattern/demo/diagonal-box-pattern.tsx"
     },
     {
       "path": "registry-collection/diagonal-box-pattern/components/background-pattern/diagonal-box-pattern.tsx",
-      "content": "// @ts-nocheck\nimport { forwardRef, type HTMLAttributes, type ReactNode } from \"react\";\n\nimport { cn } from \"../../lib/cn.ts\";\n\nexport interface DiagonalBoxPatternProps extends HTMLAttributes<HTMLDivElement> {\n  children?: ReactNode;\n}\n\nconst DiagonalBoxPattern = forwardRef<HTMLDivElement, DiagonalBoxPatternProps>(\n  ({ children, className, ...props }, ref) => {\n    return (\n      <div\n        ref={ref}\n        data-slot=\"diagonal-box-pattern\"\n        className={cn(\n          \"relative isolate overflow-hidden bg-white [background-image:repeating-linear-gradient(45deg,#f5f5f5_0,#f5f5f5_1px,transparent_0,transparent_50%)] [background-size:12px_12px]\",\n          className,\n        )}\n        {...props}\n      >\n        {children}\n      </div>\n    );\n  },\n);\n\nDiagonalBoxPattern.displayName = \"DiagonalBoxPattern\";\n\nexport { DiagonalBoxPattern };\n",
+      "content": "// @ts-nocheck\nimport { forwardRef, type HTMLAttributes, type ReactNode } from \"react\";\n\nimport { cn } from \"../../lib/cn\";\n\nexport interface DiagonalBoxPatternProps extends HTMLAttributes<HTMLDivElement> {\n  children?: ReactNode;\n}\n\nconst DiagonalBoxPattern = forwardRef<HTMLDivElement, DiagonalBoxPatternProps>(\n  ({ children, className, ...props }, ref) => {\n    return (\n      <div\n        ref={ref}\n        data-slot=\"diagonal-box-pattern\"\n        className={cn(\n          \"relative isolate overflow-hidden bg-white [background-image:repeating-linear-gradient(45deg,#f5f5f5_0,#f5f5f5_1px,transparent_0,transparent_50%)] [background-size:12px_12px]\",\n          className,\n        )}\n        {...props}\n      >\n        {children}\n      </div>\n    );\n  },\n);\n\nDiagonalBoxPattern.displayName = \"DiagonalBoxPattern\";\n\nexport { DiagonalBoxPattern };\n",
       "type": "registry:component",
       "target": "components/nam/diagonal-box-pattern/components/background-pattern/diagonal-box-pattern.tsx"
     },

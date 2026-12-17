@@ -14,19 +14,19 @@
   "files": [
     {
       "path": "registry-collection/smooth-scroll/entries/smooth-scroll.tsx",
-      "content": "export { default } from \"../demo/smooth-scroll.tsx\";\n",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/smooth-scroll\";\n",
       "type": "registry:component",
       "target": "components/nam/smooth-scroll/entries/smooth-scroll.tsx"
     },
     {
       "path": "registry-collection/smooth-scroll/demo/smooth-scroll.tsx",
-      "content": "// @ts-nocheck\nexport { SmoothScrollPreview as default } from \"../components/previews/motion/smooth-scroll.preview.tsx\";\n",
+      "content": "// @ts-nocheck\nexport { SmoothScrollPreview as default } from \"../components/previews/motion/smooth-scroll.preview\";\n",
       "type": "registry:component",
       "target": "components/nam/smooth-scroll/demo/smooth-scroll.tsx"
     },
     {
       "path": "registry-collection/smooth-scroll/components/previews/motion/smooth-scroll.preview.tsx",
-      "content": "// @ts-nocheck\n\"use client\";\n\nimport { ArrowUp } from \"lucide-react\";\n\nimport { SmoothScroll, useSmoothScroll } from \"../../motion/smooth-scroll.tsx\";\n\n// In production <SmoothScroll> wraps the page (root). Here it runs in contained\n// mode (root={false}) so the box itself smooth-scrolls - the same engine, and\n// the button uses the useSmoothScroll() hook to glide back to the top.\nconst SECTIONS = Array.from({ length: 16 }, (_, i) => i + 1);\n\nfunction ScrollTopButton() {\n  const { scrollTo } = useSmoothScroll();\n  return (\n    <button\n      type=\"button\"\n      onClick={() => scrollTo(0)}\n      className=\"sticky bottom-3 left-[calc(100%-3rem)] z-10 grid size-9 place-items-center rounded-full border border-border bg-background/80 text-foreground backdrop-blur transition-colors hover:bg-background\"\n      aria-label=\"Scroll to top\"\n    >\n      <ArrowUp className=\"size-4\" />\n    </button>\n  );\n}\n\nexport function SmoothScrollPreview() {\n  return (\n    <SmoothScroll\n      root={false}\n      className=\"h-64 w-full max-w-lg overflow-y-auto scrollbar-hide rounded-2xl border border-border bg-card\"\n    >\n      <div className=\"space-y-3 p-4\">\n        {SECTIONS.map((n) => (\n          <div\n            key={`section-${n}`}\n            className=\"rounded-2xl bg-muted/60 px-3 py-4 text-sm text-muted-foreground\"\n          >\n            Section {n}\n          </div>\n        ))}\n      </div>\n      <ScrollTopButton />\n    </SmoothScroll>\n  );\n}\n",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport { ArrowUp } from \"lucide-react\";\n\nimport { SmoothScroll, useSmoothScroll } from \"../../motion/smooth-scroll\";\n\n// In production <SmoothScroll> wraps the page (root). Here it runs in contained\n// mode (root={false}) so the box itself smooth-scrolls - the same engine, and\n// the button uses the useSmoothScroll() hook to glide back to the top.\nconst SECTIONS = Array.from({ length: 16 }, (_, i) => i + 1);\n\nfunction ScrollTopButton() {\n  const { scrollTo } = useSmoothScroll();\n  return (\n    <button\n      type=\"button\"\n      onClick={() => scrollTo(0)}\n      className=\"sticky bottom-3 left-[calc(100%-3rem)] z-10 grid size-9 place-items-center rounded-full border border-border bg-background/80 text-foreground backdrop-blur transition-colors hover:bg-background\"\n      aria-label=\"Scroll to top\"\n    >\n      <ArrowUp className=\"size-4\" />\n    </button>\n  );\n}\n\nexport function SmoothScrollPreview() {\n  return (\n    <SmoothScroll\n      root={false}\n      className=\"h-64 w-full max-w-lg overflow-y-auto scrollbar-hide rounded-2xl border border-border bg-card\"\n    >\n      <div className=\"space-y-3 p-4\">\n        {SECTIONS.map((n) => (\n          <div\n            key={`section-${n}`}\n            className=\"rounded-2xl bg-muted/60 px-3 py-4 text-sm text-muted-foreground\"\n          >\n            Section {n}\n          </div>\n        ))}\n      </div>\n      <ScrollTopButton />\n    </SmoothScroll>\n  );\n}\n",
       "type": "registry:component",
       "target": "components/nam/smooth-scroll/components/previews/motion/smooth-scroll.preview.tsx"
     },

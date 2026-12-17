@@ -14,7 +14,7 @@
   "files": [
     {
       "path": "registry-collection/slider/entries/slider.tsx",
-      "content": "import { Tooltip } from \"radix-ui\";\nimport Demo from \"../registry/new-york-v4/examples/slider-demo.tsx\";\n\nexport default function Preview() {\n  return <Tooltip.Provider><Demo /></Tooltip.Provider>;\n}\n",
+      "content": "\"use client\";\n\nimport { Tooltip } from \"radix-ui\";\nimport Demo from \"../registry/new-york-v4/examples/slider-demo\";\n\nexport default function Preview() {\n  return <Tooltip.Provider><Demo /></Tooltip.Provider>;\n}\n",
       "type": "registry:component",
       "target": "components/nam/slider/entries/slider.tsx"
     },
@@ -26,7 +26,7 @@
     },
     {
       "path": "registry-collection/slider/registry/new-york-v4/examples/slider-demo.tsx",
-      "content": "// @ts-nocheck\nimport { cn } from \"../../../lib/nam-utils\"\n\nimport { Slider } from \"../ui/slider.tsx\"\n\ntype SliderProps = React.ComponentProps<typeof Slider>\n\nexport default function SliderDemo({ className, ...props }: SliderProps) {\n  return (\n    <Slider\n      defaultValue={[50]}\n      max={100}\n      step={1}\n      className={cn(\"w-[60%]\", className)}\n      {...props}\n    />\n  )\n}\n",
+      "content": "// @ts-nocheck\nimport { cn } from \"../../../lib/nam-utils\"\n\nimport { Slider } from \"../ui/slider\"\n\ntype SliderProps = React.ComponentProps<typeof Slider>\n\nexport default function SliderDemo({ className, ...props }: SliderProps) {\n  return (\n    <Slider\n      defaultValue={[50]}\n      max={100}\n      step={1}\n      className={cn(\"w-[60%]\", className)}\n      {...props}\n    />\n  )\n}\n",
       "type": "registry:component",
       "target": "components/nam/slider/registry/new-york-v4/examples/slider-demo.tsx"
     },

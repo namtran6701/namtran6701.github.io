@@ -16,13 +16,13 @@
   "files": [
     {
       "path": "registry-collection/marker/entries/marker.tsx",
-      "content": "import { Tooltip } from \"radix-ui\";\nimport { MarkerDemo as Demo } from \"../faithful/marker.tsx\";\n\nexport default function Preview() {\n  return <Tooltip.Provider><Demo /></Tooltip.Provider>;\n}\n",
+      "content": "\"use client\";\n\nimport { Tooltip } from \"radix-ui\";\nimport { MarkerDemo as Demo } from \"../faithful/marker\";\n\nexport default function Preview() {\n  return <Tooltip.Provider><Demo /></Tooltip.Provider>;\n}\n",
       "type": "registry:component",
       "target": "components/nam/marker/entries/marker.tsx"
     },
     {
       "path": "registry-collection/marker/faithful/marker.tsx",
-      "content": "// @ts-nocheck\nimport { GitBranchIcon, SearchIcon } from \"lucide-react\"\n\nimport {\n  Marker,\n  MarkerContent,\n  MarkerIcon,\n} from \"../styles/radix-rhea/ui/marker.tsx\"\nimport { Spinner } from \"../styles/radix-rhea/ui/spinner.tsx\"\n\nexport function MarkerDemo() {\n  return (\n    <div className=\"flex w-full max-w-sm flex-col gap-8 py-12\">\n      <Marker>\n        <MarkerIcon>\n          <GitBranchIcon />\n        </MarkerIcon>\n        <MarkerContent>Switched to a new branch</MarkerContent>\n      </Marker>\n      <Marker role=\"status\">\n        <MarkerIcon>\n          <Spinner />\n        </MarkerIcon>\n        <MarkerContent className=\"shimmer\">Thinking...</MarkerContent>\n      </Marker>\n      <Marker variant=\"separator\">\n        <MarkerContent>Conversation compacted</MarkerContent>\n      </Marker>\n      <Marker>\n        <MarkerIcon>\n          <SearchIcon />\n        </MarkerIcon>\n        <MarkerContent>Explored 4 files</MarkerContent>\n      </Marker>\n    </div>\n  )\n}\n",
+      "content": "// @ts-nocheck\nimport { GitBranchIcon, SearchIcon } from \"lucide-react\"\n\nimport {\n  Marker,\n  MarkerContent,\n  MarkerIcon,\n} from \"../styles/radix-rhea/ui/marker\"\nimport { Spinner } from \"../styles/radix-rhea/ui/spinner\"\n\nexport function MarkerDemo() {\n  return (\n    <div className=\"flex w-full max-w-sm flex-col gap-8 py-12\">\n      <Marker>\n        <MarkerIcon>\n          <GitBranchIcon />\n        </MarkerIcon>\n        <MarkerContent>Switched to a new branch</MarkerContent>\n      </Marker>\n      <Marker role=\"status\">\n        <MarkerIcon>\n          <Spinner />\n        </MarkerIcon>\n        <MarkerContent className=\"shimmer\">Thinking...</MarkerContent>\n      </Marker>\n      <Marker variant=\"separator\">\n        <MarkerContent>Conversation compacted</MarkerContent>\n      </Marker>\n      <Marker>\n        <MarkerIcon>\n          <SearchIcon />\n        </MarkerIcon>\n        <MarkerContent>Explored 4 files</MarkerContent>\n      </Marker>\n    </div>\n  )\n}\n",
       "type": "registry:component",
       "target": "components/nam/marker/faithful/marker.tsx"
     },

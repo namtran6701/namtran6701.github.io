@@ -12,7 +12,7 @@
   "files": [
     {
       "path": "registry-collection/util-shimmer/entries/util-shimmer.tsx",
-      "content": "import { Tooltip } from \"radix-ui\";\nimport { ShimmerDemo as Demo } from \"../faithful/util-shimmer.tsx\";\n\nexport default function Preview() {\n  return <Tooltip.Provider><Demo /></Tooltip.Provider>;\n}\n",
+      "content": "\"use client\";\n\nimport { Tooltip } from \"radix-ui\";\nimport { ShimmerDemo as Demo } from \"../faithful/util-shimmer\";\n\nexport default function Preview() {\n  return <Tooltip.Provider><Demo /></Tooltip.Provider>;\n}\n",
       "type": "registry:component",
       "target": "components/nam/util-shimmer/entries/util-shimmer.tsx"
     },

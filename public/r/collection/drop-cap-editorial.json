@@ -14,19 +14,19 @@
   "files": [
     {
       "path": "registry-collection/drop-cap-editorial/entries/drop-cap-editorial.tsx",
-      "content": "export { default } from \"../demo/drop-cap-editorial.tsx\";\n",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/drop-cap-editorial\";\n",
       "type": "registry:component",
       "target": "components/nam/drop-cap-editorial/entries/drop-cap-editorial.tsx"
     },
     {
       "path": "registry-collection/drop-cap-editorial/demo/drop-cap-editorial.tsx",
-      "content": "// @ts-nocheck\nimport { DropCapEditorialCard } from \"../components/text/drop-cap-editorial-card.tsx\";\nexport default function Demo() { return (<DropCapEditorialCard />); }\n",
+      "content": "// @ts-nocheck\nimport { DropCapEditorialCard } from \"../components/text/drop-cap-editorial-card\";\nexport default function Demo() { return (<DropCapEditorialCard />); }\n",
       "type": "registry:component",
       "target": "components/nam/drop-cap-editorial/demo/drop-cap-editorial.tsx"
     },
     {
       "path": "registry-collection/drop-cap-editorial/components/text/drop-cap-editorial-card.tsx",
-      "content": "// @ts-nocheck\n\"use client\";\n\nimport { forwardRef, type ComponentPropsWithoutRef } from \"react\";\n\nimport { cn } from \"../../lib/cn.ts\";\nimport { Quote } from \"lucide-react\";\n\nexport type DropCapEditorialCardProps = Readonly<\n  {\n    dropCap?: string;\n    body?: string;\n    author?: string;\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\n// Production-ready Drop Cap Editorial component — styled with Tailwind CSS.\nexport const DropCapEditorialCard = forwardRef<\n  HTMLDivElement,\n  DropCapEditorialCardProps\n>(\n  (\n    {\n      className,\n      dropCap = \"D\",\n      body = \"Design systems thrive when typography, spacing, and imagery share one visual language. Every card should feel intentional.\",\n      author = \"Editorial team\",\n      ...props\n    },\n    ref,\n  ) => (\n    <div\n      ref={ref}\n      data-slot=\"drop-cap-editorial-card\"\n      className={cn(\n        \"w-64 border border-neutral-100 bg-white p-5 font-sans\",\n        className,\n      )}\n      {...props}\n    >\n      <Quote size={20} className=\"mb-3 text-neutral-300\" />\n      <p className=\"text-sm leading-relaxed text-neutral-700\">\n        <span className=\"float-left mt-0.5 mr-2 flex h-10 w-10 items-center justify-center rounded-lg bg-neutral-900 font-serif text-2xl font-light text-white\">\n          {dropCap}\n        </span>\n        {body}\n      </p>\n      <p className=\"mt-4 text-[11px] font-semibold tracking-wide text-neutral-400 uppercase\">\n        {author}\n      </p>\n    </div>\n  ),\n);\n\nDropCapEditorialCard.displayName = \"DropCapEditorialCard\";\n",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport { forwardRef, type ComponentPropsWithoutRef } from \"react\";\n\nimport { cn } from \"../../lib/cn\";\nimport { Quote } from \"lucide-react\";\n\nexport type DropCapEditorialCardProps = Readonly<\n  {\n    dropCap?: string;\n    body?: string;\n    author?: string;\n  } & ComponentPropsWithoutRef<\"div\">\n>;\n\n// Production-ready Drop Cap Editorial component — styled with Tailwind CSS.\nexport const DropCapEditorialCard = forwardRef<\n  HTMLDivElement,\n  DropCapEditorialCardProps\n>(\n  (\n    {\n      className,\n      dropCap = \"D\",\n      body = \"Design systems thrive when typography, spacing, and imagery share one visual language. Every card should feel intentional.\",\n      author = \"Editorial team\",\n      ...props\n    },\n    ref,\n  ) => (\n    <div\n      ref={ref}\n      data-slot=\"drop-cap-editorial-card\"\n      className={cn(\n        \"w-64 border border-neutral-100 bg-white p-5 font-sans\",\n        className,\n      )}\n      {...props}\n    >\n      <Quote size={20} className=\"mb-3 text-neutral-300\" />\n      <p className=\"text-sm leading-relaxed text-neutral-700\">\n        <span className=\"float-left mt-0.5 mr-2 flex h-10 w-10 items-center justify-center rounded-lg bg-neutral-900 font-serif text-2xl font-light text-white\">\n          {dropCap}\n        </span>\n        {body}\n      </p>\n      <p className=\"mt-4 text-[11px] font-semibold tracking-wide text-neutral-400 uppercase\">\n        {author}\n      </p>\n    </div>\n  ),\n);\n\nDropCapEditorialCard.displayName = \"DropCapEditorialCard\";\n",
       "type": "registry:component",
       "target": "components/nam/drop-cap-editorial/components/text/drop-cap-editorial-card.tsx"
     },

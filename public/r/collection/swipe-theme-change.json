@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "registry-collection/swipe-theme-change/entries/swipe-theme-change.tsx",
-      "content": "import { ThemeTransitionDemo } from \"../TransitionDemo\";\n\nexport default function Demo() {\n  return <ThemeTransitionDemo slug=\"swipe-theme-change\" />;\n}\n",
+      "content": "\"use client\";\n\nimport { ThemeTransitionDemo } from \"../TransitionDemo\";\n\nexport default function Demo() {\n  return <ThemeTransitionDemo slug=\"swipe-theme-change\" />;\n}\n",
       "type": "registry:component",
       "target": "components/nam/swipe-theme-change/entries/swipe-theme-change.tsx"
     },

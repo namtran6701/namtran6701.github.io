@@ -294,6 +294,12 @@ function exportCollection(slug, entry) {
         continue;
       }
       queue.push(target);
+      // TypeScript rejects .ts and .tsx import paths unless an app opts in.
+      const bare = spec.replace(/\.tsx?$/, "");
+      if (bare === spec) continue;
+      if (resolveLocal(file, bare) !== target)
+        problems.push(`${out(file)}: "${spec}" is ambiguous without extension`);
+      edits.push([node.start, node.end, JSON.stringify(bare)]);
     }
     for (const [start, end, text] of edits.sort((a, b) => b[0] - a[0]))
       source = source.slice(0, start) + text + source.slice(end);

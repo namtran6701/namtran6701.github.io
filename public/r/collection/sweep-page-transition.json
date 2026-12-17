@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "registry-collection/sweep-page-transition/entries/sweep-page-transition.tsx",
-      "content": "import { PageTransitionDemo } from \"../TransitionDemo\";\n\nexport default function Demo() {\n  return <PageTransitionDemo slug=\"sweep-page-transition\" />;\n}\n",
+      "content": "\"use client\";\n\nimport { PageTransitionDemo } from \"../TransitionDemo\";\n\nexport default function Demo() {\n  return <PageTransitionDemo slug=\"sweep-page-transition\" />;\n}\n",
       "type": "registry:component",
       "target": "components/nam/sweep-page-transition/entries/sweep-page-transition.tsx"
     },

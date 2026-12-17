@@ -13,31 +13,31 @@
   "files": [
     {
       "path": "registry-collection/thinking-shimmer/entries/thinking-shimmer.tsx",
-      "content": "export { default } from \"../demo/thinking-shimmer.tsx\";\n",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/thinking-shimmer\";\n",
       "type": "registry:component",
       "target": "components/nam/thinking-shimmer/entries/thinking-shimmer.tsx"
     },
     {
       "path": "registry-collection/thinking-shimmer/demo/thinking-shimmer.tsx",
-      "content": "// @ts-nocheck\nexport { ThinkingShimmerPreview as default } from \"../components/previews/agents/thinking-shimmer.preview.tsx\";\n",
+      "content": "// @ts-nocheck\nexport { ThinkingShimmerPreview as default } from \"../components/previews/agents/thinking-shimmer.preview\";\n",
       "type": "registry:component",
       "target": "components/nam/thinking-shimmer/demo/thinking-shimmer.tsx"
     },
     {
       "path": "registry-collection/thinking-shimmer/components/previews/agents/thinking-shimmer.preview.tsx",
-      "content": "// @ts-nocheck\n\"use client\";\n\nimport { ThinkingShimmer } from \"../../agents/loading-states/thinking-shimmer.tsx\";\n\nexport function ThinkingShimmerPreview() {\n  return (\n    <ThinkingShimmer className=\"text-lg\" duration={1.8}>\n      Thinking…\n    </ThinkingShimmer>\n  );\n}\n",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport { ThinkingShimmer } from \"../../agents/loading-states/thinking-shimmer\";\n\nexport function ThinkingShimmerPreview() {\n  return (\n    <ThinkingShimmer className=\"text-lg\" duration={1.8}>\n      Thinking…\n    </ThinkingShimmer>\n  );\n}\n",
       "type": "registry:component",
       "target": "components/nam/thinking-shimmer/components/previews/agents/thinking-shimmer.preview.tsx"
     },
     {
       "path": "registry-collection/thinking-shimmer/components/agents/loading-states/thinking-shimmer.tsx",
-      "content": "// @ts-nocheck\n\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport { TextShimmer } from \"../../motion/text-shimmer.tsx\";\nimport { useMessages } from \"../../../lib/i18n.tsx\";\nimport { cn } from \"../../../lib/utils.ts\";\nimport { type LoadingStatesMessages, loadingStatesMessages } from \"./messages.ts\";\n\nexport interface ThinkingShimmerProps {\n  /** Loading message shown to the user. */\n  children?: ReactNode;\n  /** Seconds taken for one shimmer pass. */\n  duration?: number;\n  /** Override any built-in string. */\n  labels?: Partial<LoadingStatesMessages>;\n  /** Classes merged onto the shimmering text. */\n  className?: string;\n}\n\nexport function ThinkingShimmer({\n  children,\n  duration = 1.8,\n  labels,\n  className,\n}: ThinkingShimmerProps) {\n  const t = useMessages(\"loadingStates\", loadingStatesMessages, labels);\n\n  return (\n    <TextShimmer\n      as=\"span\"\n      duration={duration}\n      className={cn(\"font-medium\", className)}\n    >\n      {children ?? t(\"thinking\")}\n    </TextShimmer>\n  );\n}\n",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport { TextShimmer } from \"../../motion/text-shimmer\";\nimport { useMessages } from \"../../../lib/i18n\";\nimport { cn } from \"../../../lib/utils\";\nimport { type LoadingStatesMessages, loadingStatesMessages } from \"./messages\";\n\nexport interface ThinkingShimmerProps {\n  /** Loading message shown to the user. */\n  children?: ReactNode;\n  /** Seconds taken for one shimmer pass. */\n  duration?: number;\n  /** Override any built-in string. */\n  labels?: Partial<LoadingStatesMessages>;\n  /** Classes merged onto the shimmering text. */\n  className?: string;\n}\n\nexport function ThinkingShimmer({\n  children,\n  duration = 1.8,\n  labels,\n  className,\n}: ThinkingShimmerProps) {\n  const t = useMessages(\"loadingStates\", loadingStatesMessages, labels);\n\n  return (\n    <TextShimmer\n      as=\"span\"\n      duration={duration}\n      className={cn(\"font-medium\", className)}\n    >\n      {children ?? t(\"thinking\")}\n    </TextShimmer>\n  );\n}\n",
       "type": "registry:component",
       "target": "components/nam/thinking-shimmer/components/agents/loading-states/thinking-shimmer.tsx"
     },
     {
       "path": "registry-collection/thinking-shimmer/components/motion/text-shimmer.tsx",
-      "content": "// @ts-nocheck\nimport { cn } from \"../../lib/utils.ts\";\nimport type { ElementType, ReactNode } from \"react\";\nimport {\n  TEXT_SHIMMER_CLASS_NAME,\n  TEXT_SHIMMER_KEYFRAMES,\n  textShimmerStyle,\n} from \"../../lib/text-shimmer.ts\";\n\nexport interface TextShimmerProps {\n  children: ReactNode;\n  /** Element to render the text as. Default: \"span\" */\n  as?: ElementType;\n  /** Length of one shimmer sweep (s). Default: 2.5 */\n  duration?: number;\n  /** Classes merged onto the text element. */\n  className?: string;\n}\n\nexport function TextShimmer({ children, as: Comp = \"span\", duration = 2.5, className }: TextShimmerProps) {\n  return (\n    <>\n      <style>\n        {TEXT_SHIMMER_KEYFRAMES}\n      </style>\n      <Comp\n        style={textShimmerStyle(duration)}\n        className={cn(\n          \"inline-block\",\n          TEXT_SHIMMER_CLASS_NAME,\n          className,\n        )}\n      >\n        {children}\n      </Comp>\n    </>\n  );\n}\n",
+      "content": "// @ts-nocheck\nimport { cn } from \"../../lib/utils\";\nimport type { ElementType, ReactNode } from \"react\";\nimport {\n  TEXT_SHIMMER_CLASS_NAME,\n  TEXT_SHIMMER_KEYFRAMES,\n  textShimmerStyle,\n} from \"../../lib/text-shimmer\";\n\nexport interface TextShimmerProps {\n  children: ReactNode;\n  /** Element to render the text as. Default: \"span\" */\n  as?: ElementType;\n  /** Length of one shimmer sweep (s). Default: 2.5 */\n  duration?: number;\n  /** Classes merged onto the text element. */\n  className?: string;\n}\n\nexport function TextShimmer({ children, as: Comp = \"span\", duration = 2.5, className }: TextShimmerProps) {\n  return (\n    <>\n      <style>\n        {TEXT_SHIMMER_KEYFRAMES}\n      </style>\n      <Comp\n        style={textShimmerStyle(duration)}\n        className={cn(\n          \"inline-block\",\n          TEXT_SHIMMER_CLASS_NAME,\n          className,\n        )}\n      >\n        {children}\n      </Comp>\n    </>\n  );\n}\n",
       "type": "registry:component",
       "target": "components/nam/thinking-shimmer/components/motion/text-shimmer.tsx"
     },

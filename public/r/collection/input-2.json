@@ -14,13 +14,13 @@
   "files": [
     {
       "path": "registry-collection/input-2/entries/input-2.tsx",
-      "content": "import { Tooltip } from \"radix-ui\";\nimport Demo from \"../registry/new-york-v4/examples/input-demo.tsx\";\n\nexport default function Preview() {\n  return <Tooltip.Provider><Demo /></Tooltip.Provider>;\n}\n",
+      "content": "\"use client\";\n\nimport { Tooltip } from \"radix-ui\";\nimport Demo from \"../registry/new-york-v4/examples/input-demo\";\n\nexport default function Preview() {\n  return <Tooltip.Provider><Demo /></Tooltip.Provider>;\n}\n",
       "type": "registry:component",
       "target": "components/nam/input-2/entries/input-2.tsx"
     },
     {
       "path": "registry-collection/input-2/registry/new-york-v4/examples/input-demo.tsx",
-      "content": "// @ts-nocheck\nimport { Input } from \"../ui/input.tsx\"\n\nexport default function InputDemo() {\n  return <Input type=\"email\" placeholder=\"Email\" />\n}\n",
+      "content": "// @ts-nocheck\nimport { Input } from \"../ui/input\"\n\nexport default function InputDemo() {\n  return <Input type=\"email\" placeholder=\"Email\" />\n}\n",
       "type": "registry:component",
       "target": "components/nam/input-2/registry/new-york-v4/examples/input-demo.tsx"
     },

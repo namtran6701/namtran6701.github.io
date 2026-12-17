@@ -13,19 +13,19 @@
   "files": [
     {
       "path": "registry-collection/reverse-diagonal-box-pattern/entries/reverse-diagonal-box-pattern.tsx",
-      "content": "export { default } from \"../demo/reverse-diagonal-box-pattern.tsx\";\n",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/reverse-diagonal-box-pattern\";\n",
       "type": "registry:component",
       "target": "components/nam/reverse-diagonal-box-pattern/entries/reverse-diagonal-box-pattern.tsx"
     },
     {
       "path": "registry-collection/reverse-diagonal-box-pattern/demo/reverse-diagonal-box-pattern.tsx",
-      "content": "// @ts-nocheck\nimport { ReverseDiagonalBoxPattern } from \"../components/background-pattern/reverse-diagonal-box-pattern.tsx\";\nexport default function Demo() { return (<ReverseDiagonalBoxPattern className=\"flex h-full min-h-96 w-full items-center justify-center md:min-h-120\">\n        <p className=\"font-serif text-2xl text-neutral-900\">Your content</p>\n      </ReverseDiagonalBoxPattern>); }\n",
+      "content": "// @ts-nocheck\nimport { ReverseDiagonalBoxPattern } from \"../components/background-pattern/reverse-diagonal-box-pattern\";\nexport default function Demo() { return (<ReverseDiagonalBoxPattern className=\"flex h-full min-h-96 w-full items-center justify-center md:min-h-120\">\n        <p className=\"font-serif text-2xl text-neutral-900\">Your content</p>\n      </ReverseDiagonalBoxPattern>); }\n",
       "type": "registry:component",
       "target": "components/nam/reverse-diagonal-box-pattern/demo/reverse-diagonal-box-pattern.tsx"
     },
     {
       "path": "registry-collection/reverse-diagonal-box-pattern/components/background-pattern/reverse-diagonal-box-pattern.tsx",
-      "content": "// @ts-nocheck\nimport { forwardRef, type HTMLAttributes, type ReactNode } from \"react\";\n\nimport { cn } from \"../../lib/cn.ts\";\n\nexport interface ReverseDiagonalBoxPatternProps extends HTMLAttributes<HTMLDivElement> {\n  children?: ReactNode;\n}\n\nconst ReverseDiagonalBoxPattern = forwardRef<\n  HTMLDivElement,\n  ReverseDiagonalBoxPatternProps\n>(({ children, className, ...props }, ref) => {\n  return (\n    <div\n      ref={ref}\n      data-slot=\"reverse-diagonal-box-pattern\"\n      className={cn(\n        \"relative isolate overflow-hidden bg-white [background-image:repeating-linear-gradient(-45deg,#f5f5f5_0,#f5f5f5_1px,transparent_0,transparent_50%)] [background-size:12px_12px]\",\n        className,\n      )}\n      {...props}\n    >\n      {children}\n    </div>\n  );\n});\n\nReverseDiagonalBoxPattern.displayName = \"ReverseDiagonalBoxPattern\";\n\nexport { ReverseDiagonalBoxPattern };\n",
+      "content": "// @ts-nocheck\nimport { forwardRef, type HTMLAttributes, type ReactNode } from \"react\";\n\nimport { cn } from \"../../lib/cn\";\n\nexport interface ReverseDiagonalBoxPatternProps extends HTMLAttributes<HTMLDivElement> {\n  children?: ReactNode;\n}\n\nconst ReverseDiagonalBoxPattern = forwardRef<\n  HTMLDivElement,\n  ReverseDiagonalBoxPatternProps\n>(({ children, className, ...props }, ref) => {\n  return (\n    <div\n      ref={ref}\n      data-slot=\"reverse-diagonal-box-pattern\"\n      className={cn(\n        \"relative isolate overflow-hidden bg-white [background-image:repeating-linear-gradient(-45deg,#f5f5f5_0,#f5f5f5_1px,transparent_0,transparent_50%)] [background-size:12px_12px]\",\n        className,\n      )}\n      {...props}\n    >\n      {children}\n    </div>\n  );\n});\n\nReverseDiagonalBoxPattern.displayName = \"ReverseDiagonalBoxPattern\";\n\nexport { ReverseDiagonalBoxPattern };\n",
       "type": "registry:component",
       "target": "components/nam/reverse-diagonal-box-pattern/components/background-pattern/reverse-diagonal-box-pattern.tsx"
     },

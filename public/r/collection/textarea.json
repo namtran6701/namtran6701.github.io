@@ -14,13 +14,13 @@
   "files": [
     {
       "path": "registry-collection/textarea/entries/textarea.tsx",
-      "content": "import { Tooltip } from \"radix-ui\";\nimport Demo from \"../registry/new-york-v4/examples/textarea-demo.tsx\";\n\nexport default function Preview() {\n  return <Tooltip.Provider><Demo /></Tooltip.Provider>;\n}\n",
+      "content": "\"use client\";\n\nimport { Tooltip } from \"radix-ui\";\nimport Demo from \"../registry/new-york-v4/examples/textarea-demo\";\n\nexport default function Preview() {\n  return <Tooltip.Provider><Demo /></Tooltip.Provider>;\n}\n",
       "type": "registry:component",
       "target": "components/nam/textarea/entries/textarea.tsx"
     },
     {
       "path": "registry-collection/textarea/registry/new-york-v4/examples/textarea-demo.tsx",
-      "content": "// @ts-nocheck\nimport { Textarea } from \"../ui/textarea.tsx\"\n\nexport default function TextareaDemo() {\n  return <Textarea placeholder=\"Type your message here.\" />\n}\n",
+      "content": "// @ts-nocheck\nimport { Textarea } from \"../ui/textarea\"\n\nexport default function TextareaDemo() {\n  return <Textarea placeholder=\"Type your message here.\" />\n}\n",
       "type": "registry:component",
       "target": "components/nam/textarea/registry/new-york-v4/examples/textarea-demo.tsx"
     },

@@ -14,19 +14,19 @@
   "files": [
     {
       "path": "registry-collection/spin-loader/entries/spin-loader.tsx",
-      "content": "export { default } from \"../demo/spin-loader.tsx\";\n",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/spin-loader\";\n",
       "type": "registry:component",
       "target": "components/nam/spin-loader/entries/spin-loader.tsx"
     },
     {
       "path": "registry-collection/spin-loader/demo/spin-loader.tsx",
-      "content": "// @ts-nocheck\nimport { SpinLoader } from \"../components/loaders/spin-loader.tsx\";\nexport default function Demo() { return (<div className=\"flex items-center justify-center p-8\">\n        <SpinLoader size=\"lg\" />\n      </div>); }\n",
+      "content": "// @ts-nocheck\nimport { SpinLoader } from \"../components/loaders/spin-loader\";\nexport default function Demo() { return (<div className=\"flex items-center justify-center p-8\">\n        <SpinLoader size=\"lg\" />\n      </div>); }\n",
       "type": "registry:component",
       "target": "components/nam/spin-loader/demo/spin-loader.tsx"
     },
     {
       "path": "registry-collection/spin-loader/components/loaders/spin-loader.tsx",
-      "content": "// @ts-nocheck\nimport type { LucideIcon } from \"lucide-react\";\nimport { Loader } from \"lucide-react\";\n\nimport { cn } from \"../../lib/cn.ts\";\n\nexport type SpinLoaderSize = \"sm\" | \"md\" | \"lg\";\n\nexport type SpinLoaderProps = Readonly<{\n  size?: SpinLoaderSize;\n  icon?: LucideIcon;\n  label?: string;\n  className?: string;\n  iconClassName?: string;\n}>;\n\nconst SIZE: Record<SpinLoaderSize, number> = {\n  sm: 18,\n  md: 24,\n  lg: 32,\n};\n\nexport function SpinLoader({\n  size = \"md\",\n  icon: Icon = Loader,\n  label = \"Loading\",\n  className,\n  iconClassName,\n}: SpinLoaderProps) {\n  const iconSize = SIZE[size];\n\n  return (\n    <div\n      data-slot=\"spin-loader\"\n      data-size={size}\n      className={cn(\"inline-flex items-center justify-center\", className)}\n      role=\"status\"\n      aria-live=\"polite\"\n      aria-label={label}\n    >\n      <Icon\n        size={iconSize}\n        strokeWidth={2}\n        className={cn(\n          \"animate-spin text-neutral-900 motion-reduce:animate-none\",\n          iconClassName,\n        )}\n        aria-hidden\n      />\n    </div>\n  );\n}\n",
+      "content": "// @ts-nocheck\nimport type { LucideIcon } from \"lucide-react\";\nimport { Loader } from \"lucide-react\";\n\nimport { cn } from \"../../lib/cn\";\n\nexport type SpinLoaderSize = \"sm\" | \"md\" | \"lg\";\n\nexport type SpinLoaderProps = Readonly<{\n  size?: SpinLoaderSize;\n  icon?: LucideIcon;\n  label?: string;\n  className?: string;\n  iconClassName?: string;\n}>;\n\nconst SIZE: Record<SpinLoaderSize, number> = {\n  sm: 18,\n  md: 24,\n  lg: 32,\n};\n\nexport function SpinLoader({\n  size = \"md\",\n  icon: Icon = Loader,\n  label = \"Loading\",\n  className,\n  iconClassName,\n}: SpinLoaderProps) {\n  const iconSize = SIZE[size];\n\n  return (\n    <div\n      data-slot=\"spin-loader\"\n      data-size={size}\n      className={cn(\"inline-flex items-center justify-center\", className)}\n      role=\"status\"\n      aria-live=\"polite\"\n      aria-label={label}\n    >\n      <Icon\n        size={iconSize}\n        strokeWidth={2}\n        className={cn(\n          \"animate-spin text-neutral-900 motion-reduce:animate-none\",\n          iconClassName,\n        )}\n        aria-hidden\n      />\n    </div>\n  );\n}\n",
       "type": "registry:component",
       "target": "components/nam/spin-loader/components/loaders/spin-loader.tsx"
     },

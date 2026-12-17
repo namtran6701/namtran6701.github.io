@@ -30,6 +30,16 @@ The gallery also shows the designs under `collection/library/`, listed in
 its slug is unique across the collection and `registry/`. Edit the code there
 directly. License notices for adapted code are in `THIRD_PARTY_NOTICES`.
 
+Every design installs like a main component, from `r/collection/`:
+
+```bash
+npx shadcn@latest add https://namtran6701.github.io/r/collection/action-swap-blur.json
+```
+
+The source lands in `components/nam/<slug>/`, with the live demo in `entries/`.
+Tokens, animations, and component classes are added to your global CSS.
+Collection designs are not reviewed against the design principles.
+
 ### Add your own component
 
 1. Save `registry/my-card.tsx` with a named React export. Keep files directly in `registry/`; the gallery's source viewer only reads that folder. Use the theme token classes (`text-label`, `bg-surface`, `border-separator`, and so on) instead of raw colors. Interactive Next.js-compatible components should start with `'use client'`.

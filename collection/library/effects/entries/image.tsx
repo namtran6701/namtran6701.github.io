@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ImageGeneration, type ImageGenerationHandle } from "img-fx";
 import { Action } from "../EffectControls";
 
@@ -26,10 +26,11 @@ function sampleImage() {
 
 export default function ImageFxDemo() {
   const effect = useRef<ImageGenerationHandle>(null);
-  const [image] = useState(sampleImage);
+  const [images, setImages] = useState<string[]>([]);
+  useEffect(() => setImages([sampleImage()]), []);
   return (
     <div className="grid w-full max-w-xs justify-items-center gap-3">
-      <ImageGeneration ref={effect} images={[image]} preset="pixels-organic">
+      <ImageGeneration ref={effect} images={images} preset="pixels-organic">
         <div className="h-32 w-[min(15rem,65vw)] rounded-2xl bg-fill" />
       </ImageGeneration>
       <Action onClick={() => effect.current?.triggerReveal()}>

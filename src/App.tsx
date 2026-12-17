@@ -61,7 +61,7 @@ const repo = "https://github.com/namtran6701/namtran6701.github.io";
 const profile = "https://github.com/namtran6701";
 
 function command(item: CatalogItem) {
-  return `npx shadcn@latest add ${new URL(`r/${item.name}.json`, new URL(".", window.location.href)).href}`;
+  return `npx shadcn@latest add ${new URL(`r/${item.collection ? "collection/" : ""}${item.name}.json`, new URL(".", window.location.href)).href}`;
 }
 
 function sourcesFor(item: CatalogItem) {
@@ -443,29 +443,27 @@ export default function App() {
                   directly in <code>registry/</code> to appear here.
                 </p>
               )}
-              <div className="install">
-                <h3>
-                  <Terminal size={17} aria-hidden="true" /> Take it to your app
-                </h3>
-                <p>
-                  Run in a React + Tailwind project with shadcn initialized.
-                </p>
-                <div className="command">
-                  <code>{command(selected)}</code>
-                  <CopyButton
-                    key={selected.name}
-                    label="Copy install command"
-                    text={command(selected)}
-                  />
-                </div>
-                <small>
-                  {["localhost", "127.0.0.1"].includes(window.location.hostname)
-                    ? "Local preview commands work on this computer. Deploy the gallery for a shareable URL."
-                    : "Copies the source into your app. Customize it freely; updates are not automatic."}
-                </small>
-              </div>
             </>
           )}
+          <div className="install">
+            <h3>
+              <Terminal size={17} aria-hidden="true" /> Take it to your app
+            </h3>
+            <p>Run in a React + Tailwind project with shadcn initialized.</p>
+            <div className="command">
+              <code>{command(selected)}</code>
+              <CopyButton
+                key={selected.name}
+                label="Copy install command"
+                text={command(selected)}
+              />
+            </div>
+            <small>
+              {["localhost", "127.0.0.1"].includes(window.location.hostname)
+                ? "Local preview commands work on this computer. Deploy the gallery for a shareable URL."
+                : "Copies the source into your app. Customize it freely; updates are not automatic."}
+            </small>
+          </div>
         </Modal>
       )}
       {guide && (

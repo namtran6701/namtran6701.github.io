@@ -14,13 +14,13 @@
   "files": [
     {
       "path": "registry-collection/progress-2/entries/progress-2.tsx",
-      "content": "import { Tooltip } from \"radix-ui\";\nimport Demo from \"../registry/new-york-v4/examples/progress-demo.tsx\";\n\nexport default function Preview() {\n  return <Tooltip.Provider><Demo /></Tooltip.Provider>;\n}\n",
+      "content": "\"use client\";\n\nimport { Tooltip } from \"radix-ui\";\nimport Demo from \"../registry/new-york-v4/examples/progress-demo\";\n\nexport default function Preview() {\n  return <Tooltip.Provider><Demo /></Tooltip.Provider>;\n}\n",
       "type": "registry:component",
       "target": "components/nam/progress-2/entries/progress-2.tsx"
     },
     {
       "path": "registry-collection/progress-2/registry/new-york-v4/examples/progress-demo.tsx",
-      "content": "// @ts-nocheck\n\"use client\"\n\nimport * as React from \"react\"\n\nimport { Progress } from \"../ui/progress.tsx\"\n\nexport default function ProgressDemo() {\n  const [progress, setProgress] = React.useState(13)\n\n  React.useEffect(() => {\n    const timer = setTimeout(() => setProgress(66), 500)\n    return () => clearTimeout(timer)\n  }, [])\n\n  return <Progress value={progress} className=\"w-[60%]\" />\n}\n",
+      "content": "// @ts-nocheck\n\"use client\"\n\nimport * as React from \"react\"\n\nimport { Progress } from \"../ui/progress\"\n\nexport default function ProgressDemo() {\n  const [progress, setProgress] = React.useState(13)\n\n  React.useEffect(() => {\n    const timer = setTimeout(() => setProgress(66), 500)\n    return () => clearTimeout(timer)\n  }, [])\n\n  return <Progress value={progress} className=\"w-[60%]\" />\n}\n",
       "type": "registry:component",
       "target": "components/nam/progress-2/registry/new-york-v4/examples/progress-demo.tsx"
     },

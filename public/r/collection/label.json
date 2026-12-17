@@ -15,13 +15,13 @@
   "files": [
     {
       "path": "registry-collection/label/entries/label.tsx",
-      "content": "import { Tooltip } from \"radix-ui\";\nimport Demo from \"../registry/new-york-v4/examples/label-demo.tsx\";\n\nexport default function Preview() {\n  return <Tooltip.Provider><Demo /></Tooltip.Provider>;\n}\n",
+      "content": "\"use client\";\n\nimport { Tooltip } from \"radix-ui\";\nimport Demo from \"../registry/new-york-v4/examples/label-demo\";\n\nexport default function Preview() {\n  return <Tooltip.Provider><Demo /></Tooltip.Provider>;\n}\n",
       "type": "registry:component",
       "target": "components/nam/label/entries/label.tsx"
     },
     {
       "path": "registry-collection/label/registry/new-york-v4/examples/label-demo.tsx",
-      "content": "// @ts-nocheck\nimport { Checkbox } from \"../ui/checkbox.tsx\"\nimport { Label } from \"../ui/label.tsx\"\n\nexport default function LabelDemo() {\n  return (\n    <div>\n      <div className=\"flex items-center space-x-2\">\n        <Checkbox id=\"terms\" />\n        <Label htmlFor=\"terms\">Accept terms and conditions</Label>\n      </div>\n    </div>\n  )\n}\n",
+      "content": "// @ts-nocheck\nimport { Checkbox } from \"../ui/checkbox\"\nimport { Label } from \"../ui/label\"\n\nexport default function LabelDemo() {\n  return (\n    <div>\n      <div className=\"flex items-center space-x-2\">\n        <Checkbox id=\"terms\" />\n        <Label htmlFor=\"terms\">Accept terms and conditions</Label>\n      </div>\n    </div>\n  )\n}\n",
       "type": "registry:component",
       "target": "components/nam/label/registry/new-york-v4/examples/label-demo.tsx"
     },

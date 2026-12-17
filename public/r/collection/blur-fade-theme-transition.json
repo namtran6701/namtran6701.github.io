@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "registry-collection/blur-fade-theme-transition/entries/blur-fade-theme-transition.tsx",
-      "content": "import { ThemeTransitionDemo } from \"../TransitionDemo\";\n\nexport default function Demo() {\n  return <ThemeTransitionDemo slug=\"blur-fade-theme-transition\" />;\n}\n",
+      "content": "\"use client\";\n\nimport { ThemeTransitionDemo } from \"../TransitionDemo\";\n\nexport default function Demo() {\n  return <ThemeTransitionDemo slug=\"blur-fade-theme-transition\" />;\n}\n",
       "type": "registry:component",
       "target": "components/nam/blur-fade-theme-transition/entries/blur-fade-theme-transition.tsx"
     },

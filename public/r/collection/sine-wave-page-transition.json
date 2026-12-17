@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "registry-collection/sine-wave-page-transition/entries/sine-wave-page-transition.tsx",
-      "content": "import { PageTransitionDemo } from \"../TransitionDemo\";\n\nexport default function Demo() {\n  return <PageTransitionDemo slug=\"sine-wave-page-transition\" />;\n}\n",
+      "content": "\"use client\";\n\nimport { PageTransitionDemo } from \"../TransitionDemo\";\n\nexport default function Demo() {\n  return <PageTransitionDemo slug=\"sine-wave-page-transition\" />;\n}\n",
       "type": "registry:component",
       "target": "components/nam/sine-wave-page-transition/entries/sine-wave-page-transition.tsx"
     },

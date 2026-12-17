@@ -13,25 +13,25 @@
   "files": [
     {
       "path": "registry-collection/text-shimmer/entries/text-shimmer.tsx",
-      "content": "export { default } from \"../demo/text-shimmer.tsx\";\n",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/text-shimmer\";\n",
       "type": "registry:component",
       "target": "components/nam/text-shimmer/entries/text-shimmer.tsx"
     },
     {
       "path": "registry-collection/text-shimmer/demo/text-shimmer.tsx",
-      "content": "// @ts-nocheck\nexport { TextShimmerPreview as default } from \"../components/previews/motion/text-shimmer.preview.tsx\";\n",
+      "content": "// @ts-nocheck\nexport { TextShimmerPreview as default } from \"../components/previews/motion/text-shimmer.preview\";\n",
       "type": "registry:component",
       "target": "components/nam/text-shimmer/demo/text-shimmer.tsx"
     },
     {
       "path": "registry-collection/text-shimmer/components/previews/motion/text-shimmer.preview.tsx",
-      "content": "// @ts-nocheck\n\"use client\";\n\nimport { TextShimmer } from \"../../motion/text-shimmer.tsx\";\n\nexport function TextShimmerPreview() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <TextShimmer className=\"text-3xl font-semibold\">Loading projects…</TextShimmer>\n      <TextShimmer duration={1.5} className=\"text-sm\">Faster shimmer</TextShimmer>\n    </div>\n  );\n}\n",
+      "content": "// @ts-nocheck\n\"use client\";\n\nimport { TextShimmer } from \"../../motion/text-shimmer\";\n\nexport function TextShimmerPreview() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <TextShimmer className=\"text-3xl font-semibold\">Loading projects…</TextShimmer>\n      <TextShimmer duration={1.5} className=\"text-sm\">Faster shimmer</TextShimmer>\n    </div>\n  );\n}\n",
       "type": "registry:component",
       "target": "components/nam/text-shimmer/components/previews/motion/text-shimmer.preview.tsx"
     },
     {
       "path": "registry-collection/text-shimmer/components/motion/text-shimmer.tsx",
-      "content": "// @ts-nocheck\nimport { cn } from \"../../lib/utils.ts\";\nimport type { ElementType, ReactNode } from \"react\";\nimport {\n  TEXT_SHIMMER_CLASS_NAME,\n  TEXT_SHIMMER_KEYFRAMES,\n  textShimmerStyle,\n} from \"../../lib/text-shimmer.ts\";\n\nexport interface TextShimmerProps {\n  children: ReactNode;\n  /** Element to render the text as. Default: \"span\" */\n  as?: ElementType;\n  /** Length of one shimmer sweep (s). Default: 2.5 */\n  duration?: number;\n  /** Classes merged onto the text element. */\n  className?: string;\n}\n\nexport function TextShimmer({ children, as: Comp = \"span\", duration = 2.5, className }: TextShimmerProps) {\n  return (\n    <>\n      <style>\n        {TEXT_SHIMMER_KEYFRAMES}\n      </style>\n      <Comp\n        style={textShimmerStyle(duration)}\n        className={cn(\n          \"inline-block\",\n          TEXT_SHIMMER_CLASS_NAME,\n          className,\n        )}\n      >\n        {children}\n      </Comp>\n    </>\n  );\n}\n",
+      "content": "// @ts-nocheck\nimport { cn } from \"../../lib/utils\";\nimport type { ElementType, ReactNode } from \"react\";\nimport {\n  TEXT_SHIMMER_CLASS_NAME,\n  TEXT_SHIMMER_KEYFRAMES,\n  textShimmerStyle,\n} from \"../../lib/text-shimmer\";\n\nexport interface TextShimmerProps {\n  children: ReactNode;\n  /** Element to render the text as. Default: \"span\" */\n  as?: ElementType;\n  /** Length of one shimmer sweep (s). Default: 2.5 */\n  duration?: number;\n  /** Classes merged onto the text element. */\n  className?: string;\n}\n\nexport function TextShimmer({ children, as: Comp = \"span\", duration = 2.5, className }: TextShimmerProps) {\n  return (\n    <>\n      <style>\n        {TEXT_SHIMMER_KEYFRAMES}\n      </style>\n      <Comp\n        style={textShimmerStyle(duration)}\n        className={cn(\n          \"inline-block\",\n          TEXT_SHIMMER_CLASS_NAME,\n          className,\n        )}\n      >\n        {children}\n      </Comp>\n    </>\n  );\n}\n",
       "type": "registry:component",
       "target": "components/nam/text-shimmer/components/motion/text-shimmer.tsx"
     },

@@ -10,13 +10,13 @@
   "files": [
     {
       "path": "registry-collection/apple-watch/entries/apple-watch.tsx",
-      "content": "export { default } from \"../demo/apple-watch.tsx\";\n",
+      "content": "\"use client\";\n\nexport { default } from \"../demo/apple-watch\";\n",
       "type": "registry:component",
       "target": "components/nam/apple-watch/entries/apple-watch.tsx"
     },
     {
       "path": "registry-collection/apple-watch/demo/apple-watch.tsx",
-      "content": "// @ts-nocheck\nimport { AppleWatchMockupCard } from \"../components/mockups/apple-watch-mockup-card.tsx\";\nexport default function Demo() { return (<AppleWatchMockupCard variant=\"black\" />); }\n",
+      "content": "// @ts-nocheck\nimport { AppleWatchMockupCard } from \"../components/mockups/apple-watch-mockup-card\";\nexport default function Demo() { return (<AppleWatchMockupCard variant=\"black\" />); }\n",
       "type": "registry:component",
       "target": "components/nam/apple-watch/demo/apple-watch.tsx"
     },

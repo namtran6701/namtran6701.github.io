@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "registry-collection/circular-theme-provider/entries/circular-theme-provider.tsx",
-      "content": "import { ThemeTransitionDemo } from \"../TransitionDemo\";\n\nexport default function Demo() {\n  return <ThemeTransitionDemo slug=\"circular-theme-provider\" />;\n}\n",
+      "content": "\"use client\";\n\nimport { ThemeTransitionDemo } from \"../TransitionDemo\";\n\nexport default function Demo() {\n  return <ThemeTransitionDemo slug=\"circular-theme-provider\" />;\n}\n",
       "type": "registry:component",
       "target": "components/nam/circular-theme-provider/entries/circular-theme-provider.tsx"
     },

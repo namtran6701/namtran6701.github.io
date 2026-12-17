@@ -12,7 +12,7 @@
   "files": [
     {
       "path": "registry-collection/voice-ring/entries/voice-ring.tsx",
-      "content": "import { useState } from \"react\";\nimport { VoiceRing } from \"voice-ring\";\nimport { Action, voiceSample } from \"../EffectControls\";\n\nexport default function VoiceRingDemo() {\n  const [speaking, setSpeaking] = useState(false);\n  return (\n    <div className=\"grid justify-items-center gap-2\">\n      <VoiceRing\n        size={136}\n        state={speaking ? \"speaking\" : \"idle\"}\n        level={speaking ? voiceSample : 0}\n      />\n      <Action onClick={() => setSpeaking(!speaking)}>\n        {speaking ? \"Stop sample\" : \"Play sample\"}\n      </Action>\n    </div>\n  );\n}\n",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { VoiceRing } from \"voice-ring\";\nimport { Action, voiceSample } from \"../EffectControls\";\n\nexport default function VoiceRingDemo() {\n  const [speaking, setSpeaking] = useState(false);\n  return (\n    <div className=\"grid justify-items-center gap-2\">\n      <VoiceRing\n        size={136}\n        state={speaking ? \"speaking\" : \"idle\"}\n        level={speaking ? voiceSample : 0}\n      />\n      <Action onClick={() => setSpeaking(!speaking)}>\n        {speaking ? \"Stop sample\" : \"Play sample\"}\n      </Action>\n    </div>\n  );\n}\n",
       "type": "registry:component",
       "target": "components/nam/voice-ring/entries/voice-ring.tsx"
     },

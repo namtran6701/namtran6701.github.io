@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "registry-collection/venetian-blinds-page-transition/entries/venetian-blinds-page-transition.tsx",
-      "content": "import { PageTransitionDemo } from \"../TransitionDemo\";\n\nexport default function Demo() {\n  return <PageTransitionDemo slug=\"venetian-blinds-page-transition\" />;\n}\n",
+      "content": "\"use client\";\n\nimport { PageTransitionDemo } from \"../TransitionDemo\";\n\nexport default function Demo() {\n  return <PageTransitionDemo slug=\"venetian-blinds-page-transition\" />;\n}\n",
       "type": "registry:component",
       "target": "components/nam/venetian-blinds-page-transition/entries/venetian-blinds-page-transition.tsx"
     },

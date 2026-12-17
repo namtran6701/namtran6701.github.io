@@ -12,7 +12,7 @@
   "files": [
     {
       "path": "registry-collection/metal/entries/metal.tsx",
-      "content": "import { useState } from \"react\";\nimport { MetalFx } from \"metal-fx\";\nimport { Action } from \"../EffectControls\";\n\nexport default function MetalDemo() {\n  const [saved, setSaved] = useState(false);\n  return (\n    <MetalFx variant=\"button\">\n      <Action onClick={() => setSaved(!saved)}>\n        {saved ? \"Preset saved\" : \"Save preset\"}\n      </Action>\n    </MetalFx>\n  );\n}\n",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { MetalFx } from \"metal-fx\";\nimport { Action } from \"../EffectControls\";\n\nexport default function MetalDemo() {\n  const [saved, setSaved] = useState(false);\n  return (\n    <MetalFx variant=\"button\">\n      <Action onClick={() => setSaved(!saved)}>\n        {saved ? \"Preset saved\" : \"Save preset\"}\n      </Action>\n    </MetalFx>\n  );\n}\n",
       "type": "registry:component",
       "target": "components/nam/metal/entries/metal.tsx"
     },
